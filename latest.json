@@ -1,0 +1,16 @@
+{
+  "appName": "Vibe",
+  "packageName": "com.sudeep.vibe",
+  "versionCode": 1,
+  "versionName": "1.0",
+  "minSdk": 26,
+  "targetSdk": 35,
+  "abis": ["arm64-v8a", "armeabi-v7a", "x86", "x86_64"],
+  "sizeBytes": 16410028,
+  "sha256": "08927748269402ae733866206d2f05b0e0c239acc487d663846264c9a3b14741",
+  "certSha256": "51872f85351d90f0c3f929cdc5756c83b2fd121db445281ffb8a04dddbcc8330",
+  "apkUrl": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest/download/Vibe-latest.apk",
+  "releaseUrl": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest",
+  "releaseNotes": "Official Vibe v1.0 release for Android phones and tablets — Pure OLED UI, 60 Hz motion, live global charts, synced lyrics, and Vibe AI.",
+  "updatedAt": "2026-12-28T18:39:40Z"
+}
