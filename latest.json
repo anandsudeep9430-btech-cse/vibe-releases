@@ -1,16 +1,18 @@
 {
   "appName": "Vibe",
   "packageName": "com.sudeep.vibe",
+  "buildLabel": "O.S.A.27",
+  "edition": "2027 Final Stable",
   "versionCode": 1,
   "versionName": "1.0",
   "minSdk": 26,
   "targetSdk": 35,
   "abis": ["arm64-v8a", "armeabi-v7a", "x86", "x86_64"],
-  "sizeBytes": 16410028,
-  "sha256": "08927748269402ae733866206d2f05b0e0c239acc487d663846264c9a3b14741",
+  "sizeBytes": 3289704,
+  "sha256": "cc6127dfc6047162acd507a5e2a1b4a51444a81a701669a449f7697d8c70bcb7",
   "certSha256": "51872f85351d90f0c3f929cdc5756c83b2fd121db445281ffb8a04dddbcc8330",
   "apkUrl": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest/download/Vibe-latest.apk",
-  "releaseUrl": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest",
-  "releaseNotes": "Official Vibe v1.0 release for Android phones and tablets — Pure OLED UI, 60 Hz motion, live global charts, synced lyrics, and Vibe AI.",
-  "updatedAt": "2026-12-28T18:39:40Z"
+  "releaseUrl": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/tag/v1.0-osa27",
+  "releaseNotes": "Vibe O.S.A.27 (2027 Final Stable · v1.0) — Ultra-light 3.1 MB R8-optimized APK with Pure OLED UI, 60 Hz fluid motion, live global charts, bilingual synced lyrics, spatial audio controls, and Vibe AI. Signed with the same certificate for seamless in-place updates.",
+  "updatedAt": "2026-12-29T22:59:00Z"
 }
