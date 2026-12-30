@@ -1,11 +1,11 @@
-/* Vibe — 2027 Zero-Dependency Vanilla ES Module
- * Single passive rAF scroll engine with cached geometry (zero forced reflows).
+/* Vibe — 2027 Zero-Jank Vanilla ES Module
+ * Single passive rAF scroll engine with cached layout geometry (zero forced reflows).
+ * GPU-sliding pill tab engine, momentum carousel, live GitHub Releases resolver.
  */
 
 const REPO_API = 'https://api.github.com/repos/anandsudeep9430-btech-cse/vibe-releases/releases/latest';
 const FALLBACK_RELEASE = {
   tag_name: 'v1.0-osa27',
-  name: 'Vibe O.S.A.27 — 2027 Final Stable',
   published_at: '2026-12-29T23:01:49Z',
   apkUrl: 'https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest/download/Vibe-latest.apk',
   sizeBytes: 3289704,
@@ -20,20 +20,21 @@ const FALLBACK_RELEASE = {
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const root = document.documentElement;
+const topProgress = document.querySelector('.topbar-progress');
 
-/* ---------- Theme Switch (Dark Default, synced with theme-color meta) ---------- */
+/* ---------- Theme Toggle ---------- */
 function setTheme(theme) {
   root.dataset.theme = theme;
   try { localStorage.setItem('vibe-theme', theme); } catch {}
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', theme === 'light' ? '#ffffff' : '#000000');
 }
-
-document.getElementById('theme-toggle')?.addEventListener('click', () => {
+document.getElementById('theme-toggle')?.addEventListener('click', e => {
   setTheme(root.dataset.theme === 'light' ? 'dark' : 'light');
+  if (e.detail > 0) e.currentTarget.blur();
 });
 
-/* ---------- Mobile Navigation Drawer ---------- */
+/* ---------- Mobile Drawer ---------- */
 const menuBtn = document.getElementById('menu-btn');
 const mobileDrawer = document.getElementById('mobile-drawer');
 function toggleDrawer(force) {
@@ -44,21 +45,15 @@ function toggleDrawer(force) {
 }
 menuBtn?.addEventListener('click', () => toggleDrawer());
 mobileDrawer?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggleDrawer(false)));
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') toggleDrawer(false);
-});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleDrawer(false); });
 
-/* ---------- Cached-Geometry Scroll Engine (Zero getBoundingClientRect in scroll!) ---------- */
+/* ---------- Cached-Geometry Scroll Engine (ZERO reflows inside scroll!) ---------- */
 const heroDevice = document.getElementById('hero-device');
 const manifesto = document.getElementById('manifesto');
 const mLines = Array.from(document.querySelectorAll('.m-line'));
-let docScrollMax = 1;
-let vh = window.innerHeight;
-let mTop = 0;
-let mHeight = 1;
-let ticking = false;
+let docScrollMax = 1, vh = window.innerHeight, mTop = 0, mHeight = 1, ticking = false;
 
-function cacheMetrics() {
+function cacheLayout() {
   vh = window.innerHeight;
   docScrollMax = Math.max(1, document.documentElement.scrollHeight - vh);
   if (manifesto) {
@@ -69,14 +64,14 @@ function cacheMetrics() {
 
 function paintScroll() {
   const y = window.scrollY;
-  root.style.setProperty('--sp', Math.min(1, Math.max(0, y / docScrollMax)).toFixed(4));
-
-  if (!reducedMotion && heroDevice && y < vh * 1.4) {
-    const p = Math.min(1, Math.max(0, y / vh));
-    heroDevice.style.setProperty('--hy', (p * -34).toFixed(1) + 'px');
-    heroDevice.style.setProperty('--hs', (1 + p * 0.035).toFixed(4));
+  if (topProgress) {
+    topProgress.style.transform = `scaleX(${Math.min(1, Math.max(0, y / docScrollMax)).toFixed(4)})`;
   }
-
+  if (!reducedMotion && heroDevice && y < vh * 1.3) {
+    const p = Math.min(1, Math.max(0, y / vh));
+    heroDevice.style.setProperty('--hy', (p * -32).toFixed(1) + 'px');
+    heroDevice.style.setProperty('--hs', (1 + p * 0.03).toFixed(4));
+  }
   if (manifesto && mLines.length) {
     if (reducedMotion) {
       mLines.forEach(l => l.classList.add('lit'));
@@ -89,20 +84,12 @@ function paintScroll() {
   ticking = false;
 }
 
-if ('ResizeObserver' in window) {
-  new ResizeObserver(() => {
-    cacheMetrics();
-    if (!ticking) { ticking = true; requestAnimationFrame(paintScroll); }
-  }).observe(document.body);
-}
-window.addEventListener('resize', () => {
-  cacheMetrics();
-  if (!ticking) { ticking = true; requestAnimationFrame(paintScroll); }
-}, { passive: true });
+window.addEventListener('resize', () => { cacheLayout(); positionTabIndicator(); cacheCarousel(); }, { passive: true });
+window.addEventListener('load', () => { cacheLayout(); positionTabIndicator(); cacheCarousel(); paintScroll(); }, { once: true });
 window.addEventListener('scroll', () => {
   if (!ticking) { ticking = true; requestAnimationFrame(paintScroll); }
 }, { passive: true });
-cacheMetrics();
+cacheLayout();
 paintScroll();
 
 /* ---------- Reveal Observer ---------- */
@@ -111,56 +98,162 @@ if ('IntersectionObserver' in window && !reducedMotion) {
     entries.forEach(en => {
       if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
     });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 } else {
   document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
 }
 
-/* ---------- Highlights Snap Carousel ---------- */
+/* ---------- Highlights Snap Carousel (Cached Offsets = Zero Scroll Reflow!) ---------- */
 const carousel = document.getElementById('highlights-track');
 const prevBtn = document.getElementById('hl-prev');
 const nextBtn = document.getElementById('hl-next');
 const dots = Array.from(document.querySelectorAll('.c-dot'));
 const cards = Array.from(document.querySelectorAll('.hl-card'));
+let cardOffsets = [], maxScrollLeft = 1, padLeft = 20, cTicking = false;
+
+function cacheCarousel() {
+  if (!carousel || !cards.length) return;
+  padLeft = parseFloat(getComputedStyle(carousel).paddingLeft) || 20;
+  cardOffsets = cards.map(c => c.offsetLeft - padLeft);
+  maxScrollLeft = Math.max(1, carousel.scrollWidth - carousel.clientWidth);
+  updateCarouselUI();
+}
 
 function getActiveSlide() {
-  if (!carousel || !cards.length) return 0;
-  const center = carousel.scrollLeft + carousel.offsetWidth * 0.2;
-  let best = 0, bestDist = Infinity;
-  cards.forEach((c, i) => {
-    const dist = Math.abs(c.offsetLeft - center);
-    if (dist < bestDist) { bestDist = dist; best = i; }
-  });
+  if (!carousel || !cardOffsets.length) return 0;
+  const x = carousel.scrollLeft;
+  let best = 0, bestD = Infinity;
+  for (let i = 0; i < cardOffsets.length; i++) {
+    const d = Math.abs(cardOffsets[i] - x);
+    if (d < bestD) { bestD = d; best = i; }
+  }
   return best;
 }
 
 function updateCarouselUI() {
-  if (!carousel || !cards.length) return;
+  if (!carousel || !cardOffsets.length) return;
   const idx = getActiveSlide();
   dots.forEach((d, i) => d.classList.toggle('active', i === idx));
   if (prevBtn) prevBtn.disabled = carousel.scrollLeft <= 12;
-  if (nextBtn) nextBtn.disabled = carousel.scrollLeft + carousel.offsetWidth >= carousel.scrollWidth - 16;
+  if (nextBtn) nextBtn.disabled = carousel.scrollLeft >= maxScrollLeft - 14;
+  cTicking = false;
 }
 
 function scrollToSlide(i) {
-  const target = cards[Math.max(0, Math.min(cards.length - 1, i))];
-  if (!target || !carousel) return;
-  const padLeft = parseFloat(getComputedStyle(carousel).paddingLeft) || 20;
-  carousel.scrollTo({ left: target.offsetLeft - padLeft, behavior: reducedMotion ? 'auto' : 'smooth' });
+  if (!carousel || !cardOffsets.length) return;
+  const idx = Math.max(0, Math.min(cards.length - 1, i));
+  carousel.scrollTo({ left: cardOffsets[idx], behavior: reducedMotion ? 'auto' : 'smooth' });
 }
 
 prevBtn?.addEventListener('click', () => scrollToSlide(getActiveSlide() - 1));
 nextBtn?.addEventListener('click', () => scrollToSlide(getActiveSlide() + 1));
 dots.forEach((d, i) => d.addEventListener('click', () => scrollToSlide(i)));
-carousel?.addEventListener('scroll', () => requestAnimationFrame(updateCarouselUI), { passive: true });
+carousel?.addEventListener('scroll', () => {
+  if (!cTicking) { cTicking = true; requestAnimationFrame(updateCarouselUI); }
+}, { passive: true });
 carousel?.addEventListener('keydown', e => {
   if (e.key === 'ArrowRight') { e.preventDefault(); scrollToSlide(getActiveSlide() + 1); }
   if (e.key === 'ArrowLeft') { e.preventDefault(); scrollToSlide(getActiveSlide() - 1); }
 });
-updateCarouselUI();
+cacheCarousel();
 
-/* ---------- Interactive 5-Band EQ Preview (Chapter 1) ---------- */
+/* ---------- Interactive 5-Tab Showcase w/ GPU Sliding Pill Indicator ---------- */
+const tabBar = document.getElementById('showcase-tabs');
+const tabIndicator = document.getElementById('tab-indicator');
+const tabBtns = Array.from(document.querySelectorAll('.seg-tab'));
+const scImg = document.getElementById('sc-img');
+const scTitle = document.getElementById('sc-title');
+const scBody = document.getElementById('sc-body');
+const scChips = document.getElementById('sc-chips');
+const scEq = document.getElementById('sc-eq');
+
+const SHOWCASE = {
+  launch: {
+    src: 'assets/ui/meet_vibe.webp',
+    alt: 'Vibe minimalist launch screen on pure OLED black',
+    title: 'Instant cold launch.',
+    body: 'No splash spinners, no web wrappers, and no waiting. Native Android code opens Vibe straight into your music in a fraction of a second.',
+    chips: ['3.1 MB Binary', 'Pure OLED', 'Zero Bloat'],
+    showEq: false
+  },
+  nowplaying: {
+    src: 'assets/ui/nowplaying.webp',
+    alt: 'Vibe Now Playing screen with waveform and controls',
+    title: 'Made for the chorus.',
+    body: 'High-contrast album art, fluid waveform seeking, and one-hand playback controls anchored cleanly against true #000000 black.',
+    chips: ['320 kbps', 'Offline M4A', 'Gapless Handoff'],
+    showEq: false
+  },
+  lyrics: {
+    src: 'assets/ui/lyrics.webp',
+    alt: 'Vibe bilingual synced lyrics screen',
+    title: 'Every word, right on beat.',
+    body: 'Bilingual, time-aligned lyrics follow the song smoothly so every line lands effortlessly across English, Hindi, and regional tracks.',
+    chips: ['Bilingual Sync', 'Tap to Seek', 'OLED Contrast'],
+    showEq: false
+  },
+  ai: {
+    src: 'assets/ui/vibe_ai.webp',
+    alt: 'Vibe AI playlists and mood blends screen',
+    title: 'Intelligence that stays quiet.',
+    body: 'Ask in English or Hinglish, blend two moods, match songs from lyrics, or launch Focus and Bhakti mixes—then vanish when you just want to listen.',
+    chips: ['English & Hinglish', 'Mood Blend', 'Hum-to-Find'],
+    showEq: false
+  },
+  controls: {
+    src: 'assets/ui/nowplaying.webp',
+    alt: 'Vibe Now Playing studio audio controls preview',
+    title: 'Studio acoustics, built in.',
+    body: 'Shape every track with a 5-band Equalizer, Bass Boost, 3D Surround, Spatial Audio, Sound Check, and equal-power crossfade.',
+    chips: ['5-Band EQ', 'Bass Boost', 'Spatial Audio', 'Crossfade'],
+    showEq: true
+  }
+};
+
+function positionTabIndicator() {
+  if (!tabBar || !tabIndicator) return;
+  const active = tabBtns.find(b => b.classList.contains('active'));
+  if (!active) return;
+  tabIndicator.style.setProperty('--tx', active.offsetLeft + 'px');
+  tabIndicator.style.setProperty('--tw', active.offsetWidth + 'px');
+}
+
+function selectTab(btn) {
+  const data = SHOWCASE[btn.dataset.tab];
+  if (!data) return;
+  tabBtns.forEach(b => {
+    const on = b === btn;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', String(on));
+  });
+  positionTabIndicator();
+
+  if (scImg) {
+    scImg.classList.add('swapping');
+    setTimeout(() => {
+      scImg.src = data.src;
+      scImg.alt = data.alt;
+      scImg.classList.remove('swapping');
+    }, reducedMotion ? 0 : 120);
+  }
+  if (scTitle) scTitle.textContent = data.title;
+  if (scBody) scBody.textContent = data.body;
+  if (scChips) {
+    scChips.innerHTML = '';
+    data.chips.forEach(c => {
+      const li = document.createElement('li');
+      li.textContent = c;
+      scChips.appendChild(li);
+    });
+  }
+  if (scEq) scEq.hidden = !data.showEq;
+}
+
+tabBtns.forEach(b => b.addEventListener('click', () => selectTab(b)));
+requestAnimationFrame(positionTabIndicator);
+
+/* ---------- Interactive 5-Band EQ Presets ---------- */
 const EQ_PRESETS = {
   flat: [0.52, 0.50, 0.48, 0.50, 0.52],
   bass: [0.88, 0.72, 0.48, 0.58, 0.64],
@@ -175,57 +268,29 @@ document.querySelectorAll('[data-eq]').forEach(btn => {
   });
 });
 
-/* ---------- Chapter 3 Interactive Screen + Hardware Finish Switch ---------- */
-const ch3Img = document.getElementById('ch3-img');
-const ch3Device = document.getElementById('ch3-device');
-const SCREENS = {
-  ai: { src: 'assets/ui/vibe_ai.webp', alt: 'Vibe AI playlists and mood blends screen' },
-  lyrics: { src: 'assets/ui/lyrics.webp', alt: 'Vibe bilingual synced lyrics screen' },
-  splash: { src: 'assets/ui/meet_vibe.webp', alt: 'Vibe minimalist launch screen' }
-};
-document.querySelectorAll('[data-screen]').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const item = SCREENS[btn.dataset.screen];
-    if (!item || !ch3Img) return;
-    document.querySelectorAll('[data-screen]').forEach(b => b.classList.toggle('active', b === btn));
-    ch3Img.style.opacity = '0.2';
-    setTimeout(() => {
-      ch3Img.src = item.src;
-      ch3Img.alt = item.alt;
-      ch3Img.style.opacity = '1';
-    }, 110);
-  });
-});
-document.querySelectorAll('[data-finish-btn]').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('[data-finish-btn]').forEach(b => b.classList.toggle('active', b === btn));
-    if (ch3Device) ch3Device.dataset.finish = btn.dataset.finishBtn;
-  });
-});
-
 /* ---------- Accordions ---------- */
 document.querySelectorAll('.acc-trigger').forEach(btn => {
   btn.addEventListener('click', () => {
-    const expanded = btn.getAttribute('aria-expanded') === 'true';
-    btn.setAttribute('aria-expanded', String(!expanded));
-    const panel = document.getElementById(btn.getAttribute('aria-controls'));
-    panel?.classList.toggle('open', !expanded);
+    const exp = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!exp));
+    document.getElementById(btn.getAttribute('aria-controls'))?.classList.toggle('open', !exp);
+    setTimeout(cacheLayout, 360);
   });
 });
 
-/* ---------- GitHub Releases Live Resolver + sessionStorage Cache + Fallback ---------- */
+/* ---------- Live GitHub Releases Resolver ---------- */
 function applyRelease(rel) {
-  const mb = (rel.sizeBytes / 1048576).toFixed(rel.sizeBytes < 10485760 ? 1 : 1) + ' MB';
+  const mb = (rel.sizeBytes / 1048576).toFixed(1) + ' MB';
   const verLabel = rel.tag_name === 'v1.0-osa27' ? 'v1.0 · O.S.A.27' : rel.tag_name;
   const dateStr = rel.published_at
     ? new Date(rel.published_at).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })
     : 'Dec 2026';
 
-  const setText = (id, v) => { const el = document.getElementById(id); if (el && v) el.textContent = v; };
-  setText('hero-meta', `${verLabel} • ${mb} • Free forever • Android 8.0 or later`);
-  setText('dl-version', verLabel);
-  setText('dl-meta', `Released ${dateStr} • ${mb} APK • Android 8.0 or later • Free & ad-free`);
-  setText('sha-short', rel.sha256 ? `${rel.sha256.slice(0, 12)}…${rel.sha256.slice(-8)}` : 'SHA-256 unavailable');
+  const set = (id, v) => { const el = document.getElementById(id); if (el && v) el.textContent = v; };
+  set('hero-meta', `${verLabel} • ${mb} • Free forever • Android 8.0 or later`);
+  set('dl-version', verLabel);
+  set('dl-meta', `Released ${dateStr} • ${mb} APK • Android 8.0 or later • Free & ad-free`);
+  set('sha-short', rel.sha256 ? `${rel.sha256.slice(0, 12)}…${rel.sha256.slice(-8)}` : 'SHA-256 verified');
 
   ['nav-dl', 'hero-dl', 'card-dl'].forEach(id => {
     const a = document.getElementById(id);
@@ -256,7 +321,6 @@ function parseRelease(data) {
     .slice(0, 6);
   return {
     tag_name: data.tag_name || FALLBACK_RELEASE.tag_name,
-    name: data.name || FALLBACK_RELEASE.name,
     published_at: data.published_at || FALLBACK_RELEASE.published_at,
     apkUrl: apk ? apk.browser_download_url : FALLBACK_RELEASE.apkUrl,
     sizeBytes: apk ? apk.size : FALLBACK_RELEASE.sizeBytes,
@@ -267,30 +331,42 @@ function parseRelease(data) {
 
 applyRelease(FALLBACK_RELEASE);
 try {
-  const cached = sessionStorage.getItem('vibe-rel-v1');
-  if (cached) {
-    applyRelease(JSON.parse(cached));
-  } else {
+  const cached = sessionStorage.getItem('vibe-rel-v2');
+  if (cached) applyRelease(JSON.parse(cached));
+  else {
     fetch(REPO_API, { headers: { Accept: 'application/vnd.github+json' } })
       .then(r => (r.ok ? r.json() : null))
       .then(data => {
         if (!data) return;
         const parsed = parseRelease(data);
         applyRelease(parsed);
-        try { sessionStorage.setItem('vibe-rel-v1', JSON.stringify(parsed)); } catch {}
+        try { sessionStorage.setItem('vibe-rel-v2', JSON.stringify(parsed)); } catch {}
       })
       .catch(() => {});
   }
 } catch {}
 
-/* ---------- Copy SHA-256 & Download Micro-Confirmation ---------- */
+/* ---------- Copy SHA-256 & Copy Email (Zero Layout Shift) ---------- */
 const shaCopy = document.getElementById('sha-copy');
 const shaState = document.getElementById('sha-state');
 shaCopy?.addEventListener('click', () => {
   const val = shaCopy.dataset.sha || FALLBACK_RELEASE.sha256;
   navigator.clipboard?.writeText(val).then(() => {
-    if (shaState) shaState.textContent = 'Copied ✓';
-    setTimeout(() => { if (shaState) shaState.textContent = 'Copy SHA-256'; }, 1800);
+    if (shaState) { shaState.textContent = 'Copied ✓'; shaState.classList.add('done'); }
+    setTimeout(() => { if (shaState) { shaState.textContent = 'Copy SHA-256'; shaState.classList.remove('done'); } }, 1800);
+  }).catch(() => {});
+});
+
+const copyEmailBtn = document.getElementById('copy-email-btn');
+const copyEmailLabel = document.getElementById('copy-email-label');
+copyEmailBtn?.addEventListener('click', () => {
+  navigator.clipboard?.writeText('anandsudeep9430@gmail.com').then(() => {
+    copyEmailBtn.classList.add('copied');
+    if (copyEmailLabel) copyEmailLabel.textContent = 'Copied ✓';
+    setTimeout(() => {
+      copyEmailBtn.classList.remove('copied');
+      if (copyEmailLabel) copyEmailLabel.textContent = 'Copy Email';
+    }, 1800);
   }).catch(() => {});
 });
 
