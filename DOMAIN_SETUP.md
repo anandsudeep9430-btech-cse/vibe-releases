@@ -1,14 +1,37 @@
-# Connecting `vibemusicplayer.com` to Vibe Releases
+# Dual-URL Hosting & `vibemusicplayer.com` Setup Guide
 
-The site uses **100% relative paths** (`styles.css`, `app.js`, `assets/ui/...`, `latest.json`), so it works identically at both:
-- `https://anandsudeep9430-btech-cse.github.io/vibe-releases/` (active today)
-- `https://vibemusicplayer.com/` (once DNS below is live)
+Every image, video, stylesheet, script, and metadata file in this repository uses **100% relative paths** (`./assets/...`, `./styles.css`, `./app.js`, `./latest.json`). The exact same repository works identically across:
 
-> **Why no `CNAME` file is committed yet:** As of Dec 30, 2026, `dig +short vibemusicplayer.com A` returned no records. Adding `CNAME` before DNS points to GitHub Pages would disrupt HTTPS on the live `github.io` URL.
+1. **Primary today:** `https://anandsudeep9430-btech-cse.github.io/vibe-releases/`
+2. **Free instant secondary mirror:** Cloudflare Pages (`https://<project>.pages.dev`) or Vercel (`https://<project>.vercel.app`)
+3. **Future custom domain:** `https://vibemusicplayer.com/`
 
-## 1-Minute Activation Steps
+> **Important safety note:** As of Dec 30, 2026, `dig +short vibemusicplayer.com A` returns no DNS records. Do **not** add a `CNAME` file to this repository until you own the domain and point DNS to GitHub Pages—committing an unconfigured `CNAME` breaks HTTPS on the live `github.io` URL.
 
-1. **Add these DNS records at your domain registrar** (DNS for `vibemusicplayer.com`):
+---
+
+## Option A — Add a 100% Free Secondary Link Right Now (2 Minutes)
+
+This repository already ships `_headers` (for Cloudflare Pages) and `vercel.json` (for Vercel).
+
+### Cloudflare Pages (`*.pages.dev`)
+1. Open [dash.cloudflare.com](https://dash.cloudflare.com) → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
+2. Select `anandsudeep9430-btech-cse/vibe-releases`, branch `main`.
+3. Leave Build command empty and Output directory as `/`.
+4. Click **Save and Deploy** — you get an instant global CDN URL (e.g. `vibemusicplayer.pages.dev`) alongside GitHub Pages.
+
+### Vercel (`*.vercel.app`)
+1. Open [vercel.com/new](https://vercel.com/new) and import `anandsudeep9430-btech-cse/vibe-releases`.
+2. Framework Preset: **Other** (no build command needed).
+3. Click **Deploy** — `vercel.json` applies immutable caching and security headers automatically.
+
+---
+
+## Option B — Promote `vibemusicplayer.com` When Ready
+
+1. **Claim or register a domain:**
+   - Students with a verified `.edu` / university email can check [education.github.com/pack](https://education.github.com/pack) for partner registrar offers (availability and TLDs vary by registrar), or register `vibemusicplayer.com` directly at Cloudflare Registrar / Porkbun / Namecheap.
+2. **Add DNS records for `vibemusicplayer.com`:**
    - **4 `A` records** for apex `@`:
      - `185.199.108.153`
      - `185.199.109.153`
@@ -16,12 +39,7 @@ The site uses **100% relative paths** (`styles.css`, `app.js`, `assets/ui/...`, 
      - `185.199.111.153`
    - **1 `CNAME` record** for `www`:
      - Host: `www` → Target: `anandsudeep9430-btech-cse.github.io`
-
-2. **Add `CNAME` to the repo root** (only after DNS resolves):
-   - Create a file named `CNAME` containing one line:
-     ```
-     vibemusicplayer.com
-     ```
-   - Or set **Settings → Pages → Custom domain → `vibemusicplayer.com`**, check **Enforce HTTPS** once the certificate issues.
-
-3. **Update `<link rel="canonical">` & Open Graph URLs** in `index.html` from `https://anandsudeep9430-btech-cse.github.io/vibe-releases/` to `https://vibemusicplayer.com/` (optional — GitHub Pages automatically redirects `github.io/vibe-releases/` to `vibemusicplayer.com`).
+3. **Enable Custom Domain on GitHub Pages:**
+   - Add a `CNAME` file containing `vibemusicplayer.com` (or enter it under **Settings → Pages → Custom domain**).
+   - Enable **Enforce HTTPS** once the TLS certificate issues.
+   - GitHub Pages automatically keeps your `github.io` URL forwarding to `vibemusicplayer.com`, and `index.html` dynamically updates `<link rel="canonical">` for non-`github.io` HTTPS origins.

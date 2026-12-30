@@ -1,6 +1,7 @@
 /* Vibe — 2027 Zero-Jank Vanilla ES Module
- * Single passive rAF scroll engine with cached layout geometry (zero forced reflows).
- * GPU-sliding pill tab engine, momentum carousel, live GitHub Releases resolver.
+ * Single passive rAF scroll engine with cached geometry (zero forced reflows).
+ * Cross-browser intro video controller with offscreen auto-pause, sliding pill tabs,
+ * snap carousel, and live GitHub Releases resolver.
  */
 
 const REPO_API = 'https://api.github.com/repos/anandsudeep9430-btech-cse/vibe-releases/releases/latest';
@@ -43,9 +44,123 @@ function toggleDrawer(force) {
   menuBtn.setAttribute('aria-expanded', String(open));
   mobileDrawer.classList.toggle('open', open);
 }
-menuBtn?.addEventListener('click', () => toggleDrawer());
+menuBtn?.addEventListener('click', e => {
+  toggleDrawer();
+  if (e.detail > 0) e.currentTarget.blur();
+});
 mobileDrawer?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggleDrawer(false)));
 document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleDrawer(false); });
+
+/* ---------- Intro Film Controller (Autoplay + Offscreen Auto-Pause + Chapters) ---------- */
+const vid = document.getElementById('intro-vid');
+const playBtn = document.getElementById('film-play-btn');
+const playLabel = document.getElementById('film-play-label');
+const muteBtn = document.getElementById('film-mute-btn');
+const muteLabel = document.getElementById('film-mute-label');
+const rail = document.getElementById('film-rail');
+const railFill = document.getElementById('film-rail-fill');
+const timeEl = document.getElementById('film-time');
+const chapterBtns = Array.from(document.querySelectorAll('.chapter-btn'));
+let userPaused = reducedMotion;
+
+function fmtTime(sec) {
+  const s = Math.max(0, Math.floor(sec || 0));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+}
+
+function syncFilmUI() {
+  if (!vid) return;
+  const playing = !vid.paused && !vid.ended;
+  if (playBtn) {
+    playBtn.setAttribute('aria-pressed', String(playing));
+    playBtn.setAttribute('aria-label', playing ? 'Pause film' : 'Play film');
+  }
+  if (playLabel) playLabel.textContent = playing ? 'Pause' : 'Play';
+  if (muteBtn) {
+    muteBtn.setAttribute('aria-pressed', String(vid.muted));
+    muteBtn.setAttribute('aria-label', vid.muted ? 'Unmute film' : 'Mute film');
+  }
+  if (muteLabel) muteLabel.textContent = vid.muted ? 'Sound' : 'Mute';
+}
+
+function syncFilmTime() {
+  if (!vid || !vid.duration || !Number.isFinite(vid.duration)) return;
+  const p = Math.min(1, Math.max(0, vid.currentTime / vid.duration));
+  if (railFill) railFill.style.transform = `scaleX(${p.toFixed(4)})`;
+  if (timeEl) timeEl.textContent = `${fmtTime(vid.currentTime)} / ${fmtTime(vid.duration)}`;
+  let activeIdx = 0;
+  for (let i = 0; i < chapterBtns.length; i++) {
+    if (vid.currentTime >= parseFloat(chapterBtns[i].dataset.t || '0') - 0.3) activeIdx = i;
+  }
+  chapterBtns.forEach((b, i) => b.classList.toggle('active', i === activeIdx));
+}
+
+function togglePlay() {
+  if (!vid) return;
+  if (vid.paused) {
+    userPaused = false;
+    vid.play().catch(() => {});
+  } else {
+    userPaused = true;
+    vid.pause();
+  }
+  syncFilmUI();
+}
+
+playBtn?.addEventListener('click', e => { togglePlay(); if (e.detail > 0) e.currentTarget.blur(); });
+vid?.addEventListener('click', togglePlay);
+muteBtn?.addEventListener('click', e => {
+  if (!vid) return;
+  vid.muted = !vid.muted;
+  if (!vid.muted && vid.paused) { userPaused = false; vid.play().catch(() => {}); }
+  syncFilmUI();
+  if (e.detail > 0) e.currentTarget.blur();
+});
+
+vid?.addEventListener('play', syncFilmUI);
+vid?.addEventListener('pause', syncFilmUI);
+vid?.addEventListener('volumechange', syncFilmUI);
+vid?.addEventListener('loadedmetadata', syncFilmTime);
+vid?.addEventListener('timeupdate', syncFilmTime);
+
+rail?.addEventListener('click', e => {
+  if (!vid || !vid.duration || !Number.isFinite(vid.duration)) return;
+  const r = rail.getBoundingClientRect();
+  const frac = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+  vid.currentTime = frac * vid.duration;
+  syncFilmTime();
+});
+
+chapterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (!vid) return;
+    vid.currentTime = parseFloat(btn.dataset.t || '0');
+    userPaused = false;
+    vid.play().catch(() => {});
+    syncFilmTime();
+    syncFilmUI();
+  });
+});
+
+if (vid && reducedMotion) {
+  vid.removeAttribute('autoplay');
+  vid.pause();
+}
+syncFilmUI();
+
+/* Auto-pause film whenever scrolled offscreen (preserves battery & 120Hz scroll) */
+if (vid && 'IntersectionObserver' in window) {
+  const filmIO = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        if (!userPaused) vid.play().catch(() => {});
+      } else if (!vid.paused) {
+        vid.pause();
+      }
+    });
+  }, { threshold: 0.15 });
+  filmIO.observe(vid);
+}
 
 /* ---------- Cached-Geometry Scroll Engine (ZERO reflows inside scroll!) ---------- */
 const heroDevice = document.getElementById('hero-device');
@@ -58,7 +173,7 @@ function cacheLayout() {
   docScrollMax = Math.max(1, document.documentElement.scrollHeight - vh);
   if (manifesto) {
     mTop = manifesto.offsetTop;
-    mHeight = Math.max(1, manifesto.offsetHeight - vh);
+    mHeight = Math.max(1, manifesto.offsetHeight);
   }
 }
 
@@ -67,16 +182,18 @@ function paintScroll() {
   if (topProgress) {
     topProgress.style.transform = `scaleX(${Math.min(1, Math.max(0, y / docScrollMax)).toFixed(4)})`;
   }
-  if (!reducedMotion && heroDevice && y < vh * 1.3) {
+  if (!reducedMotion && heroDevice && y < vh * 1.2) {
     const p = Math.min(1, Math.max(0, y / vh));
-    heroDevice.style.setProperty('--hy', (p * -32).toFixed(1) + 'px');
-    heroDevice.style.setProperty('--hs', (1 + p * 0.03).toFixed(4));
+    heroDevice.style.setProperty('--hy', (p * -24).toFixed(1) + 'px');
+    heroDevice.style.setProperty('--hs', (1 + p * 0.025).toFixed(4));
   }
   if (manifesto && mLines.length) {
     if (reducedMotion) {
       mLines.forEach(l => l.classList.add('lit'));
     } else {
-      const mp = Math.min(1, Math.max(0, (y - mTop + vh * 0.25) / (mHeight + vh * 0.35)));
+      const start = mTop - vh * 0.72;
+      const span = Math.max(vh * 0.45, mHeight * 0.85);
+      const mp = Math.min(1, Math.max(0, (y - start) / span));
       const lit = Math.max(1, Math.ceil(mp * mLines.length));
       mLines.forEach((l, i) => l.classList.toggle('lit', i < lit));
     }
@@ -84,27 +201,45 @@ function paintScroll() {
   ticking = false;
 }
 
-window.addEventListener('resize', () => { cacheLayout(); positionTabIndicator(); cacheCarousel(); }, { passive: true });
-window.addEventListener('load', () => { cacheLayout(); positionTabIndicator(); cacheCarousel(); paintScroll(); }, { once: true });
+window.addEventListener('resize', () => {
+  cacheLayout();
+  positionTabIndicator();
+  cacheCarousel();
+}, { passive: true });
+window.addEventListener('load', () => {
+  cacheLayout();
+  positionTabIndicator();
+  cacheCarousel();
+  revealVisibleNow();
+  paintScroll();
+}, { once: true });
 window.addEventListener('scroll', () => {
   if (!ticking) { ticking = true; requestAnimationFrame(paintScroll); }
 }, { passive: true });
 cacheLayout();
 paintScroll();
 
-/* ---------- Reveal Observer ---------- */
+/* ---------- Reveal Observer (Immediate reveal on fast anchor jumps) ---------- */
+const revealEls = Array.from(document.querySelectorAll('.reveal'));
+function revealVisibleNow() {
+  revealEls.forEach(el => {
+    const r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight * 1.05 && r.bottom > -40) el.classList.add('in');
+  });
+}
 if ('IntersectionObserver' in window && !reducedMotion) {
   const io = new IntersectionObserver(entries => {
     entries.forEach(en => {
       if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
     });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  }, { rootMargin: '0px 0px -2% 0px', threshold: 0.01 });
+  revealEls.forEach(el => io.observe(el));
 } else {
-  document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+  revealEls.forEach(el => el.classList.add('in'));
 }
+revealVisibleNow();
 
-/* ---------- Highlights Snap Carousel (Cached Offsets = Zero Scroll Reflow!) ---------- */
+/* ---------- Highlights Snap Carousel (Cached Offsets = Zero Scroll Reflow) ---------- */
 const carousel = document.getElementById('highlights-track');
 const prevBtn = document.getElementById('hl-prev');
 const nextBtn = document.getElementById('hl-next');
@@ -146,9 +281,9 @@ function scrollToSlide(i) {
   carousel.scrollTo({ left: cardOffsets[idx], behavior: reducedMotion ? 'auto' : 'smooth' });
 }
 
-prevBtn?.addEventListener('click', () => scrollToSlide(getActiveSlide() - 1));
-nextBtn?.addEventListener('click', () => scrollToSlide(getActiveSlide() + 1));
-dots.forEach((d, i) => d.addEventListener('click', () => scrollToSlide(i)));
+prevBtn?.addEventListener('click', e => { scrollToSlide(getActiveSlide() - 1); if (e.detail > 0) e.currentTarget.blur(); });
+nextBtn?.addEventListener('click', e => { scrollToSlide(getActiveSlide() + 1); if (e.detail > 0) e.currentTarget.blur(); });
+dots.forEach((d, i) => d.addEventListener('click', e => { scrollToSlide(i); if (e.detail > 0) e.currentTarget.blur(); }));
 carousel?.addEventListener('scroll', () => {
   if (!cTicking) { cTicking = true; requestAnimationFrame(updateCarouselUI); }
 }, { passive: true });
@@ -170,7 +305,7 @@ const scEq = document.getElementById('sc-eq');
 
 const SHOWCASE = {
   launch: {
-    src: 'assets/ui/meet_vibe.webp',
+    src: './assets/ui/meet_vibe.webp',
     alt: 'Vibe minimalist launch screen on pure OLED black',
     title: 'Instant cold launch.',
     body: 'No splash spinners, no web wrappers, and no waiting. Native Android code opens Vibe straight into your music in a fraction of a second.',
@@ -178,7 +313,7 @@ const SHOWCASE = {
     showEq: false
   },
   nowplaying: {
-    src: 'assets/ui/nowplaying.webp',
+    src: './assets/ui/nowplaying.webp',
     alt: 'Vibe Now Playing screen with waveform and controls',
     title: 'Made for the chorus.',
     body: 'High-contrast album art, fluid waveform seeking, and one-hand playback controls anchored cleanly against true #000000 black.',
@@ -186,7 +321,7 @@ const SHOWCASE = {
     showEq: false
   },
   lyrics: {
-    src: 'assets/ui/lyrics.webp',
+    src: './assets/ui/lyrics.webp',
     alt: 'Vibe bilingual synced lyrics screen',
     title: 'Every word, right on beat.',
     body: 'Bilingual, time-aligned lyrics follow the song smoothly so every line lands effortlessly across English, Hindi, and regional tracks.',
@@ -194,7 +329,7 @@ const SHOWCASE = {
     showEq: false
   },
   ai: {
-    src: 'assets/ui/vibe_ai.webp',
+    src: './assets/ui/vibe_ai.webp',
     alt: 'Vibe AI playlists and mood blends screen',
     title: 'Intelligence that stays quiet.',
     body: 'Ask in English or Hinglish, blend two moods, match songs from lyrics, or launch Focus and Bhakti mixes—then vanish when you just want to listen.',
@@ -202,7 +337,7 @@ const SHOWCASE = {
     showEq: false
   },
   controls: {
-    src: 'assets/ui/nowplaying.webp',
+    src: './assets/ui/nowplaying.webp',
     alt: 'Vibe Now Playing studio audio controls preview',
     title: 'Studio acoustics, built in.',
     body: 'Shape every track with a 5-band Equalizer, Bass Boost, 3D Surround, Spatial Audio, Sound Check, and equal-power crossfade.',
@@ -235,12 +370,13 @@ function selectTab(btn) {
       scImg.src = data.src;
       scImg.alt = data.alt;
       scImg.classList.remove('swapping');
-    }, reducedMotion ? 0 : 120);
+    }, reducedMotion ? 0 : 110);
   }
   if (scTitle) scTitle.textContent = data.title;
   if (scBody) scBody.textContent = data.body;
   if (scChips) {
     scChips.innerHTML = '';
+    scChips.classList.toggle('four-up', data.chips.length === 4);
     data.chips.forEach(c => {
       const li = document.createElement('li');
       li.textContent = c;
@@ -250,7 +386,10 @@ function selectTab(btn) {
   if (scEq) scEq.hidden = !data.showEq;
 }
 
-tabBtns.forEach(b => b.addEventListener('click', () => selectTab(b)));
+tabBtns.forEach(b => b.addEventListener('click', e => {
+  selectTab(b);
+  if (e.detail > 0) b.blur();
+}));
 requestAnimationFrame(positionTabIndicator);
 
 /* ---------- Interactive 5-Band EQ Presets ---------- */
@@ -261,20 +400,22 @@ const EQ_PRESETS = {
 };
 const eqFills = Array.from(document.querySelectorAll('.eq-fill'));
 document.querySelectorAll('[data-eq]').forEach(btn => {
-  btn.addEventListener('click', () => {
+  btn.addEventListener('click', e => {
     document.querySelectorAll('[data-eq]').forEach(b => b.classList.toggle('active', b === btn));
     const vals = EQ_PRESETS[btn.dataset.eq] || EQ_PRESETS.spatial;
     eqFills.forEach((el, i) => el.style.setProperty('--lvl', String(vals[i])));
+    if (e.detail > 0) btn.blur();
   });
 });
 
 /* ---------- Accordions ---------- */
 document.querySelectorAll('.acc-trigger').forEach(btn => {
-  btn.addEventListener('click', () => {
+  btn.addEventListener('click', e => {
     const exp = btn.getAttribute('aria-expanded') === 'true';
     btn.setAttribute('aria-expanded', String(!exp));
     document.getElementById(btn.getAttribute('aria-controls'))?.classList.toggle('open', !exp);
     setTimeout(cacheLayout, 360);
+    if (e.detail > 0) btn.blur();
   });
 });
 
@@ -331,7 +472,7 @@ function parseRelease(data) {
 
 applyRelease(FALLBACK_RELEASE);
 try {
-  const cached = sessionStorage.getItem('vibe-rel-v2');
+  const cached = sessionStorage.getItem('vibe-rel-v3');
   if (cached) applyRelease(JSON.parse(cached));
   else {
     fetch(REPO_API, { headers: { Accept: 'application/vnd.github+json' } })
@@ -340,7 +481,7 @@ try {
         if (!data) return;
         const parsed = parseRelease(data);
         applyRelease(parsed);
-        try { sessionStorage.setItem('vibe-rel-v2', JSON.stringify(parsed)); } catch {}
+        try { sessionStorage.setItem('vibe-rel-v3', JSON.stringify(parsed)); } catch {}
       })
       .catch(() => {});
   }
@@ -349,17 +490,18 @@ try {
 /* ---------- Copy SHA-256 & Copy Email (Zero Layout Shift) ---------- */
 const shaCopy = document.getElementById('sha-copy');
 const shaState = document.getElementById('sha-state');
-shaCopy?.addEventListener('click', () => {
+shaCopy?.addEventListener('click', e => {
   const val = shaCopy.dataset.sha || FALLBACK_RELEASE.sha256;
   navigator.clipboard?.writeText(val).then(() => {
     if (shaState) { shaState.textContent = 'Copied ✓'; shaState.classList.add('done'); }
     setTimeout(() => { if (shaState) { shaState.textContent = 'Copy SHA-256'; shaState.classList.remove('done'); } }, 1800);
   }).catch(() => {});
+  if (e.detail > 0) shaCopy.blur();
 });
 
 const copyEmailBtn = document.getElementById('copy-email-btn');
 const copyEmailLabel = document.getElementById('copy-email-label');
-copyEmailBtn?.addEventListener('click', () => {
+copyEmailBtn?.addEventListener('click', e => {
   navigator.clipboard?.writeText('anandsudeep9430@gmail.com').then(() => {
     copyEmailBtn.classList.add('copied');
     if (copyEmailLabel) copyEmailLabel.textContent = 'Copied ✓';
@@ -368,6 +510,7 @@ copyEmailBtn?.addEventListener('click', () => {
       if (copyEmailLabel) copyEmailLabel.textContent = 'Copy Email';
     }, 1800);
   }).catch(() => {});
+  if (e.detail > 0) copyEmailBtn.blur();
 });
 
 document.getElementById('card-dl')?.addEventListener('click', e => {
