@@ -1,44 +1,43 @@
 {
-  "latestVersionCode": 1,
+  "latestVersionCode": 2,
   "minRequiredVersionCode": 1,
-  "versionName": "1.0",
-  "buildLabel": "O.S.A.27",
+  "versionName": "1.1",
   "mandatory": false,
-  "apkUrl": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest/download/app-universal-release.apk",
-  "sha256": "27627da4d94244da9a3a4df112a9d3b3fe2de90e9bcc717b25cc5fdb7e77b17a",
-  "sizeBytes": 13875641,
-  "sizeMb": 13.23,
+  "apkUrl": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.1/app-universal-release.apk",
+  "sha256": "9c57af799f863fec9050cbef31e78143d5e33ce3d7ec1d5a3ab433c2331a6d01",
+  "sizeBytes": 13892025,
+  "sizeMb": 13.25,
   "minSdk": 26,
   "targetSdk": 35,
   "apks": {
     "universal": {
-      "label": "Universal — Recommended for All Android Phones",
-      "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest/download/app-universal-release.apk",
-      "sha256": "27627da4d94244da9a3a4df112a9d3b3fe2de90e9bcc717b25cc5fdb7e77b17a",
-      "sizeBytes": 13875641,
-      "sizeMb": 13.23
+      "label": "Universal \u2014 Recommended for All Android Phones",
+      "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.1/app-universal-release.apk",
+      "sha256": "9c57af799f863fec9050cbef31e78143d5e33ce3d7ec1d5a3ab433c2331a6d01",
+      "sizeBytes": 13892025,
+      "sizeMb": 13.25
     },
     "arm64-v8a": {
-      "label": "arm64-v8a — Modern 64-bit Phones",
-      "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest/download/app-arm64-v8a-release.apk",
-      "sha256": "4abc98969d21ff42ca5832f7686331d19836bd2f4dc12568c3282a9c79c19755",
-      "sizeBytes": 5995075,
-      "sizeMb": 5.72
+      "label": "arm64-v8a \u2014 Modern 64-bit Phones",
+      "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.1/app-arm64-v8a-release.apk",
+      "sha256": "cb4c9e3dd6dc209904e133dbbbf411867d4c6b548f59d20aaedde121c9a4f434",
+      "sizeBytes": 6011459,
+      "sizeMb": 5.73
     },
     "armeabi-v7a": {
-      "label": "armeabi-v7a — Older 32-bit Phones",
-      "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest/download/app-armeabi-v7a-release.apk",
-      "sha256": "a176eaa9ed0c9f0c682fd2d4be19fee412692e775d46d11385d25456043adfc8",
-      "sizeBytes": 4992961,
-      "sizeMb": 4.76
+      "label": "armeabi-v7a \u2014 Older 32-bit Phones",
+      "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.1/app-armeabi-v7a-release.apk",
+      "sha256": "2052ed973311b5cc7a06c6fa3d55ae8bb8226e43e7647e02ccc77ab178276e6e",
+      "sizeBytes": 5009345,
+      "sizeMb": 4.78
     }
   },
   "changelog": [
-    "Fixed charging/thermal freeze (timeline, colorful 36-bar spectrum wave, and popup frosted blur stay live while charging).",
-    "Removed 0.96x popup shrink (zero left/right vertical side borders behind dialogs and sheets).",
-    "Fixed Playing Next drag-reorder overlap, atomic queue commit, and tighter spacing below header.",
-    "Hardened auto-updater: suspend background worker, BAL-safe Android 14-17 installer routing, 10s multi-mirror fetch, IO-thread SHA-256 verification, and manual Check for Updates in Settings.",
-    "Verified 16 KB ZIP & ELF/RELRO alignment across all 3 CN=Sudeep Anand signed Release APKs."
+    "Apple Music iOS 27 Liquid Glass Main Player redesign with open transport controls, centered quality badge (`320k` / `Cached` / `Offline`), and one symmetrical 4-icon bottom Liquid Glass bar (`Lyrics`, `Controls`, `Sleep Timer`, `Queue`).",
+    "True Apple iOS frosted glass Lyrics box with continuously mounted blurred artwork, specular hairline rim, feathered top/bottom scroll fades, uniform Devanagari-safe typography with permanent `12.dp` spacing, and floating `Aa \u2022 Quote` top-end pill.",
+    "Expanding Liquid Glass scrubber with translucent magnifying-lens thumb, haptic ticks, compact centered Sleep Timer top-bar pill, and relocated `Output Device` card inside `Controls`.",
+    "Fixed live timeline progression & zero-duration track sync, adaptive portrait + two-pane side-by-side Lyrics mode, `@Immutable` state models, and hardware max refresh-rate locking (120Hz / 144Hz / 240Hz / 265Hz+ ready).",
+    "Verified `CN=Sudeep Anand` v2 signature, seamless in-place upgrade from `v1.0` (`versionCode = 1 \u2192 2`), and 16 KB ZIP alignment across all 3 Release APKs."
   ],
-  "updatedAt": "2026-12-30T19:55:00Z"
+  "updatedAt": "2026-12-30T20:58:49Z"
 }
