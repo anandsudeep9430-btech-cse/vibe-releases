@@ -1,5 +1,10 @@
 *.apk
 *.jks
 *.keystore
+local.properties
 google-services.json
 .DS_Store
+*.bak
+*.tmp
+*.orig
+*~

@@ -1,11 +1,20 @@
 # Vibe — Official Android Releases
 
-Official free direct downloads for **Vibe** (`com.sudeep.vibe`) — **Build O.S.A.27 (2027 Final Stable · `v1.0`)**, ultra-light `3.1 MB` universal APK for Android phones and tablets.
+Official direct downloads and static auto-update metadata for **Vibe** (`com.sudeep.vibe`), crafted by **Sudeep Anand**.
 
 - **Official Website:** [anandsudeep9430-btech-cse.github.io/vibe-releases](https://anandsudeep9430-btech-cse.github.io/vibe-releases/)
-- **Direct APK Download:** [Releases → Latest](https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest/download/Vibe-latest.apk)
-- **Auto-Update Feed:** `latest.json` (compatible with [Obtainium](https://obtainium.imranr.dev/))
-- **SHA-256 Verification:** `cc6127dfc6047162acd507a5e2a1b4a51444a81a701669a449f7697d8c70bcb7` (also in `SHA256SUMS.txt`)
-- **Creator & Support:** Sudeep Anand · `anandsudeep9430@gmail.com`
+- **Latest Release:** [`v1.0-osa27`](https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/tag/v1.0-osa27) (`versionCode 1`, `versionName 1.0`)
+- **In-App Auto-Updater Feed:** `version.json` (read by `VibeUpdateManager.kt`)
+- **Remote API Config Feed:** `config.json` (read by `VibeNetworkEngine.kt`)
+- **Checksums:** `SHA256SUMS.txt` (verified HTTPS + SHA-256)
+- **Contact:** `anandsudeep9430@gmail.com`
 
-> Closed-source distribution: this repository hosts **only** the signed release APK, checksum, download website, and update metadata — no private source code or signing keys.
+### Latest Published Assets (`v1.0-osa27`)
+
+| Asset | Size | SHA-256 |
+|---|---:|---|
+| `app-arm64-v8a-release.apk` | 5.93 MB (`6219659` B) | `d67d9d0e85496169273a62cdd056fa903a6b085f97d46cbe9f4a114b660752dc` |
+| `app-armeabi-v7a-release.apk` | 4.96 MB (`5201161` B) | `6b0c3782f48805c5e4a0d3bb4f92bbb790eef480dc19e9c3288d17cb54a163b6` |
+| `app-universal-release.apk` | 13.53 MB (`14182145` B) | `244c438bbef4fa8d6a5a2e2b299edf33052423fd3b6f9a9cf22360262de6bb96` |
+
+> Closed-source distribution: this repository hosts only the download website, checksums, and release metadata — never private source code or signing keys.
