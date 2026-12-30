@@ -33,11 +33,11 @@
     }
   },
   "changelog": [
-    "Apple Music iOS 27 Liquid Glass Main Player redesign with open transport controls, centered quality badge (`320k` / `Cached` / `Offline`), and one symmetrical 4-icon bottom Liquid Glass bar (`Lyrics`, `Controls`, `Sleep Timer`, `Queue`).",
-    "True Apple iOS frosted glass Lyrics box with continuously mounted blurred artwork, specular hairline rim, feathered top/bottom scroll fades, uniform Devanagari-safe typography with permanent `12.dp` spacing, and floating `Aa \u2022 Quote` top-end pill.",
-    "Expanding Liquid Glass scrubber with translucent magnifying-lens thumb, haptic ticks, compact centered Sleep Timer top-bar pill, and relocated `Output Device` card inside `Controls`.",
-    "Fixed live timeline progression & zero-duration track sync, adaptive portrait + two-pane side-by-side Lyrics mode, `@Immutable` state models, and hardware max refresh-rate locking (120Hz / 144Hz / 240Hz / 265Hz+ ready).",
-    "Verified `CN=Sudeep Anand` v2 signature, seamless in-place upgrade from `v1.0` (`versionCode = 1 \u2192 2`), and 16 KB ZIP alignment across all 3 Release APKs."
+    "Apple Music iOS 27 Liquid Glass Main Player redesign with open transport controls, centered quality badge (320k / Cached / Offline), and one symmetrical 4-icon bottom Liquid Glass bar (Lyrics, Controls, Sleep Timer, Queue).",
+    "True Apple iOS frosted glass Lyrics box with continuously mounted blurred artwork, specular hairline rim, feathered top/bottom scroll fades, uniform Devanagari-safe typography with permanent 12dp spacing, and floating Aa \u2022 Quote top-end pill.",
+    "Expanding Liquid Glass scrubber with translucent magnifying-lens thumb, haptic ticks, compact centered Sleep Timer top-bar pill, and relocated Output Device card inside Controls.",
+    "Fixed live timeline progression & zero-duration track sync, adaptive portrait + two-pane side-by-side Lyrics mode, @Immutable state models, and hardware max refresh-rate locking (120Hz / 144Hz / 240Hz / 265Hz+ ready).",
+    "Verified CN=Sudeep Anand v2 signature, seamless in-place upgrade from v1.0 (versionCode 1 \u2192 2), and 16 KB ZIP alignment across all 3 Release APKs."
   ],
   "updatedAt": "2026-12-30T20:58:49Z"
 }
