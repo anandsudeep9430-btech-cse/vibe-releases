@@ -5,39 +5,39 @@
   "buildLabel": "O.S.A.27",
   "mandatory": false,
   "apkUrl": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest/download/app-universal-release.apk",
-  "sha256": "244c438bbef4fa8d6a5a2e2b299edf33052423fd3b6f9a9cf22360262de6bb96",
-  "sizeBytes": 14182145,
-  "sizeMb": 13.53,
+  "sha256": "c7288962d280306c3c0221c98eedae8c74893e81c6a84ee30ff04846ad860d2c",
+  "sizeBytes": 13859257,
+  "sizeMb": 13.22,
   "minSdk": 26,
   "targetSdk": 35,
   "apks": {
+    "universal": {
+      "label": "Universal — Recommended for All Android Phones",
+      "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest/download/app-universal-release.apk",
+      "sha256": "c7288962d280306c3c0221c98eedae8c74893e81c6a84ee30ff04846ad860d2c",
+      "sizeBytes": 13859257,
+      "sizeMb": 13.22
+    },
     "arm64-v8a": {
-      "label": "arm64-v8a — Recommended for Android 15 & Modern 64-bit Phones",
+      "label": "arm64-v8a — Modern 64-bit Phones",
       "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest/download/app-arm64-v8a-release.apk",
-      "sha256": "d67d9d0e85496169273a62cdd056fa903a6b085f97d46cbe9f4a114b660752dc",
-      "sizeBytes": 6219659,
-      "sizeMb": 5.93
+      "sha256": "b672dd0d3d1be2ad27abc0e895c3a0dd63b1a4112c733e7f8aa4d5b6575a4c83",
+      "sizeBytes": 5978691,
+      "sizeMb": 5.70
     },
     "armeabi-v7a": {
       "label": "armeabi-v7a — Older 32-bit Phones",
       "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest/download/app-armeabi-v7a-release.apk",
-      "sha256": "6b0c3782f48805c5e4a0d3bb4f92bbb790eef480dc19e9c3288d17cb54a163b6",
-      "sizeBytes": 5201161,
-      "sizeMb": 4.96
-    },
-    "universal": {
-      "label": "universal — All ARM Phones",
-      "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest/download/app-universal-release.apk",
-      "sha256": "244c438bbef4fa8d6a5a2e2b299edf33052423fd3b6f9a9cf22360262de6bb96",
-      "sizeBytes": 14182145,
-      "sizeMb": 13.53
+      "sha256": "ba7b02c1764157bb01a0ddb6965156681a4fec63dd1f59ee5696b99b537a9526",
+      "sizeBytes": 4976577,
+      "sizeMb": 4.75
     }
   },
   "changelog": [
-    "Smart ABI auto-selection updater downloads the smallest verified APK (arm64-v8a 5.93 MB, armeabi-v7a 4.96 MB, universal 13.53 MB) with strict HTTPS + SHA-256 verification.",
-    "Signed CN=Sudeep Anand release builds sharing versionCode 1 with Conscrypt TLS 1.3 (Android 8–9), 16 KB page-size alignment, and Baseline Profiles.",
-    "Full 2027 suite: 3-tier global catalog, unlimited paginated playlist imports, 7 sort modes, folders, pins, notes, Home Screen widgets, Vibe Replay, Lyric Quote cards, A–B Loop, Mono Audio, Android Auto, and Predictive Back.",
-    "Zero-heating Thermal Guard pauses idle animations and drops paused Home CPU to ~0–1% while scaling cleanly up to peak display refresh rates during motion."
+    "2027 Stable Launch: 21 deep UI, animation, keyboard-anchoring, and touch-response fixes across the entire app.",
+    "Universal signed CN=Sudeep Anand APK (13.22 MB) plus compact arm64-v8a (5.70 MB) & armeabi-v7a (4.75 MB) builds with 16 KB page-size alignment.",
+    "3-tier global music catalog, offline 320 kbps M4A with cached synced lyrics, unlimited sequential playlists, and Vibe AI Personal DJ.",
+    "Spatial Atmos 3D, Studio 5-Band EQ, A–B Loop, Mono Audio, Android Auto, Home Screen widgets, and Thermal Guard."
   ],
-  "updatedAt": "2026-12-30T09:30:00Z"
+  "updatedAt": "2026-12-30T16:45:00Z"
 }
