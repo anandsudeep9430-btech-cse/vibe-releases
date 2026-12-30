@@ -1,0 +1,19 @@
+{
+  "configVersion": 1,
+  "saavnMirrors": [
+    "https://saavn.sumit.co",
+    "https://saavn.dev"
+  ],
+  "providerPriority": [
+    "jiosaavn",
+    "innertube",
+    "soundcloud"
+  ],
+  "connectTimeoutMs": 3500,
+  "readTimeoutMs": 5000,
+  "edgeProxyUrl": "",
+  "enableInnerTube": true,
+  "enableSoundCloud": true,
+  "officialWebsiteUrl": "https://anandsudeep9430-btech-cse.github.io/vibe-releases/",
+  "notes": "Set edgeProxyUrl to your deployed Cloudflare Worker URL (e.g. https://vibe-edge-cache.<subdomain>.workers.dev) to enable global edge caching with zero APK update."
+}

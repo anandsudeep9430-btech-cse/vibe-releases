@@ -8,6 +8,18 @@
       ]
     },
     {
+      "source": "/version.json",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=120" }
+      ]
+    },
+    {
+      "source": "/config.json",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=120" }
+      ]
+    },
+    {
       "source": "/latest.json",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=300" }

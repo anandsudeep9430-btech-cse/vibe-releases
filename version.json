@@ -1,0 +1,21 @@
+{
+  "latestVersionCode": 1,
+  "minRequiredVersionCode": 1,
+  "versionName": "1.0",
+  "buildLabel": "O.S.A.27",
+  "mandatory": false,
+  "apkUrl": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest/download/Vibe-latest.apk",
+  "sha256": "cc6127dfc6047162acd507a5e2a1b4a51444a81a701669a449f7697d8c70bcb7",
+  "sizeBytes": 3289704,
+  "sizeMb": 3.14,
+  "minSdk": 26,
+  "targetSdk": 35,
+  "signerDn": "CN=Sudeep Anand",
+  "certSha256": "51872f85351d90f0c3f929cdc5756c83b2fd121db445281ffb8a04dddbcc8330",
+  "changelog": [
+    "Verified signed Build O.S.A.27 universal 4-ABI release APK (3.1 MB, 16 KB page-size aligned, APK Signature Scheme v2).",
+    "Pure OLED dark & Porcelain Light themes, adaptive high-refresh motion, Vibe AI personal DJ, bilingual synced lyrics, and studio acoustics.",
+    "Next signed release update bundles Conscrypt TLS 1.3, unlimited playlist imports, 7 sort modes, folders, pins, Home Screen widgets, Vibe Replay, Lyric Quote cards, AutoMix, Per-Device EQ, Batch Downloads, and Android Auto."
+  ],
+  "updatedAt": "2026-12-30T08:15:00Z"
+}

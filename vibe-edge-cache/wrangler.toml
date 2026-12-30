@@ -1,0 +1,9 @@
+name = "vibe-edge-cache"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+ALLOWED_ORIGINS = "*"
+CACHE_TTL_SEARCH_SEC = "900"
+CACHE_TTL_CHARTS_SEC = "21600"
+CACHE_TTL_LYRICS_SEC = "2592000"

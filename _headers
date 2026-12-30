@@ -6,5 +6,11 @@
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
+/version.json
+  Cache-Control: public, max-age=120
+
+/config.json
+  Cache-Control: public, max-age=120
+
 /latest.json
   Cache-Control: public, max-age=300

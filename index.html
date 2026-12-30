@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#000000" />
   <title>Vibe — Pure Sound. Nothing in the Way.</title>
-  <meta name="description" content="An ultra-fast OLED music player for Android with studio acoustics, Vibe AI, synced lyrics, instant search, and zero ads. 3.1 MB native APK, free forever. Created by Sudeep Anand." />
+  <meta name="description" content="An ultra-fast OLED music player for Android with studio acoustics, global 3-tier search, unlimited playlists, Home Screen widgets, Vibe Replay, synced lyrics, Android Auto, and zero ads. Created by Sudeep Anand." />
   <meta property="og:title" content="Vibe — Pure Sound. Nothing in the Way." />
-  <meta property="og:description" content="Pure OLED black. High-refresh motion. 3.1 MB native Android APK. Zero ads." />
+  <meta property="og:description" content="Pure OLED black. Up to 240Hz motion. Studio acoustics, Vibe AI, unlimited playlists, and zero ads." />
   <meta property="og:image" content="./assets/ui/og-preview.jpg" />
   <meta property="og:url" content="https://anandsudeep9430-btech-cse.github.io/vibe-releases/" />
   <meta property="og:type" content="website" />
@@ -20,11 +20,11 @@
   <link rel="apple-touch-icon" href="./assets/vibe-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <!-- Non-blocking async Inter load: zero render delay on mobile cellular -->
+  <!-- Non-blocking async Inter load: zero render delay on cellular -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" /></noscript>
   <link rel="preload" as="image" href="./assets/ui/nowplaying-hero.webp" fetchpriority="high" />
-  <!-- Zero-FOUC synchronous theme init + dynamic host canonical sync -->
+  <!-- Zero-FOUC synchronous theme init + dynamic canonical sync for dual-URL hosting -->
   <script>
     (function () {
       try {
@@ -64,7 +64,7 @@
   </script>
 </head>
 <body>
-  <!-- Sticky Liquid Glass Top Bar (52px) -->
+  <!-- Sticky Liquid Glass Product Bar (52px) -->
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="#top" aria-label="Vibe home">
@@ -72,11 +72,11 @@
         <span>Vibe</span>
       </a>
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#film">Film</a>
+        <a href="#overview">Overview</a>
         <a href="#highlights">Highlights</a>
-        <a href="#explore">Explore</a>
+        <a href="#acoustics">Acoustics</a>
+        <a href="#library">Library</a>
         <a href="#specs">Specs</a>
-        <a href="#creator">Creator</a>
       </nav>
       <div class="nav-actions">
         <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle Dark or Light mode">
@@ -94,8 +94,10 @@
       <div class="mobile-drawer-inner">
         <nav aria-label="Mobile navigation">
           <a href="#film">Watch the film</a>
+          <a href="#overview">Overview</a>
           <a href="#highlights">Highlights</a>
-          <a href="#explore">Explore</a>
+          <a href="#acoustics">Acoustics</a>
+          <a href="#library">Library</a>
           <a href="#specs">Specs</a>
           <a href="#download">Download</a>
           <a href="#creator">Creator</a>
@@ -105,34 +107,31 @@
   </header>
 
   <main id="top">
-    <!-- Section 1 — Cinematic Above-the-Fold Hero -->
+    <!-- Section 1 — Cinematic Hero -->
     <section class="hero container">
       <p class="hero-eyebrow h-in" style="--d:0ms">Vibe for Android</p>
       <h1 class="h-in" style="--d:0ms">Pure sound. Nothing in the way.</h1>
-      <p class="hero-sub h-in" style="--d:50ms">An ultra-fast OLED music player with studio acoustics, instant search, and zero ads.</p>
+      <p class="hero-sub h-in" style="--d:50ms">An ultra-fast OLED music player with studio acoustics, global song search, unlimited playlists, and zero ads.</p>
       <div class="hero-actions h-in" style="--d:80ms">
         <a class="btn-cta" id="hero-dl" href="https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest/download/Vibe-latest.apk">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
           <span>Download Vibe</span>
         </a>
-        <div class="hero-links">
-          <a class="btn-text" href="#film">Watch the film <span class="chev" aria-hidden="true">›</span></a>
-          <a class="btn-text" href="#highlights">See what’s inside <span class="chev" aria-hidden="true">›</span></a>
-        </div>
+        <a class="btn-text" href="#film">Watch the film <span class="chev" aria-hidden="true">›</span></a>
       </div>
-      <p class="hero-meta tnum h-in" id="hero-meta" style="--d:110ms">v1.0 · O.S.A.27 • 3.1 MB • Free forever • Android 8.0 or later</p>
+      <p class="hero-meta tnum h-in" id="hero-meta" style="--d:110ms">v1.0 · O.S.A.27 • 3.1 MB • Free forever • Android 8.0+</p>
 
       <div class="hero-stage h-in" style="--d:140ms">
         <div class="device hero-device" id="hero-device">
           <div class="device-screen">
             <span class="device-cam" aria-hidden="true"></span>
-            <img src="./assets/ui/nowplaying-hero.webp" alt="Vibe Now Playing screen on OLED Android display" width="720" height="1521" fetchpriority="high" decoding="sync" />
+            <img src="./assets/ui/nowplaying-hero.webp" alt="Vibe Now Playing screen with ambient blur, Phone Speaker selector, and HQ 320k audio badge" width="720" height="1521" fetchpriority="high" decoding="sync" />
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 2 — Recovered Official Intro Film Stage -->
+    <!-- Section 2 — Official Intro Film Stage -->
     <section id="film" class="section film-section">
       <div class="container">
         <div class="film-layout reveal">
@@ -154,7 +153,6 @@
                 <source src="./assets/ui/vibe-intro-web.mp4" type="video/mp4" />
               </video>
 
-              <!-- Tactile Liquid Glass Playback Pill -->
               <div class="film-overlay-controls">
                 <button class="film-ctrl-btn" id="film-play-btn" type="button" aria-label="Pause film" aria-pressed="true">
                   <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1.2"/><rect x="14" y="4" width="4" height="16" rx="1.2"/></svg>
@@ -201,23 +199,23 @@
       </div>
     </section>
 
-    <!-- Section 3 — Editorial Manifesto (Desktop sticky scrub; Mobile/Tablet clean non-sticky flow) -->
-    <section class="manifesto" id="manifesto" aria-label="Design manifesto">
+    <!-- Section 3 — Scroll-Illuminated Manifesto -->
+    <section class="manifesto" id="overview" aria-label="Design manifesto">
       <div class="manifesto-inner container-narrow">
         <div class="manifesto-copy">
           <p class="m-line lit">Music players got bloated.</p>
-          <p class="m-line">Ads before the chorus. Lag between every tap.</p>
-          <p class="m-line">So Vibe was engineered from scratch in 3.1 megabytes.</p>
-          <p class="m-line">Pure OLED black. Up to 240Hz motion. Every feature free.</p>
+          <p class="m-line">Ads before the chorus. Lag between every tap. Arbitrary playlist caps.</p>
+          <p class="m-line">So Vibe was engineered from scratch to run at your screen’s full refresh rate.</p>
+          <p class="m-line">Pure OLED black. Global 3-tier catalog. Automatic in-app updates. Every feature free.</p>
         </div>
       </div>
     </section>
 
-    <!-- Section 4 — "Get the highlights." (Balanced 5 Hardware Cards) -->
+    <!-- Section 4 — "Get the highlights." (7 Concentric Hardware Cards) -->
     <section id="highlights" class="section defer">
       <div class="container">
         <div class="section-head reveal">
-          <p class="section-kicker">Overview</p>
+          <p class="section-kicker">Highlights</p>
           <h2>Get the highlights.</h2>
         </div>
       </div>
@@ -225,14 +223,14 @@
       <div class="carousel" id="highlights-track" tabindex="0" aria-label="Vibe highlights carousel">
         <article class="hl-card">
           <div>
-            <h3>Pure OLED. Up to 240Hz.</h3>
-            <p>GPU-only motion and fast native launch—silky across every swipe, tab, and track change.</p>
+            <h3>Unlimited Playlists &amp; Precision Sorting.</h3>
+            <p>Import playlists of any size—no 100-song cap—from Spotify, YouTube Music, Apple Music, or Amazon Music. Sort by Custom Order, Title, Artist, Album, Duration, or Most Played.</p>
           </div>
           <div class="hl-visual">
             <div class="mini-phone">
               <div class="mini-screen">
                 <span class="mini-cam" aria-hidden="true"></span>
-                <img src="./assets/ui/home.webp" alt="Vibe Home screen in OLED Dark" width="600" height="1268" loading="lazy" decoding="async" />
+                <img src="./assets/ui/library-dark.webp" alt="Vibe Library with pins, folders, playlist import, and 2x2 album mosaic" width="600" height="1268" loading="lazy" decoding="async" />
               </div>
             </div>
           </div>
@@ -240,31 +238,76 @@
 
         <article class="hl-card">
           <div>
-            <h3>Studio DSP. Built In.</h3>
-            <p>5-band Equalizer, Bass Boost, 3D Surround, Spatial Audio, and equal-power crossfade inside Now Playing.</p>
+            <h3>Every Song, Found Fast.</h3>
+            <p>3-tier parallel search (JioSaavn, YouTube Music audio, SoundCloud fallback) with typo tolerance, 0ms cached recall, and near-zero buffer playback.</p>
           </div>
           <div class="hl-visual">
             <div class="mini-phone">
-              <div class="mini-screen dsp-mini-screen" aria-hidden="true">
+              <div class="mini-screen">
+                <span class="mini-cam" aria-hidden="true"></span>
+                <img src="./assets/ui/charts.webp" alt="Vibe Charts and Latest Drops discovery screen" width="600" height="1268" loading="lazy" decoding="async" />
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="hl-card">
+          <div>
+            <h3>Studio Acoustics &amp; AutoMix.</h3>
+            <p>AutoMix transitions, 180ms soft play/pause fades, 5-band Equalizer, Bass Boost, 3D Surround, Mono Audio, A–B loop, and per-device EQ memory.</p>
+          </div>
+          <div class="hl-visual">
+            <div class="mini-phone">
+              <div class="mini-screen">
+                <span class="mini-cam" aria-hidden="true"></span>
+                <img src="./assets/ui/controls.webp" alt="Vibe Controls sheet with A-B loop, Balance, Mono Audio, Speed, Pitch, and Bass Boost" width="600" height="1268" loading="lazy" decoding="async" />
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="hl-card">
+          <div>
+            <h3>Vibe Replay &amp; Lyric Quote Cards.</h3>
+            <p>Private on-device monthly &amp; all-time listening stats, synced lyrics with Aa scaling and Romanization, plus 1-tap shareable ambient lyric cards.</p>
+          </div>
+          <div class="hl-visual">
+            <div class="mini-phone">
+              <div class="mini-screen">
+                <span class="mini-cam" aria-hidden="true"></span>
+                <img src="./assets/ui/replay.webp" alt="Vibe Replay private on-device monthly and all-time listening stats" width="600" height="1268" loading="lazy" decoding="async" />
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="hl-card">
+          <div>
+            <h3>Home Screen Widgets &amp; Android Auto.</h3>
+            <p>4×1 and 4×2 OLED widgets for instant control, Quick Settings tile, launcher shortcuts, and full Android Auto browsing.</p>
+          </div>
+          <div class="hl-visual">
+            <div class="mini-phone">
+              <div class="mini-screen widget-mini-screen" aria-hidden="true">
                 <span class="mini-cam"></span>
-                <div class="dsp-mini-ui">
-                  <div class="dsp-mini-head">
-                    <span>Sound Engine</span>
-                    <span class="dsp-badge">ACTIVE</span>
+                <div class="widget-mini-ui">
+                  <div class="wm-time">09:41</div>
+                  <div class="wm-card">
+                    <div class="wm-row">
+                      <span class="wm-art"></span>
+                      <div class="wm-meta"><strong>Kesariya</strong><small>Arijit Singh · 320k</small></div>
+                    </div>
+                    <div class="wm-bar"><span></span></div>
+                    <div class="wm-ctrls">
+                      <span>‹</span><span class="wm-play">▶</span><span>›</span><span>♥</span>
+                    </div>
                   </div>
-                  <div class="dsp-mini-bars">
-                    <div class="dsp-mini-col"><span style="--lv:0.68"></span><small>60</small></div>
-                    <div class="dsp-mini-col"><span style="--lv:0.56"></span><small>230</small></div>
-                    <div class="dsp-mini-col"><span style="--lv:0.64"></span><small>910</small></div>
-                    <div class="dsp-mini-col"><span style="--lv:0.80"></span><small>3.6k</small></div>
-                    <div class="dsp-mini-col"><span style="--lv:0.88"></span><small>14k</small></div>
+                  <div class="wm-compact">
+                    <span class="wm-dot"></span><span>4×1 Compact Widget</span>
                   </div>
-                  <div class="dsp-mini-rows">
-                    <div class="dsp-row"><span>Spatial Audio</span><strong>ON</strong></div>
-                    <div class="dsp-row"><span>Bass Boost</span><strong>+6 dB</strong></div>
-                    <div class="dsp-row"><span>3D Surround</span><strong>ON</strong></div>
-                    <div class="dsp-row"><span>Crossfade</span><strong>4.0 s</strong></div>
-                    <div class="dsp-row"><span>Bitrate</span><strong>320k</strong></div>
+                  <div class="wm-auto">
+                    <span class="wm-badge">ANDROID AUTO</span>
+                    <small>Voice Search &amp; Queue</small>
                   </div>
                 </div>
               </div>
@@ -275,13 +318,13 @@
         <article class="hl-card">
           <div>
             <h3>Vibe AI. Quietly Brilliant.</h3>
-            <p>English &amp; Hinglish voice commands, Mood Blend, lyric matching, and Hum-to-Find.</p>
+            <p>Natural English &amp; Hinglish commands, circadian Autopilot, Mood Blend, Hum-to-Find, and 1-tap Song Radio.</p>
           </div>
           <div class="hl-visual">
             <div class="mini-phone">
               <div class="mini-screen">
                 <span class="mini-cam" aria-hidden="true"></span>
-                <img src="./assets/ui/vibe_ai.webp" alt="Vibe AI playlists and mood blends" width="600" height="1268" loading="lazy" decoding="async" />
+                <img src="./assets/ui/vibe_ai.webp" alt="Vibe AI Afternoon Autopilot and AI Playlists" width="600" height="1268" loading="lazy" decoding="async" />
               </div>
             </div>
           </div>
@@ -289,29 +332,14 @@
 
         <article class="hl-card">
           <div>
-            <h3>Your Playlists. Your Exact Order.</h3>
-            <p>Import from Spotify, YouTube Music, Apple Music, or Amazon Music. Drag any song right into place.</p>
+            <h3>Up to 240Hz+ Fluid Motion.</h3>
+            <p>Shared-element artwork transitions, Android Predictive Back gestures, adaptive high-refresh rendering, and thermal-smart battery efficiency.</p>
           </div>
           <div class="hl-visual">
             <div class="mini-phone">
               <div class="mini-screen">
                 <span class="mini-cam" aria-hidden="true"></span>
-                <img src="./assets/ui/charts.webp" alt="Vibe Charts and Latest Drops screen" width="600" height="1268" loading="lazy" decoding="async" />
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="hl-card">
-          <div>
-            <h3>Instant Search &amp; Synced Lyrics.</h3>
-            <p>Typo-tolerant lookup, 0ms cached recall, and live tap-to-seek bilingual lyrics.</p>
-          </div>
-          <div class="hl-visual">
-            <div class="mini-phone">
-              <div class="mini-screen">
-                <span class="mini-cam" aria-hidden="true"></span>
-                <img src="./assets/ui/lyrics.webp" alt="Vibe bilingual synced lyrics" width="600" height="1268" loading="lazy" decoding="async" />
+                <img src="./assets/ui/home.webp" alt="Vibe Home screen running on pure OLED black" width="600" height="1268" loading="lazy" decoding="async" />
               </div>
             </div>
           </div>
@@ -328,6 +356,8 @@
           <button class="c-dot" type="button" aria-label="Slide 3"></button>
           <button class="c-dot" type="button" aria-label="Slide 4"></button>
           <button class="c-dot" type="button" aria-label="Slide 5"></button>
+          <button class="c-dot" type="button" aria-label="Slide 6"></button>
+          <button class="c-dot" type="button" aria-label="Slide 7"></button>
         </div>
         <button class="carousel-btn" id="hl-next" type="button" aria-label="Next highlight">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
@@ -335,8 +365,8 @@
       </div>
     </section>
 
-    <!-- Section 5 — Interactive 5-Tab Feature Showcase (Zero Clipping at 360px!) -->
-    <section id="explore" class="section defer">
+    <!-- Section 5 — Interactive 6-Tab Feature Showcase (2D GPU Sliding Pill!) -->
+    <section id="acoustics" class="section defer">
       <div class="container">
         <div class="section-head centered reveal">
           <p class="section-kicker">Interactive Preview</p>
@@ -351,6 +381,7 @@
             <button class="seg-tab" type="button" role="tab" aria-selected="false" data-tab="lyrics">Lyrics</button>
             <button class="seg-tab" type="button" role="tab" aria-selected="false" data-tab="ai">Vibe AI</button>
             <button class="seg-tab" type="button" role="tab" aria-selected="false" data-tab="controls">Controls</button>
+            <button class="seg-tab" type="button" role="tab" aria-selected="false" data-tab="library">Library</button>
           </div>
         </div>
 
@@ -359,7 +390,7 @@
             <h3 id="sc-title">Instant cold launch.</h3>
             <p id="sc-body">No splash spinners, no web wrappers, and no waiting. Native Android code opens Vibe straight into your music in a fraction of a second.</p>
             <ul class="chip-list" id="sc-chips">
-              <li>3.1 MB Binary</li>
+              <li>Native Kotlin</li>
               <li>Pure OLED</li>
               <li>Zero Bloat</li>
             </ul>
@@ -390,24 +421,91 @@
                 <img id="sc-img" src="./assets/ui/meet_vibe.webp" alt="Vibe minimalist launch screen on pure OLED black" width="600" height="1268" loading="lazy" decoding="async" />
               </div>
             </div>
+
+            <!-- Real Dark / Light Phone Preview Toggle (authentic Library Dark & Light captures) -->
+            <div class="phone-theme-toggle" id="phone-theme-toggle" role="group" aria-label="Phone screenshot appearance">
+              <button class="pt-btn active" type="button" data-pt="dark" aria-pressed="true">OLED Dark</button>
+              <button class="pt-btn" type="button" data-pt="light" aria-pressed="false">Porcelain Light</button>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 6 — Specs Grid (2×3 on Mobile & Tablet, 3×2 on Desktop) -->
+    <!-- Section 6 — "And so much more." Minimalist Apple Bento Grid -->
+    <section id="library" class="section defer">
+      <div class="container">
+        <div class="section-head centered reveal">
+          <p class="section-kicker">Power Tools</p>
+          <h2>And so much more.</h2>
+          <p class="section-lead">Thoughtful details built quietly for people who care about their library.</p>
+        </div>
+
+        <div class="bento-grid reveal">
+          <article class="bento-tile">
+            <span class="bento-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg>
+            </span>
+            <h3>Full Albums &amp; Artist Discographies</h3>
+            <p>Jump straight from any song to full album tracklists, similar artists, or 1-tap Song Radio.</p>
+          </article>
+
+          <article class="bento-tile">
+            <span class="bento-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            </span>
+            <h3>Folders, Pins, Custom Covers &amp; Notes</h3>
+            <p>Organize playlists in folders, pin up to 6 favorites, set custom art, batch-edit with multi-select, and save personal track notes.</p>
+          </article>
+
+          <article class="bento-tile">
+            <span class="bento-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg>
+            </span>
+            <h3>Batch Downloads &amp; Backup</h3>
+            <p>Save entire playlists over Wi-Fi only, manage individual caches, and export or restore your library as <code>.vibe.json</code> or <code>.m3u</code>.</p>
+          </article>
+
+          <article class="bento-tile">
+            <span class="bento-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+            </span>
+            <h3>Pro Gestures &amp; A–B Loop</h3>
+            <p>Swipe artwork to skip, double-tap to seek ±10s, loop any chorus section, and auto-resume long mixes seamlessly.</p>
+          </article>
+
+          <article class="bento-tile">
+            <span class="bento-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </span>
+            <h3>Privacy &amp; Focus Controls</h3>
+            <p>Private Session, exclude playlists from Taste Profile, 30-day Track Snooze, Hide Track, and Sleep Timer 10s fade-out.</p>
+          </article>
+
+          <article class="bento-tile">
+            <span class="bento-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+            </span>
+            <h3>Built-In SHA-256 Auto-Updates</h3>
+            <p>Verified in-app updates via static CDN metadata with automatic post-update cache optimization.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7 — Verified Engineering Specs -->
     <section id="specs" class="section defer">
       <div class="container">
         <div class="section-head centered reveal">
           <p class="section-kicker">Specifications</p>
           <h2>Engineered to the millisecond.</h2>
-          <p class="section-lead">Verified directly against the signed release binary.</p>
+          <p class="section-lead">Verified directly against the live signed release APK.</p>
         </div>
 
         <div class="specs-grid tnum reveal">
           <div class="spec-cell">
-            <div class="spec-val">3.1 MB</div>
-            <div class="spec-lbl">R8-minified native APK (3,289,704 bytes)</div>
+            <div class="spec-val" id="spec-size">3.1 MB</div>
+            <div class="spec-lbl" id="spec-size-lbl">R8-minified universal APK (3,289,704 bytes)</div>
           </div>
           <div class="spec-cell">
             <div class="spec-val">240Hz<sup>*</sup></div>
@@ -419,28 +517,28 @@
           </div>
           <div class="spec-cell">
             <div class="spec-val">Android 8–15+</div>
-            <div class="spec-lbl">API 26 · target 35 · 16 KB page-size aligned</div>
+            <div class="spec-lbl">API 26 · target API 35 · 16 KB page-size aligned</div>
           </div>
           <div class="spec-cell">
             <div class="spec-val">4 ABIs</div>
             <div class="spec-lbl">Universal arm64, armv7, x86, and x86_64</div>
           </div>
           <div class="spec-cell">
-            <div class="spec-val">Free</div>
-            <div class="spec-lbl">Zero ads. Zero subscriptions.</div>
+            <div class="spec-val">Zero Ads</div>
+            <div class="spec-lbl">Every feature free forever.</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 7 — Release Download Hub -->
+    <!-- Section 8 — Release Download & Trust Hub -->
     <section id="download" class="section defer">
       <div class="container">
         <div class="dl-card reveal">
           <div class="dl-main">
             <p class="dl-badge"><span class="dot" aria-hidden="true"></span> <span id="dl-version">v1.0 · O.S.A.27</span></p>
             <h3>Get Vibe for Android.</h3>
-            <p class="dl-meta tnum" id="dl-meta">Released Dec 29, 2026 • 3.1 MB APK • Android 8.0 or later • Free &amp; ad-free</p>
+            <p class="dl-meta tnum" id="dl-meta">Released Dec 30, 2026 • 3.1 MB APK • Android 8.0+ • Free &amp; ad-free</p>
 
             <div class="dl-actions">
               <a class="btn-cta" id="card-dl" href="https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest/download/Vibe-latest.apk">
@@ -464,9 +562,9 @@
                   <div class="acc-content">
                     <div class="acc-inner">
                       <ol id="release-notes-list">
-                        <li>Ultra-light 3.1 MB R8-minified native Android APK (16 KB page-size aligned).</li>
-                        <li>Pure OLED dark interface with adaptive high-refresh motion.</li>
-                        <li>Vibe AI personal DJ, bilingual synced lyrics, live global charts, and spatial audio controls.</li>
+                        <li>Verified signed Build O.S.A.27 universal 4-ABI release APK (3.1 MB, 16 KB page-size aligned, APK Signature Scheme v2).</li>
+                        <li>Pure OLED dark &amp; Porcelain Light themes, adaptive high-refresh motion, Vibe AI personal DJ, bilingual synced lyrics, and studio acoustics.</li>
+                        <li>Next signed release update bundles Conscrypt TLS 1.3, unlimited playlist imports, 7 sort modes, folders, pins, Home Screen widgets, Vibe Replay, Lyric Quote cards, AutoMix, Per-Device EQ, Batch Downloads, and Android Auto.</li>
                       </ol>
                     </div>
                   </div>
@@ -504,7 +602,7 @@
       </div>
     </section>
 
-    <!-- Section 8 — Flagship Creator Spotlight — Sudeep Anand -->
+    <!-- Section 9 — Executive Creator Spotlight — Sudeep Anand -->
     <section id="creator" class="section defer">
       <div class="container">
         <div class="creator-card reveal">
@@ -547,7 +645,7 @@
   <footer class="container">
     <div class="footnotes">
       <p>* High-refresh motion scales automatically to each device’s native display peak (60Hz, 90Hz, 120Hz, 144Hz, or higher on supported phones and tablets).</p>
-      <p>Requires Android 8.0 (API 26) or later. Verified target API 35, 16 KB page-size aligned, APK Signature Scheme v2 · Signed by <code>CN=Sudeep Anand</code>. Closed-source binary distribution.</p>
+      <p>Requires Android 8.0 (Oreo / API 26) or later. Live release verified target API 35, 16 KB page-size aligned, APK Signature Scheme v2 · Signed by <code>CN=Sudeep Anand</code>. Closed-source binary distribution.</p>
     </div>
     <div class="footer-row">
       <span>© 2027 Vibe · Sudeep Anand</span>
@@ -556,6 +654,8 @@
         <a href="https://github.com/anandsudeep9430-btech-cse" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="mailto:anandsudeep9430@gmail.com">Email</a>
         <a href="https://obtainium.imranr.dev/" target="_blank" rel="noopener noreferrer">Obtainium</a>
+        <a href="./version.json" target="_blank" rel="noopener noreferrer">version.json</a>
+        <a href="./config.json" target="_blank" rel="noopener noreferrer">config.json</a>
         <a href="./latest.json" target="_blank" rel="noopener noreferrer">latest.json</a>
       </nav>
     </div>
