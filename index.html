@@ -5,41 +5,43 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#000000" />
   <meta name="color-scheme" content="dark" />
-  <title>Vibe — Feel Every Frequency | Official O.S.A.27 by Sudeep Anand</title>
-  <meta name="description" content="Download Vibe O.S.A.27 (2027 Final Stable) — an ultra-light 3.1 MB Pure OLED 60 Hz music app for Android phones & tablets, created by Sudeep Anand." />
-  <meta property="og:title" content="Vibe — Feel Every Frequency | Official by Sudeep Anand" />
-  <meta property="og:description" content="Ultra-light 3.1 MB APK · Pure OLED dark UI · 60 Hz motion · Live global charts · Synced lyrics · Vibe AI. Free & zero ads." />
+  <title>Vibe — Sound, Distilled to Pure Light | O.S.A.27 by Sudeep Anand</title>
+  <meta name="description" content="Vibe O.S.A.27 (2027 Final Stable) — a completely ad-free, 100% native Android music experience built on Pure OLED architecture with adaptive high-refresh support (up to 265 Hz ready), Vibe AI, synced lyrics, and spatial audio. Crafted by Sudeep Anand." />
+  <meta property="og:title" content="Vibe — Sound, Distilled to Pure Light | Official by Sudeep Anand" />
+  <meta property="og:description" content="3.1 MB native Android binary. Pure OLED. Adaptive up to 265 Hz. Zero ads. Designed for phones and tablets." />
   <meta property="og:image" content="https://anandsudeep9430-btech-cse.github.io/vibe-releases/assets/vibe-hero.jpg" />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/png" href="assets/vibe-logo.png" />
   <link rel="apple-touch-icon" href="assets/vibe-logo.png" />
   <link rel="preload" as="image" href="assets/vibe-hero.jpg" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/vibe-logo.png" />
   <style>
     :root {
       --bg: #000000;
-      --surface: #0b0b0f;
-      --surface-elevated: #121218;
-      --surface-hover: #181822;
-      --line: rgba(255, 255, 255, 0.10);
-      --line-strong: rgba(255, 255, 255, 0.22);
-      --text: #f5f5f7;
-      --secondary: #a1a1a6;
-      --tertiary: #6e6e73;
-      --accent-cyan: #29c5ff;
-      --accent-blue: #297bff;
-      --accent-violet: #9e5cff;
-      --accent-pink: #ff4fa3;
+      --s1: #09090d;
+      --s2: #111117;
+      --s3: #181822;
+      --line: rgba(255, 255, 255, 0.09);
+      --line-hi: rgba(255, 255, 255, 0.20);
+      --t1: #f5f5f7;
+      --t2: #a1a1a6;
+      --t3: #6e6e73;
+      --cyan: #3ac8ff;
+      --blue: #2f7bff;
+      --violet: #a263ff;
+      --pink: #ff58a6;
       --green: #30d158;
-      --ease: cubic-bezier(0.22, 1, 0.36, 1);
-      --nav-h: 56px;
+      --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+      --nav-h: 52px;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html {
       background: var(--bg);
-      color: var(--text);
+      color: var(--t1);
       -webkit-text-size-adjust: 100%;
-      scroll-padding-top: 84px;
+      scroll-padding-top: 76px;
     }
     @media (prefers-reduced-motion: no-preference) {
       html { scroll-behavior: smooth; }
@@ -47,38 +49,51 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg);
-      /* Static GPU-free studio radial washes: zero blur() filter cost, 120 Hz silky scroll */
       background-image:
-        radial-gradient(65% 48% at 18% 0%, rgba(28, 120, 255, 0.20), transparent 68%),
-        radial-gradient(58% 42% at 88% 6%, rgba(168, 62, 255, 0.18), transparent 68%),
-        radial-gradient(52% 38% at 72% 48%, rgba(255, 62, 150, 0.08), transparent 72%),
-        radial-gradient(55% 40% at 24% 82%, rgba(20, 184, 255, 0.09), transparent 70%);
+        radial-gradient(70% 42% at 50% -6%, rgba(47, 123, 255, 0.18), transparent 68%),
+        radial-gradient(50% 34% at 86% 18%, rgba(162, 99, 255, 0.14), transparent 72%),
+        radial-gradient(48% 34% at 14% 58%, rgba(58, 200, 255, 0.08), transparent 70%),
+        radial-gradient(46% 32% at 82% 84%, rgba(255, 88, 166, 0.07), transparent 70%);
       background-repeat: no-repeat;
-      background-size: 100% 100%;
-      color: var(--text);
+      color: var(--t1);
       line-height: 1.5;
       overflow-x: clip;
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
       text-rendering: optimizeLegibility;
     }
 
-    /* Sticky Apple-style top bar — ONLY element using backdrop-filter */
+    a { color: inherit; }
+    img, video { display: block; max-width: 100%; }
+    button { font-family: inherit; }
+    :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 6px; }
+
+    /* Single lightweight sticky nav — ONLY backdrop-filter in entire DOM */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 60;
       height: var(--nav-h);
-      background: rgba(8, 8, 12, 0.78);
+      background: rgba(6, 6, 9, 0.80);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      backdrop-filter: saturate(180%) blur(16px);
-      -webkit-backdrop-filter: saturate(180%) blur(16px);
+      backdrop-filter: saturate(180%) blur(18px);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
+    }
+    .scroll-bar {
+      position: absolute;
+      left: 0; right: 0; bottom: -1px;
+      height: 1.5px;
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      background: linear-gradient(90deg, var(--cyan), var(--violet), var(--pink));
+      pointer-events: none;
     }
     .topbar-inner {
-      max-width: 1120px;
+      max-width: 1160px;
       height: 100%;
       margin: 0 auto;
-      padding: 0 clamp(16px, 4vw, 28px);
+      padding: 0 clamp(16px, 4vw, 32px);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -89,72 +104,59 @@
       align-items: center;
       gap: 10px;
       text-decoration: none;
-      color: var(--text);
       font-weight: 700;
-      font-size: 1rem;
+      font-size: 0.98rem;
       letter-spacing: -0.02em;
       white-space: nowrap;
     }
-    .brand img {
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
-      display: block;
-    }
-    .brand .build-tag {
-      font-size: 0.7rem;
+    .brand img { width: 26px; height: 26px; border-radius: 7px; }
+    .brand .tag {
+      font-size: 0.68rem;
       font-weight: 600;
-      color: var(--secondary);
+      color: var(--t2);
       padding: 2px 8px;
       border-radius: 999px;
       border: 1px solid var(--line);
-      letter-spacing: 0.02em;
+      letter-spacing: 0.03em;
     }
-    @media (max-width: 480px) { .brand .build-tag { display: none; } }
+    @media (max-width: 480px) { .brand .tag { display: none; } }
 
-    .nav-links {
-      display: none;
-      align-items: center;
-      gap: 26px;
-    }
-    @media (min-width: 820px) { .nav-links { display: flex; } }
+    .nav-links { display: none; align-items: center; gap: 28px; }
+    @media (min-width: 900px) { .nav-links { display: flex; } }
     .nav-links a {
-      color: var(--secondary);
       text-decoration: none;
-      font-size: 0.82rem;
-      font-weight: 500;
+      font-size: 0.8rem;
+      font-weight: 450;
+      color: var(--t2);
       letter-spacing: -0.01em;
       transition: color 0.16s ease;
     }
-    .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover { color: var(--t1); }
 
     .nav-cta {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      height: 32px;
+      height: 30px;
       padding: 0 14px;
       border-radius: 999px;
       background: #f5f5f7;
       color: #000000;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 650;
       letter-spacing: -0.01em;
       text-decoration: none;
       white-space: nowrap;
-      transition: transform 0.18s var(--ease), opacity 0.18s ease;
+      transition: transform 0.2s var(--ease-expo), opacity 0.2s ease;
     }
-    .nav-cta:hover { opacity: 0.92; transform: scale(1.02); }
-    .nav-cta:active { transform: scale(0.98); }
+    .nav-cta:hover { opacity: 0.90; transform: scale(1.02); }
+    .nav-cta:active { transform: scale(0.97); }
 
     .wrap {
       width: 100%;
-      max-width: 1120px;
+      max-width: 1160px;
       margin: 0 auto;
-      padding: 0 clamp(16px, 4vw, 28px);
+      padding: 0 clamp(16px, 4vw, 32px);
     }
-
-    /* Defer layout/paint of below-the-fold sections for instant first frame */
     .defer {
       content-visibility: auto;
       contain-intrinsic-size: 1px 680px;
@@ -165,250 +167,264 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      text-decoration: none;
-      cursor: pointer;
-      border: 0;
-      white-space: nowrap;
-      transition: transform 0.2s var(--ease), background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
-    }
-    .btn-primary {
+      gap: 9px;
       height: 50px;
       padding: 0 28px;
-      font-size: 0.96rem;
-      color: #ffffff;
-      background: linear-gradient(120deg, #1b9eff 0%, #5b5cff 52%, #d442a6 100%);
-      box-shadow: 0 10px 28px rgba(72, 92, 255, 0.28);
-    }
-    .btn-primary:hover { transform: translateY(-1px); opacity: 0.95; }
-    .btn-primary:active { transform: translateY(0) scale(0.98); }
-    .btn-secondary {
-      height: 50px;
-      padding: 0 24px;
+      border-radius: 999px;
       font-size: 0.95rem;
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--line-strong);
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      text-decoration: none;
+      border: 0;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.22s var(--ease-expo), opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
     }
-    .btn-secondary:hover { background: rgba(255, 255, 255, 0.11); transform: translateY(-1px); }
-    .btn-secondary:active { transform: translateY(0) scale(0.98); }
+    .btn-primary {
+      color: #ffffff;
+      background: linear-gradient(120deg, #1aa0ff 0%, #6459ff 52%, #dc43a8 100%);
+      box-shadow: 0 12px 30px rgba(82, 92, 255, 0.28);
+    }
+    .btn-primary:hover { transform: translateY(-2px); opacity: 0.94; }
+    .btn-primary:active { transform: scale(0.98); }
+    .btn-secondary {
+      color: var(--t1);
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid var(--line-hi);
+      padding: 0 24px;
+    }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.11); transform: translateY(-2px); }
+    .btn-secondary:active { transform: scale(0.98); }
+    .btn-icon { width: 17px; height: 17px; flex-shrink: 0; }
 
-    /* Hero */
+    /* Hero entrance choreography (pure transform + opacity, finishes < 0.9s) */
+    @keyframes riseIn {
+      from { opacity: 0; transform: translate3d(0, 18px, 0); }
+      to   { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    .hero-seq {
+      opacity: 0;
+      animation: riseIn 0.78s var(--ease-expo) forwards;
+      animation-delay: var(--delay, 0ms);
+    }
+
+    /* Act 1 — Hero Stage */
     .hero {
-      padding: clamp(44px, 7vw, 84px) 0 clamp(36px, 5vw, 56px);
+      padding: clamp(54px, 8vw, 108px) 0 clamp(44px, 6vw, 72px);
       display: grid;
       grid-template-columns: 1.12fr 0.88fr;
-      gap: clamp(32px, 5vw, 64px);
+      gap: clamp(36px, 5vw, 72px);
       align-items: center;
     }
-    @media (max-width: 880px) {
-      .hero {
-        grid-template-columns: 1fr;
-        text-align: center;
-      }
-      .hero-lockup, .cta-row, .trust-row { justify-content: center; }
-      .hero-sub { margin-left: auto; margin-right: auto; }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; text-align: center; }
+      .hero-lockup, .cta-row, .hero-meta { justify-content: center; }
+      .hero-lead { margin-left: auto; margin-right: auto; }
     }
 
-    .status-pill {
+    .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       height: 30px;
-      padding: 0 13px;
-      margin-bottom: 22px;
+      padding: 0 14px;
+      margin-bottom: 24px;
       border-radius: 999px;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 600;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: #d7ecff;
-      background: rgba(255, 255, 255, 0.045);
-      border: 1px solid rgba(41, 197, 255, 0.30);
+      color: #d8eeff;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(58, 200, 255, 0.28);
     }
-    .status-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--green);
-    }
+    .dot-live { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
 
     .hero-lockup {
       display: flex;
       align-items: center;
       gap: 16px;
-      margin-bottom: 14px;
+      margin-bottom: 18px;
     }
     .hero-lockup img {
-      width: clamp(58px, 6.4vw, 76px);
-      height: clamp(58px, 6.4vw, 76px);
-      border-radius: 18px;
-      display: block;
-      box-shadow: 0 12px 30px rgba(0, 140, 255, 0.25);
+      width: clamp(56px, 6vw, 72px);
+      height: clamp(56px, 6vw, 72px);
+      border-radius: 17px;
+      box-shadow: 0 10px 26px rgba(47, 123, 255, 0.24);
     }
     .hero-lockup .word {
-      font-size: clamp(2.8rem, 6.4vw, 4.6rem);
+      font-size: clamp(2.85rem, 6.2vw, 4.5rem);
       font-weight: 800;
-      letter-spacing: -0.048em;
-      line-height: 0.96;
+      letter-spacing: -0.05em;
+      line-height: 0.94;
       color: #ffffff;
     }
     h1 {
-      font-size: clamp(2.05rem, 4.6vw, 3.35rem);
-      font-weight: 750;
-      letter-spacing: -0.04em;
-      line-height: 1.05;
-      margin-bottom: 18px;
-      background: linear-gradient(110deg, #ffffff 12%, #a6e1ff 56%, #f0a4e8 100%);
+      font-size: clamp(2.2rem, 5vw, 3.9rem);
+      font-weight: 700;
+      letter-spacing: -0.045em;
+      line-height: 1.04;
+      margin-bottom: 20px;
+      color: #ffffff;
+    }
+    h1 .grad {
+      background: linear-gradient(108deg, #d8f2ff 4%, #6acfff 42%, #b584ff 76%, #ff82c4 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
-    .hero-sub {
-      font-size: clamp(1rem, 1.7vw, 1.15rem);
-      color: var(--secondary);
-      max-width: 520px;
-      margin-bottom: 28px;
+    .hero-lead {
+      font-size: clamp(1.02rem, 1.8vw, 1.2rem);
+      color: var(--t2);
+      max-width: 530px;
+      margin-bottom: 32px;
       font-weight: 400;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.015em;
+      line-height: 1.52;
     }
+    .hero-lead strong { color: var(--t1); font-weight: 550; }
     .cta-row {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
       align-items: center;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
     }
-    .trust-row {
+    .hero-meta {
       display: flex;
       flex-wrap: wrap;
       gap: 8px 18px;
-      font-size: 0.82rem;
-      color: var(--tertiary);
+      font-size: 0.8rem;
+      color: var(--t3);
     }
-    .trust-row strong { color: var(--secondary); font-weight: 550; }
+    .hero-meta strong { color: var(--t2); font-weight: 550; }
 
-    .hero-visual {
+    .hero-stage {
       position: relative;
       display: flex;
       justify-content: center;
     }
-    .hero-visual::before {
+    .hero-stage::before {
       content: "";
       position: absolute;
-      inset: 8% 6%;
+      inset: 6% 4%;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(41, 123, 255, 0.24), rgba(158, 92, 255, 0.18) 46%, transparent 72%);
+      background: radial-gradient(circle, rgba(47, 123, 255, 0.24), rgba(162, 99, 255, 0.16) 46%, transparent 72%);
       z-index: -1;
       pointer-events: none;
     }
-    .hero-visual img {
-      width: min(352px, 84vw);
+    .hero-stage img {
+      width: min(368px, 84vw);
       height: auto;
       aspect-ratio: 9 / 16;
       object-fit: cover;
       border-radius: 28px;
-      display: block;
       border: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow: 0 32px 70px rgba(0, 0, 0, 0.72);
-      transform: translateZ(0);
-      transition: transform 0.45s var(--ease);
+      box-shadow: 0 36px 80px rgba(0, 0, 0, 0.78);
+      transform: translate3d(0, var(--py, 0px), 0);
+      will-change: transform;
     }
-    .hero-visual img:hover { transform: translate3d(0, -4px, 0); }
 
-    /* Apple Keynote Spec Strip */
+    /* Act 2 — Keynote Metrics */
     .metrics {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 1px;
-      margin: clamp(12px, 3vw, 24px) 0 clamp(44px, 7vw, 80px);
+      margin: clamp(16px, 3vw, 28px) 0 0;
       background: var(--line);
       border: 1px solid var(--line);
-      border-radius: 24px;
+      border-radius: 26px;
       overflow: hidden;
     }
     @media (max-width: 720px) { .metrics { grid-template-columns: repeat(2, 1fr); } }
     .metric {
-      background: var(--surface);
-      padding: clamp(20px, 3vw, 28px) 16px;
+      background: var(--s1);
+      padding: clamp(24px, 3.6vw, 36px) 18px;
       text-align: center;
     }
     .metric .num {
-      font-size: clamp(1.55rem, 3vw, 2.2rem);
-      font-weight: 750;
-      letter-spacing: -0.04em;
-      color: var(--text);
-      line-height: 1.1;
+      font-size: clamp(1.75rem, 3.6vw, 2.7rem);
+      font-weight: 700;
+      letter-spacing: -0.045em;
+      line-height: 1.05;
+      color: var(--t1);
     }
+    .metric .num sup { font-size: 0.48em; color: var(--cyan); vertical-align: super; margin-left: 2px; }
     .metric .lbl {
-      margin-top: 6px;
-      font-size: 0.78rem;
-      color: var(--secondary);
-      font-weight: 500;
-      letter-spacing: 0.01em;
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: var(--t2);
+      font-weight: 450;
+      letter-spacing: -0.005em;
     }
 
-    /* Sections */
+    /* Shared Section System */
     .section {
-      padding: clamp(48px, 7vw, 84px) 0;
+      padding: clamp(68px, 9vw, 120px) 0;
       border-top: 1px solid rgba(255, 255, 255, 0.06);
+      margin-top: clamp(44px, 6vw, 72px);
     }
     .sec-head {
       text-align: center;
-      max-width: 680px;
-      margin: 0 auto clamp(28px, 4.5vw, 48px);
+      max-width: 720px;
+      margin: 0 auto clamp(36px, 5vw, 60px);
     }
     .sec-kicker {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 650;
       text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--accent-cyan);
-      margin-bottom: 10px;
-    }
-    .sec-head h2 {
-      font-size: clamp(1.95rem, 4.2vw, 3rem);
-      font-weight: 750;
-      letter-spacing: -0.04em;
-      line-height: 1.07;
-      color: var(--text);
+      letter-spacing: 0.14em;
+      color: var(--cyan);
       margin-bottom: 12px;
     }
+    .sec-head h2 {
+      font-size: clamp(2rem, 4.6vw, 3.45rem);
+      font-weight: 700;
+      letter-spacing: -0.045em;
+      line-height: 1.05;
+      color: var(--t1);
+      margin-bottom: 14px;
+    }
+    .sec-head h2 span { color: var(--t3); }
     .sec-head p {
-      color: var(--secondary);
-      font-size: clamp(0.96rem, 1.6vw, 1.08rem);
+      font-size: clamp(0.98rem, 1.7vw, 1.12rem);
+      color: var(--t2);
+      letter-spacing: -0.01em;
     }
 
-    /* Video Theater */
+    /* Sequential Staggered Scroll Reveals */
+    .reveal {
+      opacity: 0;
+      transform: translate3d(0, 20px, 0);
+      transition: opacity 0.62s var(--ease-expo), transform 0.62s var(--ease-expo);
+      transition-delay: var(--d, 0ms);
+    }
+    .reveal.in { opacity: 1; transform: translate3d(0, 0, 0); }
+
+    /* Act 3 — Film Theater */
     .theater {
       display: grid;
-      grid-template-columns: minmax(250px, 340px) 1fr;
-      gap: clamp(28px, 5vw, 56px);
+      grid-template-columns: minmax(250px, 344px) 1fr;
+      gap: clamp(32px, 5vw, 64px);
       align-items: center;
-      padding: clamp(22px, 4vw, 42px);
-      border-radius: 30px;
-      background: linear-gradient(180deg, #13131b 0%, #0b0b10 100%);
+      padding: clamp(26px, 4.5vw, 48px);
+      border-radius: 32px;
+      background: linear-gradient(180deg, #111118 0%, #08080c 100%);
       border: 1px solid var(--line);
     }
-    @media (max-width: 820px) { .theater { grid-template-columns: 1fr; justify-items: center; } }
-
+    @media (max-width: 860px) { .theater { grid-template-columns: 1fr; justify-items: center; } }
     .phone-frame {
-      width: min(320px, 80vw);
+      width: min(326px, 80vw);
       padding: 8px;
-      border-radius: 34px;
-      background: linear-gradient(160deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.05) 45%, rgba(158, 92, 255, 0.22));
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+      border-radius: 36px;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.04) 48%, rgba(162, 99, 255, 0.22));
+      box-shadow: 0 28px 66px rgba(0, 0, 0, 0.78);
     }
     .phone-frame video {
-      display: block;
       width: 100%;
       height: auto;
       aspect-ratio: 9 / 16;
-      border-radius: 26px;
+      border-radius: 28px;
       background: #000000;
       object-fit: cover;
     }
@@ -417,56 +433,41 @@
       flex-wrap: wrap;
       gap: 8px;
       justify-content: center;
-      margin-top: 14px;
+      margin-top: 16px;
     }
     .vid-btn {
       height: 36px;
-      padding: 0 14px;
+      padding: 0 15px;
       border-radius: 999px;
-      border: 1px solid var(--line-strong);
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text);
+      border: 1px solid var(--line-hi);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--t1);
       font-size: 0.8rem;
       font-weight: 600;
-      font-family: inherit;
       cursor: pointer;
-      transition: background-color 0.16s ease, transform 0.16s var(--ease);
+      transition: background-color 0.16s ease, transform 0.16s var(--ease-expo);
     }
     .vid-btn:hover { background: rgba(255, 255, 255, 0.12); }
-    .vid-btn:active { transform: scale(0.97); }
-    .vid-btn.active { background: #f5f5f7; color: #000; border-color: transparent; }
+    .vid-btn:active { transform: scale(0.96); }
+    .vid-btn.active { background: #f5f5f7; color: #000000; border-color: transparent; }
 
     .chapters { width: 100%; }
-    .chapters h3 {
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      margin-bottom: 6px;
-    }
-    .chapters .lead {
-      color: var(--secondary);
-      font-size: 0.94rem;
-      margin-bottom: 20px;
-    }
-    .chap-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
-      gap: 10px;
-    }
+    .chapters h3 { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.025em; margin-bottom: 6px; }
+    .chapters .lead { color: var(--t2); font-size: 0.94rem; margin-bottom: 22px; }
+    .chap-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 10px; }
     .chap {
       text-align: left;
-      padding: 12px 14px;
+      padding: 13px 15px;
       border-radius: 14px;
-      background: rgba(255, 255, 255, 0.035);
+      background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--line);
-      color: var(--text);
+      color: var(--t1);
       cursor: pointer;
-      font-family: inherit;
-      transition: transform 0.18s var(--ease), background-color 0.16s ease, border-color 0.16s ease;
+      transition: transform 0.2s var(--ease-expo), background-color 0.16s ease, border-color 0.16s ease;
     }
     .chap:hover {
       background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(41, 197, 255, 0.45);
+      border-color: rgba(58, 200, 255, 0.45);
       transform: translateY(-2px);
     }
     .chap .ts {
@@ -474,16 +475,55 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 0.72rem;
       font-weight: 600;
-      color: var(--accent-cyan);
+      color: var(--cyan);
       margin-bottom: 2px;
     }
     .chap .lbl { font-size: 0.86rem; font-weight: 600; }
 
-    /* Screenshots */
+    /* Act 4 — Apple Editorial Manifesto */
+    .manifesto {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: clamp(16px, 2.5vw, 24px);
+    }
+    @media (max-width: 780px) { .manifesto { grid-template-columns: 1fr; } }
+    .pillar {
+      padding: clamp(28px, 4vw, 44px);
+      border-radius: 28px;
+      background: linear-gradient(160deg, #111118 0%, #09090d 100%);
+      border: 1px solid var(--line);
+      transition: border-color 0.25s ease, transform 0.3s var(--ease-expo);
+    }
+    .pillar:hover { border-color: var(--line-hi); transform: translateY(-3px); }
+    .pillar .idx {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--cyan);
+      margin-bottom: 18px;
+      display: block;
+    }
+    .pillar h3 {
+      font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.12;
+      margin-bottom: 12px;
+    }
+    .pillar h3 span { color: var(--t3); }
+    .pillar p {
+      color: var(--t2);
+      font-size: 0.96rem;
+      line-height: 1.6;
+      max-width: 46ch;
+    }
+
+    /* Act 5 — Visual Showcase Gallery */
     .shots {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
+      gap: 20px;
     }
     @media (max-width: 920px) { .shots { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 580px) {
@@ -497,247 +537,200 @@
         scrollbar-width: none;
       }
       .shots::-webkit-scrollbar { display: none; }
-      .shot-card { flex: 0 0 76vw; scroll-snap-align: center; }
+      .shot-card { flex: 0 0 78vw; scroll-snap-align: center; }
     }
     .shot-card {
       position: relative;
       display: block;
       width: 100%;
       padding: 0;
-      border-radius: 22px;
+      border-radius: 24px;
       overflow: hidden;
       border: 1px solid var(--line);
-      background: var(--surface);
+      background: var(--s1);
       cursor: pointer;
       text-align: left;
-      font-family: inherit;
       transform: translateZ(0);
-      transition: transform 0.28s var(--ease), border-color 0.22s ease;
+      transition: transform 0.34s var(--ease-expo), border-color 0.24s ease;
     }
-    .shot-card:hover {
-      transform: translate3d(0, -4px, 0);
-      border-color: var(--line-strong);
-    }
-    .shot-card img {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 9 / 16;
-      object-fit: cover;
-    }
+    .shot-card:hover { transform: translate3d(0, -5px, 0); border-color: var(--line-hi); }
+    .shot-card img { width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; }
     .shot-cap {
       position: absolute;
       inset: auto 0 0 0;
-      padding: 34px 16px 14px;
-      background: linear-gradient(transparent, rgba(0, 0, 0, 0.88) 72%);
+      padding: 38px 18px 15px;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.90) 74%);
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
-    .shot-cap strong { font-size: 0.9rem; font-weight: 650; color: #fff; }
-    .shot-cap span { font-size: 0.74rem; color: var(--accent-cyan); font-weight: 600; }
+    .shot-cap strong { font-size: 0.92rem; font-weight: 650; color: #fff; }
+    .shot-cap span { font-size: 0.74rem; color: var(--cyan); font-weight: 600; }
 
-    /* Bento Features */
+    /* Act 6 — 8-Tile Bento Grid */
     .bento {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 14px;
     }
-    @media (max-width: 900px) { .bento { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 1020px) { .bento { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 560px) { .bento { grid-template-columns: 1fr; } }
     .tile {
-      padding: 26px;
+      padding: 26px 24px;
       border-radius: 24px;
-      background: linear-gradient(180deg, #121218 0%, #0b0b10 100%);
+      background: linear-gradient(180deg, #111118 0%, #0a0a0e 100%);
       border: 1px solid var(--line);
-      transition: transform 0.22s var(--ease), background-color 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.26s var(--ease-expo), background-color 0.2s ease, border-color 0.2s ease;
     }
-    .tile:hover {
-      transform: translateY(-2px);
-      background: var(--surface-hover);
-      border-color: var(--line-strong);
-    }
+    .tile:hover { transform: translateY(-3px); background: var(--s3); border-color: var(--line-hi); }
     .tile .ico {
-      width: 40px;
-      height: 40px;
+      width: 40px; height: 40px;
       border-radius: 12px;
-      display: grid;
-      place-items: center;
-      font-size: 1.15rem;
+      display: grid; place-items: center;
       margin-bottom: 16px;
-      color: #d9eeff;
-      background: linear-gradient(135deg, rgba(41, 197, 255, 0.16), rgba(158, 92, 255, 0.20));
+      color: #dcf2ff;
+      background: linear-gradient(135deg, rgba(58, 200, 255, 0.16), rgba(162, 99, 255, 0.20));
       border: 1px solid rgba(255, 255, 255, 0.12);
     }
-    .tile h3 {
-      font-size: 1.05rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 6px;
-      color: var(--text);
-    }
-    .tile p { font-size: 0.9rem; color: var(--secondary); line-height: 1.5; }
+    .tile .ico svg { width: 19px; height: 19px; }
+    .tile h3 { font-size: 1rem; font-weight: 650; letter-spacing: -0.02em; margin-bottom: 6px; }
+    .tile p { font-size: 0.88rem; color: var(--t2); line-height: 1.5; }
 
-    /* Creator Spotlight */
+    /* Act 7 — Technical Architecture Sheet */
+    .spec-sheet {
+      border-radius: 28px;
+      background: var(--s1);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .spec-row {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 16px;
+      padding: 18px 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.92rem;
+    }
+    .spec-row:last-child { border-bottom: 0; }
+    @media (max-width: 680px) {
+      .spec-row { grid-template-columns: 1fr; gap: 4px; padding: 15px 20px; }
+    }
+    .spec-k { color: var(--t3); font-weight: 500; }
+    .spec-v { color: var(--t1); font-weight: 500; word-break: break-word; }
+    .spec-v code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84em;
+      color: #a8dcff;
+    }
+
+    /* Act 8 — Creator & Verified Profiles */
     .creator-card {
       display: grid;
       grid-template-columns: auto 1fr auto;
-      gap: 28px;
+      gap: 32px;
       align-items: center;
-      padding: clamp(28px, 4vw, 44px);
-      border-radius: 30px;
-      background: linear-gradient(135deg, #11131f 0%, #100d1a 55%, #160e19 100%);
+      padding: clamp(30px, 4.5vw, 48px);
+      border-radius: 32px;
+      background: linear-gradient(135deg, #101320 0%, #0e0c18 55%, #160e19 100%);
       border: 1px solid rgba(255, 255, 255, 0.14);
     }
-    @media (max-width: 820px) {
+    @media (max-width: 860px) {
       .creator-card { grid-template-columns: 1fr; text-align: center; justify-items: center; }
     }
     .avatar-badge {
-      width: 84px;
-      height: 84px;
-      border-radius: 24px;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(135deg, #1b9eff, #6d4aff 55%, #e845a2);
-      font-size: 1.85rem;
-      font-weight: 800;
-      color: #fff;
-      letter-spacing: -0.04em;
+      width: 92px; height: 92px;
+      border-radius: 26px;
+      display: grid; place-items: center;
+      background: linear-gradient(135deg, #1aa0ff, #6d4aff 56%, #ec48a2);
+      font-size: 2rem; font-weight: 800; color: #fff; letter-spacing: -0.04em;
     }
-    .creator-card .tag {
-      font-size: 0.72rem;
-      font-weight: 650;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent-cyan);
-      margin-bottom: 6px;
+    .creator-card .role {
+      font-size: 0.72rem; font-weight: 650; letter-spacing: 0.13em;
+      text-transform: uppercase; color: var(--cyan); margin-bottom: 6px;
     }
-    .creator-card h3 {
-      font-size: clamp(1.65rem, 3.2vw, 2.25rem);
-      font-weight: 750;
-      letter-spacing: -0.035em;
-      margin-bottom: 6px;
-    }
-    .creator-card p { color: var(--secondary); font-size: 0.94rem; max-width: 540px; }
-    .creator-actions { display: flex; flex-direction: column; gap: 10px; min-width: 240px; }
-    @media (max-width: 820px) { .creator-actions { width: 100%; max-width: 320px; } }
+    .creator-card h3 { font-size: clamp(1.7rem, 3.3vw, 2.4rem); font-weight: 750; letter-spacing: -0.038em; margin-bottom: 8px; }
+    .creator-card p { color: var(--t2); font-size: 0.95rem; max-width: 52ch; }
+    .creator-actions { display: flex; flex-direction: column; gap: 10px; min-width: 248px; }
+    @media (max-width: 860px) { .creator-actions { width: 100%; max-width: 320px; } }
+    .creator-actions .btn-primary,
+    .creator-actions .btn-secondary { height: 46px; font-size: 0.9rem; width: 100%; }
 
-    /* Install & Security */
-    .info-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
+    /* Act 9 — Install & SHA-256 */
+    .info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
     @media (max-width: 900px) { .info-grid { grid-template-columns: 1fr; } }
     .card-sm {
-      padding: 26px;
+      padding: 28px;
       border-radius: 24px;
-      background: var(--surface);
+      background: var(--s1);
       border: 1px solid var(--line);
     }
-    .card-sm h3 { font-size: 1.04rem; font-weight: 700; letter-spacing: -0.015em; margin-bottom: 10px; }
-    .card-sm p, .card-sm li { font-size: 0.9rem; color: var(--secondary); }
+    .card-sm h3 { font-size: 1.05rem; font-weight: 650; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .card-sm p, .card-sm li { font-size: 0.9rem; color: var(--t2); line-height: 1.55; }
     .card-sm ol { padding-left: 18px; display: grid; gap: 8px; }
     .card-sm code {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 0.82em;
-      color: #e4ecff;
+      color: #e4eeff;
       background: rgba(255, 255, 255, 0.06);
       padding: 1px 6px;
       border-radius: 5px;
     }
     .hash-box {
-      margin-top: 12px;
-      padding: 12px;
-      border-radius: 12px;
-      background: #050507;
-      border: 1px solid var(--line);
+      margin-top: 12px; padding: 12px; border-radius: 12px;
+      background: #040406; border: 1px solid var(--line);
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.72rem;
-      color: #9ed9ff;
-      word-break: break-all;
-      line-height: 1.5;
+      font-size: 0.72rem; color: #9cd9ff; word-break: break-all; line-height: 1.55;
     }
     .mini-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
     .mini-btn {
-      display: inline-flex;
-      align-items: center;
-      height: 34px;
-      padding: 0 14px;
-      border-radius: 999px;
-      border: 1px solid var(--line-strong);
-      background: rgba(255, 255, 255, 0.055);
-      color: var(--text);
-      font-size: 0.8rem;
-      font-weight: 600;
-      font-family: inherit;
-      text-decoration: none;
-      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+      height: 34px; padding: 0 14px; border-radius: 999px;
+      border: 1px solid var(--line-hi);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--t1); font-size: 0.8rem; font-weight: 600;
+      text-decoration: none; cursor: pointer;
       transition: background-color 0.16s ease;
     }
     .mini-btn:hover { background: rgba(255, 255, 255, 0.12); }
 
     /* Lightbox */
     .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      padding: 20px;
-      background: rgba(0, 0, 0, 0.94);
+      position: fixed; inset: 0; z-index: 100; display: none;
+      align-items: center; justify-content: center; gap: 14px; padding: 20px;
+      background: rgba(0, 0, 0, 0.96);
     }
     .lightbox.open { display: flex; }
-    .lightbox img {
-      max-height: 90vh;
-      max-width: 82vw;
-      width: auto;
-      height: auto;
-      border-radius: 20px;
-      border: 1px solid var(--line-strong);
-    }
+    .lightbox img { max-height: 88vh; max-width: 80vw; width: auto; height: auto; border-radius: 20px; border: 1px solid var(--line-hi); }
     .lb-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 1px solid var(--line-strong);
-      background: rgba(255, 255, 255, 0.08);
-      color: #fff;
-      font-size: 1.25rem;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 1px solid var(--line-hi); background: rgba(255, 255, 255, 0.08);
+      color: #fff; font-size: 1.3rem; cursor: pointer;
+      display: grid; place-items: center; flex-shrink: 0;
     }
     .lb-btn:hover { background: rgba(255, 255, 255, 0.18); }
     .lb-close { position: fixed; top: 18px; right: 18px; }
 
     /* Footer */
     footer {
-      margin-top: 24px;
-      padding: 32px 0 48px;
+      margin-top: 32px;
+      padding: 36px 0 56px;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
-      text-align: center;
-      color: var(--tertiary);
-      font-size: 0.82rem;
+      color: var(--t3);
+      font-size: 0.8rem;
       display: grid;
-      gap: 6px;
+      gap: 10px;
+      text-align: center;
     }
-    footer strong { color: var(--secondary); font-weight: 600; }
-    footer a { color: var(--secondary); text-decoration: none; }
-    footer a:hover { color: var(--text); text-decoration: underline; }
+    footer .footnote { max-width: 760px; margin: 0 auto 6px; font-size: 0.74rem; line-height: 1.5; color: var(--t3); }
+    footer strong { color: var(--t2); font-weight: 600; }
+    footer a { color: var(--t2); text-decoration: none; }
+    footer a:hover { color: var(--t1); text-decoration: underline; }
+    .foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; }
 
-    /* Crisp GPU-only entrance reveal (never blocks scrolling) */
-    .reveal {
-      opacity: 0;
-      transform: translate3d(0, 14px, 0);
-      transition: opacity 0.45s var(--ease), transform 0.45s var(--ease);
-    }
-    .reveal.in { opacity: 1; transform: translate3d(0, 0, 0); }
     @media (prefers-reduced-motion: reduce) {
+      .hero-seq { opacity: 1; animation: none; transform: none; }
       .reveal { opacity: 1; transform: none; transition: none; }
+      .hero-stage img { transform: none; }
     }
   </style>
 </head>
@@ -745,78 +738,90 @@
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="#top">
-        <img src="assets/vibe-logo.png" alt="Vibe icon" width="28" height="28" />
+        <img src="assets/vibe-logo.png" alt="Vibe icon" width="26" height="26" />
         <span>Vibe</span>
-        <span class="build-tag" id="nav-build">O.S.A.27</span>
+        <span class="tag" id="nav-build">O.S.A.27</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="#film">Intro Film</a>
+        <a href="#film">Film</a>
+        <a href="#architecture">Engineering</a>
         <a href="#screenshots">Showcase</a>
-        <a href="#features">Features</a>
+        <a href="#specs">Specs</a>
         <a href="#creator">Creator</a>
-        <a href="#install">Download</a>
       </nav>
       <a class="nav-cta" id="nav-dl" href="https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest/download/Vibe-latest.apk">
-        Download <span id="nav-size">3.1 MB</span>
+        Download <span id="nav-size">&nbsp;3.1&nbsp;MB</span>
       </a>
     </div>
+    <div class="scroll-bar" id="scroll-bar" aria-hidden="true"></div>
   </header>
 
   <main id="top" class="wrap">
-    <!-- Hero -->
+    <!-- Act 1 — Hero Keynote Stage -->
     <section class="hero">
       <div>
-        <div class="status-pill"><span class="status-dot"></span> <span id="hero-badge">2027 Final Stable · Build O.S.A.27</span></div>
-        <div class="hero-lockup">
-          <img src="assets/vibe-logo.png" alt="Vibe app logo" width="76" height="76" />
+        <div class="eyebrow hero-seq" style="--delay:0ms">
+          <span class="dot-live"></span>
+          <span id="hero-badge">2027 Final Stable · Build O.S.A.27</span>
+        </div>
+
+        <div class="hero-lockup hero-seq" style="--delay:80ms">
+          <img src="assets/vibe-logo.png" alt="Vibe official logo" width="72" height="72" />
           <span class="word">VIBE</span>
         </div>
-        <h1>Feel Every Frequency.</h1>
-        <p class="hero-sub">
-          Pure OLED dark design, silky 60&nbsp;Hz motion, live global charts, bilingual synced lyrics, spatial audio controls, and Vibe&nbsp;AI — now in an ultra-light <strong>3.1&nbsp;MB</strong> Android build crafted by <strong>Sudeep&nbsp;Anand</strong>.
+
+        <h1 class="hero-seq" style="--delay:160ms">
+          Sound, distilled<br /><span class="grad">to pure light.</span>
+        </h1>
+
+        <p class="hero-lead hero-seq" style="--delay:240ms">
+          Feel Every Frequency. A <strong>completely ad-free</strong>, <strong>100%&nbsp;native Android</strong> music instrument engineered on Pure&nbsp;OLED architecture with adaptive high-refresh fluidity up to <strong>265&nbsp;Hz<sup>*</sup></strong> — in an impossibly lean <strong>3.1&nbsp;MB</strong> binary.
         </p>
 
-        <div class="cta-row">
+        <div class="cta-row hero-seq" style="--delay:320ms">
           <a id="dl-btn" class="btn-primary" href="https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest/download/Vibe-latest.apk">
-            Download APK · <span id="btn-ver">O.S.A.27</span>
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
+            <span>Download APK · <span id="btn-ver">O.S.A.27</span></span>
           </a>
-          <a class="btn-secondary" href="#film">Watch Intro Film</a>
+          <a class="btn-secondary" href="#film">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <span>Watch the Film</span>
+          </a>
         </div>
 
-        <div class="trust-row">
-          <span><strong>Android 8.0–15</strong> · Phones &amp; Tablets</span>
-          <span><strong>Free</strong> · Zero Ads</span>
-          <span><strong>SHA-256</strong> Signed Binary</span>
+        <div class="hero-meta hero-seq" style="--delay:400ms">
+          <span><strong>Android&nbsp;8.0–15</strong> · Phones &amp; Tablets</span>
+          <span><strong>Zero Ads</strong> · Always Free</span>
+          <span><strong>Signed</strong> by Sudeep&nbsp;Anand</span>
         </div>
       </div>
 
-      <div class="hero-visual">
-        <img src="assets/vibe-hero.jpg" alt="Vibe Music App showcase on three smartphones" width="810" height="1440" fetchpriority="high" decoding="async" />
+      <div class="hero-stage hero-seq" style="--delay:180ms">
+        <img id="hero-phone" src="assets/vibe-hero.jpg" alt="Vibe Music App showcase on three smartphones" width="810" height="1440" fetchpriority="high" decoding="async" />
       </div>
     </section>
 
-    <!-- Keynote Metrics Strip -->
-    <div class="metrics" aria-label="Release highlights">
-      <div class="metric"><div class="num" id="stat-size">3.1 MB</div><div class="lbl">Ultra-Light Universal APK</div></div>
-      <div class="metric"><div class="num">60 Hz</div><div class="lbl">Fluid Native Motion</div></div>
-      <div class="metric"><div class="num">OLED</div><div class="lbl">True Obsidian Contrast</div></div>
-      <div class="metric"><div class="num">Zero</div><div class="lbl">Ads or Clutter</div></div>
+    <!-- Act 2 — Keynote Metrics -->
+    <div class="metrics reveal" aria-label="Core engineering highlights">
+      <div class="metric reveal" style="--d:0ms"><div class="num" id="stat-size">3.1&nbsp;MB</div><div class="lbl">Native Universal APK</div></div>
+      <div class="metric reveal" style="--d:70ms"><div class="num">265&nbsp;Hz<sup>*</sup></div><div class="lbl">Adaptive High-Refresh</div></div>
+      <div class="metric reveal" style="--d:140ms"><div class="num">OLED</div><div class="lbl">True #000000 Canvas</div></div>
+      <div class="metric reveal" style="--d:210ms"><div class="num">0&nbsp;Ads</div><div class="lbl">Pure Uninterrupted Audio</div></div>
     </div>
 
-    <!-- Intro Film Theater -->
-    <section id="film" class="section defer reveal">
-      <div class="sec-head">
-        <div class="sec-kicker">Official Film</div>
-        <h2>Ninety seconds of pure sound.</h2>
-        <p>Loads on demand for zero-lag browsing — tap any chapter to jump right in with audio.</p>
+    <!-- Act 3 — Official 90s Film Theater -->
+    <section id="film" class="section defer">
+      <div class="sec-head reveal">
+        <div class="sec-kicker">Keynote Film</div>
+        <h2>Ninety seconds. <span>Zero compromise.</span></h2>
+        <p>Streams cleanly on demand so the page loads instantaneously. Tap any moment below to jump directly in with audio.</p>
       </div>
 
-      <div class="theater">
+      <div class="theater reveal" style="--d:80ms">
         <div>
           <div class="phone-frame">
             <video id="intro-vid" muted loop playsinline controls preload="none" width="1080" height="1920" poster="assets/vibe-hero.jpg">
               <source src="assets/vibe-intro.mp4" type="video/mp4" />
-              Your browser does not support HTML5 video.
             </video>
           </div>
           <div class="vid-controls">
@@ -827,8 +832,8 @@
         </div>
 
         <div class="chapters">
-          <h3>Explore Every Moment</h3>
-          <p class="lead">Tap any chapter below to scrub straight to that scene inside the 60 fps portrait film.</p>
+          <h3>Explore Every Chapter</h3>
+          <p class="lead">Captured directly from the live Android interface in crisp 60 fps portrait clarity.</p>
           <div class="chap-grid">
             <button class="chap" type="button" data-t="0"><span class="ts">0:00</span><span class="lbl">Sonic Intro</span></button>
             <button class="chap" type="button" data-t="10"><span class="ts">0:10</span><span class="lbl">Meet Vibe</span></button>
@@ -845,108 +850,201 @@
       </div>
     </section>
 
-    <!-- Cinematic Screenshots -->
-    <section id="screenshots" class="section defer reveal">
-      <div class="sec-head">
-        <div class="sec-kicker">App Showcase</div>
-        <h2>Every pixel built for music.</h2>
-        <p>Tap any frame to inspect in full portrait clarity. Swipe horizontally on phones.</p>
+    <!-- Act 4 — Craft & Engineering Manifesto -->
+    <section id="architecture" class="section defer">
+      <div class="sec-head reveal">
+        <div class="sec-kicker">Design Philosophy</div>
+        <h2>Quiet craft. <span>Native speed.</span></h2>
+        <p>Built for listeners who notice frame pacing, contrast ratios, typography, and the absence of clutter.</p>
+      </div>
+
+      <div class="manifesto">
+        <article class="pillar reveal" style="--d:0ms">
+          <span class="idx">01 / DISPLAY</span>
+          <h3>Pure OLED. <span>Nothing else glows.</span></h3>
+          <p>Every surface rests on calibrated #000000 obsidian pixels. On OLED displays, unlit backgrounds conserve power while album artwork, typography, and playback controls emerge with striking optical contrast.</p>
+        </article>
+        <article class="pillar reveal" style="--d:90ms">
+          <span class="idx">02 / MOTION</span>
+          <h3>Adaptive fluidity. <span>Up to 265&nbsp;Hz.<sup>*</sup></span></h3>
+          <p>Engineered for zero-jank gestures and crisp frame scheduling that scales seamlessly with high-refresh Android displays — turning every scroll, sheet transition, and track switch into physical glass.</p>
+        </article>
+        <article class="pillar reveal" style="--d:180ms">
+          <span class="idx">03 / RUNTIME</span>
+          <h3>100% Native Android. <span>3.1&nbsp;MB total.</span></h3>
+          <p>No bloated web wrappers. R8-shrunk native execution launches instantly across ARM64, ARMv7, x86, and x86_64 phones and tablets — keeping memory lean and responsiveness effortless.</p>
+        </article>
+        <article class="pillar reveal" style="--d:270ms">
+          <span class="idx">04 / EXPERIENCE</span>
+          <h3>Completely ad-free. <span>Respect for attention.</span></h3>
+          <p>No banner interruptions, no pop-ups, and no subscription nags between tracks. Just pure playback, intelligent discovery, and controls placed precisely where your thumb expects them.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Act 5 — Live Visual Showcase -->
+    <section id="screenshots" class="section defer">
+      <div class="sec-head reveal">
+        <div class="sec-kicker">Showcase</div>
+        <h2>Every pixel built <span>for music.</span></h2>
+        <p>Inspect the real interface across six signature screens. Tap to expand; swipe on mobile.</p>
       </div>
 
       <div class="shots">
-        <button class="shot-card" type="button" data-idx="0" aria-label="View Meet Vibe screenshot">
+        <button class="shot-card reveal" style="--d:0ms" type="button" data-idx="0" aria-label="View Meet Vibe screenshot">
           <img src="assets/shots/shot_01_meet_vibe.jpg" alt="Meet Vibe OLED Splash Screen" width="1080" height="1920" loading="lazy" decoding="async" />
-          <div class="shot-cap"><strong>Meet Vibe</strong><span>View ↗</span></div>
+          <div class="shot-cap"><strong>Meet Vibe</strong><span>Expand ↗</span></div>
         </button>
-        <button class="shot-card" type="button" data-idx="1" aria-label="View Curated Flow screenshot">
+        <button class="shot-card reveal" style="--d:60ms" type="button" data-idx="1" aria-label="View Curated Flow screenshot">
           <img src="assets/shots/shot_02_discovery.jpg" alt="Vibe Home Discovery Screen" width="1080" height="1920" loading="lazy" decoding="async" />
-          <div class="shot-cap"><strong>Curated Flow</strong><span>View ↗</span></div>
+          <div class="shot-cap"><strong>Curated Flow</strong><span>Expand ↗</span></div>
         </button>
-        <button class="shot-card" type="button" data-idx="2" aria-label="View Live Charts screenshot">
+        <button class="shot-card reveal" style="--d:120ms" type="button" data-idx="2" aria-label="View Live Charts screenshot">
           <img src="assets/shots/shot_03_charts.jpg" alt="Vibe Live Global Charts Screen" width="1080" height="1920" loading="lazy" decoding="async" />
-          <div class="shot-cap"><strong>Live Charts</strong><span>View ↗</span></div>
+          <div class="shot-cap"><strong>Live Charts</strong><span>Expand ↗</span></div>
         </button>
-        <button class="shot-card" type="button" data-idx="3" aria-label="View Now Playing screenshot">
+        <button class="shot-card reveal" style="--d:180ms" type="button" data-idx="3" aria-label="View Now Playing screenshot">
           <img src="assets/shots/shot_04_nowplaying.jpg" alt="Vibe Now Playing Screen" width="1080" height="1920" loading="lazy" decoding="async" />
-          <div class="shot-cap"><strong>Pure Clarity</strong><span>View ↗</span></div>
+          <div class="shot-cap"><strong>Pure Clarity</strong><span>Expand ↗</span></div>
         </button>
-        <button class="shot-card" type="button" data-idx="4" aria-label="View Synced Lyrics screenshot">
+        <button class="shot-card reveal" style="--d:240ms" type="button" data-idx="4" aria-label="View Synced Lyrics screenshot">
           <img src="assets/shots/shot_05_lyrics.jpg" alt="Vibe Bilingual Synced Lyrics Screen" width="1080" height="1920" loading="lazy" decoding="async" />
-          <div class="shot-cap"><strong>Synced Lyrics</strong><span>View ↗</span></div>
+          <div class="shot-cap"><strong>Synced Lyrics</strong><span>Expand ↗</span></div>
         </button>
-        <button class="shot-card" type="button" data-idx="5" aria-label="View Vibe AI screenshot">
+        <button class="shot-card reveal" style="--d:300ms" type="button" data-idx="5" aria-label="View Vibe AI screenshot">
           <img src="assets/shots/shot_06_vibe_ai.jpg" alt="Vibe AI 3-Phone Ecosystem Showcase" width="1080" height="1920" loading="lazy" decoding="async" />
-          <div class="shot-cap"><strong>Vibe AI</strong><span>View ↗</span></div>
+          <div class="shot-cap"><strong>Vibe AI</strong><span>Expand ↗</span></div>
         </button>
       </div>
     </section>
 
-    <!-- Bento Features -->
-    <section id="features" class="section defer reveal">
-      <div class="sec-head">
-        <div class="sec-kicker">Architecture</div>
-        <h2>Engineered for pure listening.</h2>
-        <p>Every detail tuned for smoothness, visual restraint, and instant response across phones and tablets.</p>
+    <!-- Act 6 — 8-Tile Bento Grid -->
+    <section id="features" class="section defer">
+      <div class="sec-head reveal">
+        <div class="sec-kicker">Capabilities</div>
+        <h2>Everything you expect. <span>Refined further.</span></h2>
       </div>
 
       <div class="bento">
-        <div class="tile"><div class="ico">✦</div><h3>Vibe AI Personal DJ</h3><p>Mood blends, evening mixes, and intelligent playlists shaped effortlessly around what you play.</p></div>
-        <div class="tile"><div class="ico">◈</div><h3>Pure OLED · 60 Hz UI</h3><p>True obsidian surfaces with crisp contrast and fluid transitions engineered to feel weightless.</p></div>
-        <div class="tile"><div class="ico">♫</div><h3>Bilingual Synced Lyrics</h3><p>Time-synced lyrics with sharp, readable highlighting aligned naturally with every track.</p></div>
-        <div class="tile"><div class="ico">◎</div><h3>Live Global Charts</h3><p>Trending hits, regional releases, and fresh drops unified inside one distraction-free hub.</p></div>
-        <div class="tile"><div class="ico">≈</div><h3>Precision Audio Controls</h3><p>Fine-tune volume, balance, playback speed, pitch, bass boost, and spatial listening cleanly.</p></div>
-        <div class="tile"><div class="ico">⊞</div><h3>Universal 3.1 MB Build</h3><p>Native support for ARM64, ARMv7, x86, and x86_64 across Android 8.0 through Android 15.</p></div>
+        <div class="tile reveal" style="--d:0ms">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg></div>
+          <h3>Vibe AI Personal DJ</h3>
+          <p>Evening mixes, focus blends, and intelligent mood playlists tailored effortlessly around your listening.</p>
+        </div>
+        <div class="tile reveal" style="--d:50ms">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l12-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+          <h3>Bilingual Synced Lyrics</h3>
+          <p>Time-aligned lyrics rendered with crisp optical tracking so every word lands right on beat.</p>
+        </div>
+        <div class="tile reveal" style="--d:100ms">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"/></svg></div>
+          <h3>Pure OLED Architecture</h3>
+          <p>True deep-black surfaces engineered for flagship contrast and lower screen power draw.</p>
+        </div>
+        <div class="tile reveal" style="--d:150ms">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h8l-1 8 10-12h-8l1-8z"/></svg></div>
+          <h3>Up to 265&nbsp;Hz Ready<sup>*</sup></h3>
+          <p>Fluid, native motion pacing calibrated to match your device’s peak display refresh rate.</p>
+        </div>
+        <div class="tile reveal" style="--d:200ms">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v0M8 8v8M12 5v14M16 9v6M20 11v2"/></svg></div>
+          <h3>Spatial Audio Controls</h3>
+          <p>Intuitive balance, playback speed, pitch, bass boost, and spatial listening inside Now Playing.</p>
+        </div>
+        <div class="tile reveal" style="--d:250ms">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M17 7h4v4"/></svg></div>
+          <h3>Live Global Charts</h3>
+          <p>Trending hits, new releases, and regional charts gathered inside a single calm discovery hub.</p>
+        </div>
+        <div class="tile reveal" style="--d:300ms">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div>
+          <h3>Universal Native Build</h3>
+          <p>Single 3.1&nbsp;MB binary supporting Android 8.0–15 across phones, tablets, and four CPU ABIs.</p>
+        </div>
+        <div class="tile reveal" style="--d:350ms">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l7 4v6c0 5-3.5 9-7 10-3.5-1-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>100% Ad-Free Forever</h3>
+          <p>No interstitials, no banner clutter, no paywalls — signed directly by Sudeep&nbsp;Anand.</p>
+        </div>
       </div>
     </section>
 
-    <!-- Creator Spotlight -->
-    <section id="creator" class="section defer reveal">
-      <div class="creator-card">
+    <!-- Act 7 — Technical Architecture Sheet -->
+    <section id="specs" class="section defer">
+      <div class="sec-head reveal">
+        <div class="sec-kicker">Specifications</div>
+        <h2>Engineered down to the byte.</h2>
+      </div>
+
+      <div class="spec-sheet reveal" style="--d:80ms">
+        <div class="spec-row"><div class="spec-k">Application</div><div class="spec-v">Vibe — Official Android Release</div></div>
+        <div class="spec-row"><div class="spec-k">Edition &amp; Build</div><div class="spec-v">2027 Final Stable · Build <code id="spec-build">O.S.A.27</code> (Manifest <code>v1.0</code>)</div></div>
+        <div class="spec-row"><div class="spec-k">Package Name</div><div class="spec-v"><code>com.sudeep.vibe</code></div></div>
+        <div class="spec-row"><div class="spec-k">Binary Size</div><div class="spec-v" id="spec-bytes">3.14&nbsp;MB (3,289,704 bytes · R8 optimized)</div></div>
+        <div class="spec-row"><div class="spec-k">Compatibility</div><div class="spec-v">Android&nbsp;8.0 – Android&nbsp;15 (API&nbsp;26–35) · Phones &amp; Tablets</div></div>
+        <div class="spec-row"><div class="spec-k">Architectures</div><div class="spec-v"><code>arm64-v8a</code> · <code>armeabi-v7a</code> · <code>x86</code> · <code>x86_64</code></div></div>
+        <div class="spec-row"><div class="spec-k">Display &amp; Motion</div><div class="spec-v">Pure OLED #000000 · Adaptive high-refresh support up to 265&nbsp;Hz<sup>*</sup></div></div>
+        <div class="spec-row"><div class="spec-k">Ads &amp; Pricing</div><div class="spec-v">Completely Ad-Free · Free Direct Release</div></div>
+        <div class="spec-row"><div class="spec-k">Distribution</div><div class="spec-v">Closed-Source Signed Binary (No public source code)</div></div>
+        <div class="spec-row"><div class="spec-k">Signature Scheme</div><div class="spec-v">APK Signature Scheme v2 · <code>CN=Sudeep Anand</code></div></div>
+        <div class="spec-row"><div class="spec-k">APK SHA-256</div><div class="spec-v"><code id="spec-sha">cc6127dfc6047162acd507a5e2a1b4a51444a81a701669a449f7697d8c70bcb7</code></div></div>
+      </div>
+    </section>
+
+    <!-- Act 8 — Creator & Verified Profiles -->
+    <section id="creator" class="section defer">
+      <div class="creator-card reveal">
         <div class="avatar-badge" aria-hidden="true">SA</div>
         <div>
-          <div class="tag">Creator &amp; Lead Developer</div>
+          <div class="role">Creator &amp; Lead Engineer · #BTech #CSE</div>
           <h3>Sudeep Anand</h3>
           <p>
-            <strong>Vibe</strong> is independently designed, engineered, and digitally signed by <strong>Sudeep Anand</strong>. Direct feedback, feature suggestions, or support inquiries are always welcome.
+            <strong>Vibe</strong> is independently architected, designed, and cryptographically signed by <strong>Sudeep&nbsp;Anand</strong>. Follow official builds on GitHub or reach out directly for feedback, partnerships, and support.
           </p>
         </div>
         <div class="creator-actions">
-          <a class="btn-primary" href="mailto:anandsudeep9430@gmail.com?subject=Vibe%20O.S.A.27%20Feedback">Email Sudeep</a>
+          <a class="btn-primary" href="https://github.com/anandsudeep9430-btech-cse" target="_blank" rel="noopener noreferrer">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.09.68-.22.68-.49 0-.24-.01-1.05-.01-1.9-2.78.62-3.37-1.22-3.37-1.22-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.36-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.36 9.36 0 0 1 12 6.82c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.49A10.22 10.22 0 0 0 22 12.23C22 6.58 17.52 2 12 2z"/></svg>
+            <span>GitHub Profile</span>
+          </a>
+          <a class="btn-secondary" href="mailto:anandsudeep9430@gmail.com?subject=Vibe%20O.S.A.27%20Inquiry">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            <span>Email Sudeep</span>
+          </a>
           <button class="btn-secondary" type="button" id="copy-email-btn">Copy Email Address</button>
         </div>
       </div>
     </section>
 
-    <!-- Install & Verification -->
-    <section id="install" class="section defer reveal">
-      <div class="sec-head">
+    <!-- Act 9 — Install & Verification -->
+    <section id="install" class="section defer">
+      <div class="sec-head reveal">
         <div class="sec-kicker">Official Distribution</div>
-        <h2>Download, verify &amp; stay current.</h2>
-        <p>Closed-source signed binary only — never exposing private source code or signing keys.</p>
+        <h2>Install cleanly. <span>Verify every byte.</span></h2>
       </div>
 
       <div class="info-grid">
-        <div class="card-sm">
-          <h3>Seamless Installation</h3>
+        <div class="card-sm reveal" style="--d:0ms">
+          <h3>Seamless Install</h3>
           <ol>
-            <li>Tap <strong>Download APK</strong> above to save <code>Vibe-latest.apk</code> (<span id="card-size">3.1 MB</span>).</li>
-            <li>Open the file; allow <strong>Install unknown apps</strong> once if Android prompts you.</li>
-            <li>Install in place — same <code>CN=Sudeep Anand</code> certificate upgrades seamlessly over prior builds.</li>
+            <li>Tap <strong>Download APK</strong> to save <code>Vibe-latest.apk</code> (<span id="card-size">3.1&nbsp;MB</span>).</li>
+            <li>Open the file and allow <strong>Install unknown apps</strong> once if Android asks.</li>
+            <li>Same <code>CN=Sudeep Anand</code> certificate upgrades cleanly over prior builds.</li>
           </ol>
         </div>
 
-        <div class="card-sm">
-          <h3>Updates &amp; Stores</h3>
-          <p>This page, <code>latest.json</code>, and the direct download link always point to the newest verified build. Use <strong>Obtainium</strong> for automatic release alerts.</p>
+        <div class="card-sm reveal" style="--d:80ms">
+          <h3>Automatic Updates</h3>
+          <p><code>latest.json</code> and the direct download URL update together on every official release. Pair with <strong>Obtainium</strong> for automatic alerts.</p>
           <div class="mini-row">
-            <a class="mini-btn" href="https://obtainium.imranr.dev/" target="_blank" rel="noopener">Get Obtainium ↗</a>
-            <a class="mini-btn" id="rel-btn" href="https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/tag/v1.0-osa27">Release Notes</a>
+            <a class="mini-btn" href="https://obtainium.imranr.dev/" target="_blank" rel="noopener noreferrer">Get Obtainium ↗</a>
+            <a class="mini-btn" id="rel-btn" href="https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/tag/v1.0-osa27" target="_blank" rel="noopener noreferrer">Release Notes</a>
           </div>
         </div>
 
-        <div class="card-sm">
-          <h3>Verified SHA-256</h3>
-          <p>Confirm binary authenticity (<code>com.sudeep.vibe</code> · <code>O.S.A.27</code> · APK Sig v2):</p>
+        <div class="card-sm reveal" style="--d:160ms">
+          <h3>SHA-256 Checksum</h3>
+          <p>Confirm your download matches the authentic signed release binary:</p>
           <div class="hash-box" id="sha-box">cc6127dfc6047162acd507a5e2a1b4a51444a81a701669a449f7697d8c70bcb7</div>
           <div class="mini-row">
             <button class="mini-btn" type="button" id="copy-sha-btn">Copy SHA-256</button>
@@ -956,12 +1054,18 @@
     </section>
 
     <footer>
-      <div><strong>Vibe</strong> · Created by <strong>Sudeep Anand</strong> · <a href="mailto:anandsudeep9430@gmail.com">anandsudeep9430@gmail.com</a></div>
-      <div>© 2027 Vibe · Signed Release Distribution · <a href="latest.json" target="_blank" rel="noopener">latest.json</a> · <a href="SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS</a></div>
+      <p class="footnote">* Adaptive high-refresh support scales smoothly to each device’s native hardware maximum (typically 60–165 Hz on current Android phones and tablets, architected with headroom up to 265 Hz).</p>
+      <div><strong>Vibe</strong> · Created by <strong>Sudeep&nbsp;Anand</strong> · © 2027 All Rights Reserved</div>
+      <div class="foot-links">
+        <a href="https://github.com/anandsudeep9430-btech-cse" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:anandsudeep9430@gmail.com">anandsudeep9430@gmail.com</a>
+        <a href="latest.json" target="_blank" rel="noopener noreferrer">latest.json</a>
+        <a href="SHA256SUMS.txt" target="_blank" rel="noopener noreferrer">SHA256SUMS</a>
+      </div>
     </footer>
   </main>
 
-  <!-- Lightbox -->
+  <!-- Touch-Swipeable Full-Portrait Lightbox -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer">
     <button class="lb-btn lb-close" id="lb-close" type="button" aria-label="Close">✕</button>
     <button class="lb-btn" id="lb-prev" type="button" aria-label="Previous">‹</button>
@@ -977,67 +1081,94 @@
         .then(d => {
           if (!d) return;
           const label = d.buildLabel || ('v' + d.versionName);
-          const mb = d.sizeBytes ? (d.sizeBytes / (1024 * 1024)).toFixed(1) + ' MB' : '';
+          const mb = d.sizeBytes ? (d.sizeBytes / (1024 * 1024)).toFixed(1) + '\u00A0MB' : '';
           const set = (id, val) => { const el = document.getElementById(id); if (el && val) el.textContent = val; };
           set('nav-build', label);
           set('btn-ver', label);
+          set('spec-build', label);
           set('hero-badge', (d.edition || 'Official Release') + ' · Build ' + label);
-          if (mb) { set('nav-size', mb); set('stat-size', mb); set('card-size', mb); }
+          if (mb) { set('nav-size', '\u00A0' + mb); set('stat-size', mb); set('card-size', mb); }
           if (d.apkUrl) {
             document.getElementById('dl-btn').href = d.apkUrl;
             document.getElementById('nav-dl').href = d.apkUrl;
           }
           if (d.releaseUrl) document.getElementById('rel-btn').href = d.releaseUrl;
-          if (d.sha256) set('sha-box', d.sha256);
+          if (d.sha256) { set('sha-box', d.sha256); set('spec-sha', d.sha256); }
         })
         .catch(() => {});
 
-      // Smart video lifecycle: only load & play when scrolled into view (zero lag on landing!)
+      // Single passive rAF scroll handler: hairline progress bar + gentle hero parallax
+      const bar = document.getElementById('scroll-bar');
+      const heroPhone = document.getElementById('hero-phone');
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let ticking = false;
+      const onScroll = () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          const y = window.scrollY;
+          bar.style.transform = 'scaleX(' + Math.min(1, Math.max(0, y / max)).toFixed(4) + ')';
+          if (!reduced && heroPhone && y < 1000) {
+            heroPhone.style.setProperty('--py', (y * -0.055).toFixed(1) + 'px');
+          }
+          ticking = false;
+        });
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      // On-demand video lifecycle (zero initial bytes downloaded, zero ERR_ABORTED on landing!)
       const vid = document.getElementById('intro-vid');
       const btnSound = document.getElementById('btn-sound');
       const btnPlay = document.getElementById('btn-play');
       const btnFs = document.getElementById('btn-fs');
       let userPaused = false;
+      let videoActivated = false;
 
       const syncSound = () => {
         btnSound.textContent = vid.muted ? 'Turn On Sound' : 'Mute Sound';
         btnSound.classList.toggle('active', vid.muted);
       };
       const syncPlay = () => { btnPlay.textContent = vid.paused ? 'Play' : 'Pause'; };
+      const ensureLoadedAndPlay = (seekTime) => {
+        videoActivated = true;
+        const go = () => {
+          if (typeof seekTime === 'number') vid.currentTime = seekTime;
+          vid.play().catch(() => {});
+        };
+        if (vid.readyState >= 1) go();
+        else {
+          vid.preload = 'metadata';
+          vid.addEventListener('loadedmetadata', go, { once: true });
+          vid.load();
+        }
+      };
 
       btnSound.addEventListener('click', () => {
         vid.muted = !vid.muted;
-        if (!vid.muted && vid.paused) { userPaused = false; vid.play().catch(() => {}); }
+        if (!vid.muted && vid.paused) { userPaused = false; ensureLoadedAndPlay(); }
         syncSound();
       });
       btnPlay.addEventListener('click', () => {
-        if (vid.paused) { userPaused = false; vid.play().catch(() => {}); }
+        if (vid.paused) { userPaused = false; ensureLoadedAndPlay(); }
         else { userPaused = true; vid.pause(); }
       });
       vid.addEventListener('play', syncPlay);
       vid.addEventListener('pause', syncPlay);
       vid.addEventListener('volumechange', syncSound);
       btnFs.addEventListener('click', () => {
+        if (!videoActivated) ensureLoadedAndPlay();
         if (vid.requestFullscreen) vid.requestFullscreen();
         else if (vid.webkitEnterFullscreen) vid.webkitEnterFullscreen();
       });
 
       document.querySelectorAll('.chap').forEach(b => {
         b.addEventListener('click', () => {
-          const target = parseFloat(b.dataset.t || '0');
-          const seek = () => {
-            vid.currentTime = target;
-            vid.muted = false;
-            userPaused = false;
-            vid.play().catch(() => {});
-            syncSound();
-          };
-          if (vid.readyState >= 1) seek();
-          else {
-            vid.preload = 'auto';
-            vid.addEventListener('loadedmetadata', seek, { once: true });
-            vid.load();
-          }
+          vid.muted = false;
+          userPaused = false;
+          ensureLoadedAndPlay(parseFloat(b.dataset.t || '0'));
+          syncSound();
           vid.scrollIntoView({ behavior: 'smooth', block: 'center' });
         });
       });
@@ -1046,19 +1177,16 @@
         const vio = new IntersectionObserver(entries => {
           entries.forEach(en => {
             if (en.isIntersecting) {
-              if (!userPaused) {
-                if (vid.preload === 'none') vid.preload = 'metadata';
-                vid.play().catch(() => {});
-              }
+              if (!userPaused && videoActivated) vid.play().catch(() => {});
             } else if (!vid.paused) {
               vid.pause();
             }
           });
-        }, { threshold: 0.35 });
+        }, { threshold: 0.25 });
         vio.observe(vid);
       }
 
-      // Lightbox
+      // Lightbox with keyboard + touch swipe support
       const shotSrcs = [
         'assets/shots/shot_01_meet_vibe.jpg',
         'assets/shots/shot_02_discovery.jpg',
@@ -1068,6 +1196,7 @@
         'assets/shots/shot_06_vibe_ai.jpg'
       ];
       let curShot = 0;
+      let touchX = null;
       const lb = document.getElementById('lightbox');
       const lbImg = document.getElementById('lb-img');
       const openLb = i => {
@@ -1083,6 +1212,13 @@
       document.getElementById('lb-prev').addEventListener('click', () => openLb(curShot - 1));
       document.getElementById('lb-next').addEventListener('click', () => openLb(curShot + 1));
       lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+      lb.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+      lb.addEventListener('touchend', e => {
+        if (touchX === null) return;
+        const dx = e.changedTouches[0].clientX - touchX;
+        touchX = null;
+        if (Math.abs(dx) > 48) openLb(curShot + (dx < 0 ? 1 : -1));
+      }, { passive: true });
       document.addEventListener('keydown', e => {
         if (!lb.classList.contains('open')) return;
         if (e.key === 'Escape') closeLb();
@@ -1103,13 +1239,13 @@
       wireCopy('copy-email-btn', () => 'anandsudeep9430@gmail.com', 'Copy Email Address');
       wireCopy('copy-sha-btn', () => document.getElementById('sha-box').textContent.trim(), 'Copy SHA-256');
 
-      // Lightweight entrance reveals
+      // Sequential staggered entrance reveals
       if ('IntersectionObserver' in window) {
         const io = new IntersectionObserver(entries => {
           entries.forEach(en => {
             if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
           });
-        }, { threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
+        }, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
         document.querySelectorAll('.reveal').forEach(el => io.observe(el));
       } else {
         document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));

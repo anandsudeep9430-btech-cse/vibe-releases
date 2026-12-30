@@ -13,6 +13,7 @@
   "certSha256": "51872f85351d90f0c3f929cdc5756c83b2fd121db445281ffb8a04dddbcc8330",
   "apkUrl": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest/download/Vibe-latest.apk",
   "releaseUrl": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/tag/v1.0-osa27",
-  "releaseNotes": "Vibe O.S.A.27 (2027 Final Stable · v1.0) — Ultra-light 3.1 MB R8-optimized APK with Pure OLED UI, 60 Hz fluid motion, live global charts, bilingual synced lyrics, spatial audio controls, and Vibe AI. Signed with the same certificate for seamless in-place updates.",
-  "updatedAt": "2026-12-29T22:59:00Z"
+  "githubProfile": "https://github.com/anandsudeep9430-btech-cse",
+  "releaseNotes": "Vibe O.S.A.27 (2027 Final Stable · v1.0) — Ultra-light 3.1 MB native Android APK, completely ad-free, Pure OLED architecture, adaptive high-refresh rendering (up to 265 Hz ready), live global charts, bilingual synced lyrics, spatial audio controls, and Vibe AI.",
+  "updatedAt": "2026-12-30T01:06:00Z"
 }
