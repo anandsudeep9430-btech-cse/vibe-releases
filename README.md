@@ -13,8 +13,8 @@ Official free direct downloads and static auto-update metadata for **Vibe** (`co
 
 | Asset | Size | SHA-256 |
 |---|---:|---|
-| `app-universal-release.apk` *(Primary)* | 13.22 MB (`13859257` B) | `c7288962d280306c3c0221c98eedae8c74893e81c6a84ee30ff04846ad860d2c` |
-| `app-arm64-v8a-release.apk` | 5.70 MB (`5978691` B) | `b672dd0d3d1be2ad27abc0e895c3a0dd63b1a4112c733e7f8aa4d5b6575a4c83` |
-| `app-armeabi-v7a-release.apk` | 4.75 MB (`4976577` B) | `ba7b02c1764157bb01a0ddb6965156681a4fec63dd1f59ee5696b99b537a9526` |
+| `app-universal-release.apk` *(Primary)* | 13.23 MB (`13875641` B) | `27627da4d94244da9a3a4df112a9d3b3fe2de90e9bcc717b25cc5fdb7e77b17a` |
+| `app-arm64-v8a-release.apk` | 5.72 MB (`5995075` B) | `4abc98969d21ff42ca5832f7686331d19836bd2f4dc12568c3282a9c79c19755` |
+| `app-armeabi-v7a-release.apk` | 4.76 MB (`4992961` B) | `a176eaa9ed0c9f0c682fd2d4be19fee412692e775d46d11385d25456043adfc8` |
 
 > Closed-source distribution: this repository hosts **only** the signed release APKs (via GitHub Releases), checksums, website, and update metadata — never source code or signing keys.

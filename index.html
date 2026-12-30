@@ -129,7 +129,7 @@
     "operatingSystem": "Android 8.0+",
     "applicationCategory": "MultimediaApplication",
     "softwareVersion": "1.0",
-    "fileSize": "13.22MB",
+    "fileSize": "13.23MB",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
     "author": {
       "@type": "Person",
@@ -213,7 +213,7 @@
           <div class="hero-ctas">
             <a class="btn-primary primary-dl-link" id="hero-dl-cta" href="https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest/download/app-universal-release.apk">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
-              <span id="hero-dl-label">Download for Android · 13.22 MB</span>
+              <span id="hero-dl-label">Download for Android · 13.23 MB</span>
             </a>
             <a class="btn-glass" href="#film">Watch Intro</a>
             <a class="btn-text" href="#other-downloads">Other Builds <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></a>
@@ -606,7 +606,7 @@
           <h3 class="dl-card-title">Vibe <span id="dl-version">v1.0</span> <span class="build-tag" id="dl-code">Build 1</span></h3>
           <div class="dl-spec-row">
             <div><span>Package</span><strong id="dl-pkg">Universal APK</strong></div>
-            <div><span>Size</span><strong id="dl-size">13.22 MB</strong></div>
+            <div><span>Size</span><strong id="dl-size">13.23 MB</strong></div>
             <div><span>Android</span><strong id="dl-sdk">8.0 – 15+</strong></div>
             <div><span>Alignment</span><strong>16 KB Page</strong></div>
           </div>
@@ -621,7 +621,7 @@
             </a>
           </div>
           <div class="sha-bar">
-            <code id="hub-sha">c7288962d280306c3c0221c98eedae8c74893e81c6a84ee30ff04846ad860d2c</code>
+            <code id="hub-sha">27627da4d94244da9a3a4df112a9d3b3fe2de90e9bcc717b25cc5fdb7e77b17a</code>
             <button type="button" class="copy-btn" id="copy-uni-sha" aria-label="Copy SHA-256 for Universal APK">
               <svg class="ic-copy" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
               <svg class="ic-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M20 6L9 17l-5-5"/></svg>
@@ -634,10 +634,11 @@
           <div class="notes-inner">
             <span class="eyebrow">What’s New</span>
             <ul class="notes-list" id="notes-list">
-              <li>2027 Stable Launch: 21 deep UI, animation, keyboard-anchoring, and touch-response fixes across the entire app.</li>
-              <li>Universal signed CN=Sudeep Anand APK (13.22 MB) plus compact arm64-v8a (5.70 MB) &amp; armeabi-v7a (4.75 MB) builds with 16 KB page-size alignment.</li>
-              <li>3-tier global music catalog, offline 320 kbps M4A with cached synced lyrics, unlimited sequential playlists, and Vibe AI Personal DJ.</li>
-              <li>Spatial Atmos 3D, Studio 5-Band EQ, A–B Loop, Mono Audio, Android Auto, Home Screen widgets, and Thermal Guard.</li>
+              <li>Fixed charging/thermal freeze (timeline, colorful 36-bar spectrum wave, and popup frosted blur stay live while charging).</li>
+              <li>Removed 0.96x popup shrink (zero left/right vertical side borders behind dialogs and sheets).</li>
+              <li>Fixed Playing Next drag-reorder overlap, atomic queue commit, and tighter spacing below header.</li>
+              <li>Hardened auto-updater: suspend background worker, BAL-safe Android 14–17 installer routing, 10s multi-mirror fetch, IO-thread SHA-256 verification, and manual Check for Updates in Settings.</li>
+              <li>Verified 16 KB ZIP &amp; ELF/RELRO alignment across all 3 CN=Sudeep Anand signed Release APKs.</li>
             </ul>
           </div>
           <div class="qr-row">
@@ -662,19 +663,19 @@
           <div class="arch-card">
             <div class="arch-top">
               <strong>arm64-v8a</strong>
-              <span class="arch-size" id="arm64-size">5.70 MB</span>
+              <span class="arch-size" id="arm64-size">5.72 MB</span>
             </div>
             <p>Smaller build for modern 64-bit Android phones.</p>
-            <code class="arch-sha" id="arm64-sha">b672dd0d3d1be2ad27abc0e895c3a0dd63b1a4112c733e7f8aa4d5b6575a4c83</code>
+            <code class="arch-sha" id="arm64-sha">4abc98969d21ff42ca5832f7686331d19836bd2f4dc12568c3282a9c79c19755</code>
             <a class="btn-glass arch-btn" id="arm64-dl" href="https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest/download/app-arm64-v8a-release.apk">Download arm64-v8a</a>
           </div>
           <div class="arch-card">
             <div class="arch-top">
               <strong>armeabi-v7a</strong>
-              <span class="arch-size" id="v7a-size">4.75 MB</span>
+              <span class="arch-size" id="v7a-size">4.76 MB</span>
             </div>
             <p>Compact build for older 32-bit Android phones.</p>
-            <code class="arch-sha" id="v7a-sha">ba7b02c1764157bb01a0ddb6965156681a4fec63dd1f59ee5696b99b537a9526</code>
+            <code class="arch-sha" id="v7a-sha">a176eaa9ed0c9f0c682fd2d4be19fee412692e775d46d11385d25456043adfc8</code>
             <a class="btn-glass arch-btn" id="v7a-dl" href="https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest/download/app-armeabi-v7a-release.apk">Download armeabi-v7a</a>
           </div>
           <div class="arch-card">
