@@ -180,7 +180,7 @@
     }
     .nav-brand img { width: 22px; height: 22px; border-radius: 6px; }
     .nav-links { display: none; align-items: center; gap: 30px; }
-    @media (min-width: 780px) { .nav-links { display: flex; } }
+    @media (min-width: 720px) { .nav-links { display: flex; } }
     .nav-links a {
       text-decoration: none;
       font-size: 0.75rem;
@@ -496,18 +496,27 @@
     }
     .vid-rail {
       width: min(326px, 82vw);
-      height: 2px;
-      background: rgba(255, 255, 255, 0.12);
-      border-radius: 999px;
-      margin: 14px auto 0;
-      overflow: hidden;
+      height: 14px;
+      padding: 6px 0;
+      margin: 8px auto 0;
+      cursor: pointer;
     }
     .vid-rail > span {
+      display: block;
+      height: 2px;
+      width: 100%;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      position: relative;
+      overflow: hidden;
+    }
+    .vid-rail > span::after {
+      content: "";
       display: block;
       height: 100%;
       width: 100%;
       transform-origin: 0 50%;
-      transform: scaleX(0);
+      transform: scaleX(var(--vp, 0));
       background: #f5f5f7;
     }
     .film-bar {
@@ -915,7 +924,7 @@
         <div class="film-stage reveal" style="--d:90ms">
           <div>
             <div class="film-phone titanium-rim">
-              <video id="intro-vid" muted loop playsinline controls preload="none" width="1080" height="1920" poster="assets/vibe-hero.jpg">
+              <video id="intro-vid" muted loop playsinline preload="none" width="1080" height="1920" poster="assets/vibe-hero.jpg" style="cursor:pointer;">
                 <source src="assets/vibe-intro.mp4" type="video/mp4" />
               </video>
             </div>
@@ -1304,6 +1313,22 @@
       // On-demand 90s Film Theater with precision chapter sync + progress rail
       const vid = document.getElementById('intro-vid');
       const vidProg = document.getElementById('vid-prog');
+      const vidRail = vidProg.parentElement;
+      vid.addEventListener('click', () => {
+        if (vid.paused) { userPaused = false; playAt(); }
+        else { userPaused = true; vid.pause(); }
+      });
+      vidRail.addEventListener('click', e => {
+        const r = vidRail.getBoundingClientRect();
+        const frac = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+        if (vid.duration) {
+          lockedChap = -1;
+          vid.currentTime = frac * vid.duration;
+          vidProg.style.setProperty('--vp', frac.toFixed(4));
+        } else {
+          playAt();
+        }
+      });
       const btnSound = document.getElementById('btn-sound');
       const btnPlay = document.getElementById('btn-play');
       const btnFs = document.getElementById('btn-fs');
@@ -1327,7 +1352,7 @@
       };
 
       vid.addEventListener('timeupdate', () => {
-        if (vid.duration) vidProg.style.transform = 'scaleX(' + (vid.currentTime / vid.duration).toFixed(4) + ')';
+        if (vid.duration) vidProg.style.setProperty('--vp', (vid.currentTime / vid.duration).toFixed(4));
         if (lockedChap >= 0) {
           const target = parseFloat(chaps[lockedChap].dataset.t || '0');
           if (Math.abs(vid.currentTime - target) < 2.2) return;
