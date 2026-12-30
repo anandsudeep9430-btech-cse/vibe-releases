@@ -1,10 +1,10 @@
 {
-  "latestVersionCode": 2,
+  "latestVersionCode": 3,
   "minRequiredVersionCode": 1,
-  "versionName": "1.1",
+  "versionName": "1.2",
   "mandatory": false,
-  "apkUrl": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.1/app-universal-release.apk",
-  "sha256": "9c57af799f863fec9050cbef31e78143d5e33ce3d7ec1d5a3ab433c2331a6d01",
+  "apkUrl": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.2/app-universal-release.apk",
+  "sha256": "ca3f0811703b751fb23d7cfec60aa3ff9183c186ee98596a14252c6e5ba91228",
   "sizeBytes": 13892025,
   "sizeMb": 13.25,
   "minSdk": 26,
@@ -12,32 +12,32 @@
   "apks": {
     "universal": {
       "label": "Universal \u2014 Recommended for All Android Phones",
-      "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.1/app-universal-release.apk",
-      "sha256": "9c57af799f863fec9050cbef31e78143d5e33ce3d7ec1d5a3ab433c2331a6d01",
+      "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.2/app-universal-release.apk",
+      "sha256": "ca3f0811703b751fb23d7cfec60aa3ff9183c186ee98596a14252c6e5ba91228",
       "sizeBytes": 13892025,
       "sizeMb": 13.25
     },
     "arm64-v8a": {
       "label": "arm64-v8a \u2014 Modern 64-bit Phones",
-      "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.1/app-arm64-v8a-release.apk",
-      "sha256": "cb4c9e3dd6dc209904e133dbbbf411867d4c6b548f59d20aaedde121c9a4f434",
+      "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.2/app-arm64-v8a-release.apk",
+      "sha256": "9236354ff1e67b85f4d5c26971bee8780b3e76bcf7d6143a3a95976aba818560",
       "sizeBytes": 6011459,
       "sizeMb": 5.73
     },
     "armeabi-v7a": {
       "label": "armeabi-v7a \u2014 Older 32-bit Phones",
-      "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.1/app-armeabi-v7a-release.apk",
-      "sha256": "2052ed973311b5cc7a06c6fa3d55ae8bb8226e43e7647e02ccc77ab178276e6e",
+      "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.2/app-armeabi-v7a-release.apk",
+      "sha256": "741c54041ed424b7607a7869c114e6df1dc61eb3692f2b52b078f232ea2bff17",
       "sizeBytes": 5009345,
       "sizeMb": 4.78
     }
   },
   "changelog": [
-    "Apple Music iOS 27 Liquid Glass Main Player redesign with open transport controls, centered quality badge (320k / Cached / Offline), and one symmetrical 4-icon bottom Liquid Glass bar (Lyrics, Controls, Sleep Timer, Queue).",
-    "True Apple iOS frosted glass Lyrics box with continuously mounted blurred artwork, specular hairline rim, feathered top/bottom scroll fades, uniform Devanagari-safe typography with permanent 12dp spacing, and floating Aa \u2022 Quote top-end pill.",
-    "Expanding Liquid Glass scrubber with translucent magnifying-lens thumb, haptic ticks, compact centered Sleep Timer top-bar pill, and relocated Output Device card inside Controls.",
-    "Fixed live timeline progression & zero-duration track sync, adaptive portrait + two-pane side-by-side Lyrics mode, @Immutable state models, and hardware max refresh-rate locking (120Hz / 144Hz / 240Hz / 265Hz+ ready).",
-    "Verified CN=Sudeep Anand v2 signature, seamless in-place upgrade from v1.0 (versionCode 1 \u2192 2), and 16 KB ZIP alignment across all 3 Release APKs."
+    "Android 8\u201317 (API 26\u201337) Smart Auto-Update Engine: silent Wi-Fi pre-download and SHA-256 verification on all devices, with zero-tap silent installs on Android 12\u201317 when backgrounded and audio is idle.",
+    "Android 8\u201311 & strict OEM fast-path: pre-downloaded verified APKs launch instantaneously via Install Ready (v1.2) / Install Now with zero download wait.",
+    "New Auto-Update Over Wi-Fi toggle in Settings right next to Check for Updates.",
+    "Background-safe STATUS_PENDING_USER_ACTION notification fallback and Android 13+ POST_NOTIFICATIONS-safe post-update confirmation & cache cleanup.",
+    "Includes the complete Apple Music iOS 27 Liquid Glass Main Player, frosted blur Lyrics, live charging-safe timeline, and 36-bar spectrum visualizer."
   ],
-  "updatedAt": "2026-12-30T20:58:49Z"
+  "updatedAt": "2026-12-30T21:38:54Z"
 }
