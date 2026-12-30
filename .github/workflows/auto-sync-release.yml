@@ -10,9 +10,9 @@ on:
         required: false
         type: string
       mandatory:
-        description: "Mark this update as mandatory"
+        description: "Mark this update as mandatory (defaults to true; use [optional] in release notes to override)"
         required: false
-        default: false
+        default: true
         type: boolean
       min_required_version_code:
         description: "Optional minRequiredVersionCode override"
@@ -68,7 +68,7 @@ jobs:
           fi
           export RELEASE_BODY
 
-          python3 - "$TMP_DIR" "$REPO" "$TAG" "$AAPT2" "${INPUT_MANDATORY:-false}" "${INPUT_MIN_REQ:-}" <<'PY'
+          python3 - "$TMP_DIR" "$REPO" "$TAG" "$AAPT2" "${INPUT_MANDATORY:-true}" "${INPUT_MIN_REQ:-}" <<'PY'
           import datetime, hashlib, json, os, re, subprocess, sys
 
           tmp_dir, repo, tag, aapt2, mandatory_raw, min_req_raw = sys.argv[1:7]
@@ -118,7 +118,13 @@ jobs:
 
           v_code = primary["versionCode"]
           v_name = primary["versionName"]
-          mandatory = mandatory_raw.strip().lower() == "true" or "[mandatory]" in body.lower()
+          # Default every new release to mandatory force-update unless [optional] is specified in release notes
+          if "[optional]" in body.lower():
+              mandatory = False
+          elif mandatory_raw.strip().lower() == "false":
+              mandatory = False
+          else:
+              mandatory = True
           min_req = int(min_req_raw) if min_req_raw.strip().isdigit() else (v_code if mandatory else 1)
 
           bullets = []

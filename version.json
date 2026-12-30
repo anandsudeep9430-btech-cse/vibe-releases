@@ -1,8 +1,8 @@
 {
   "latestVersionCode": 3,
-  "minRequiredVersionCode": 1,
+  "minRequiredVersionCode": 3,
   "versionName": "1.2",
-  "mandatory": false,
+  "mandatory": true,
   "apkUrl": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.2/app-universal-release.apk",
   "sha256": "ca3f0811703b751fb23d7cfec60aa3ff9183c186ee98596a14252c6e5ba91228",
   "sizeBytes": 13892025,
