@@ -1,37 +1,37 @@
 {
-  "version": "1.2",
-  "versionCode": 3,
-  "buildLabel": "Smart Auto-Update",
+  "version": "1.3",
+  "versionCode": 4,
+  "buildLabel": "2027 Flagship Edition",
   "minSdk": 26,
   "targetSdk": 35,
   "signer": "CN=Sudeep Anand",
   "signerSha256": "51872f85351d90f0c3f929cdc5756c83b2fd121db445281ffb8a04dddbcc8330",
-  "apkUrl": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.2/app-universal-release.apk",
-  "sha256": "ca3f0811703b751fb23d7cfec60aa3ff9183c186ee98596a14252c6e5ba91228",
-  "sizeBytes": 13892025,
+  "apkUrl": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.3/app-universal-release.apk",
+  "sha256": "78109c03ef77f13414d292ca900d4c4e3b5ba38b8ade53a0a4ed4270324a9020",
+  "sizeBytes": 13892029,
   "sizeMb": 13.25,
   "apks": {
     "universal": {
       "file": "app-universal-release.apk",
-      "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.2/app-universal-release.apk",
-      "sha256": "ca3f0811703b751fb23d7cfec60aa3ff9183c186ee98596a14252c6e5ba91228",
-      "sizeBytes": 13892025,
+      "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.3/app-universal-release.apk",
+      "sha256": "78109c03ef77f13414d292ca900d4c4e3b5ba38b8ade53a0a4ed4270324a9020",
+      "sizeBytes": 13892029,
       "sizeMb": 13.25
     },
     "arm64-v8a": {
       "file": "app-arm64-v8a-release.apk",
-      "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.2/app-arm64-v8a-release.apk",
-      "sha256": "9236354ff1e67b85f4d5c26971bee8780b3e76bcf7d6143a3a95976aba818560",
-      "sizeBytes": 6011459,
+      "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.3/app-arm64-v8a-release.apk",
+      "sha256": "dbad2f7ea60c7640c35c0e00df95f6326b2f54e8802792637066742ca8257f33",
+      "sizeBytes": 6011463,
       "sizeMb": 5.73
     },
     "armeabi-v7a": {
       "file": "app-armeabi-v7a-release.apk",
-      "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.2/app-armeabi-v7a-release.apk",
-      "sha256": "741c54041ed424b7607a7869c114e6df1dc61eb3692f2b52b078f232ea2bff17",
-      "sizeBytes": 5009345,
+      "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.3/app-armeabi-v7a-release.apk",
+      "sha256": "fecc2f93d2753eef13cd79e322d4d2caf571b6fe5eeceb2e831db667bef7a875",
+      "sizeBytes": 5009349,
       "sizeMb": 4.78
     }
   },
-  "updatedAt": "2026-12-30T21:38:54Z"
+  "updatedAt": "2026-12-30T22:01:06Z"
 }
