@@ -7,14 +7,37 @@
 const REPO_API = 'https://api.github.com/repos/anandsudeep9430-btech-cse/vibe-releases/releases/latest';
 const FALLBACK_RELEASE = {
   tag_name: 'v1.0-osa27',
-  published_at: '2026-12-29T23:01:49Z',
-  apkUrl: 'https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest/download/Vibe-latest.apk',
-  sizeBytes: 3289704,
-  sha256: 'cc6127dfc6047162acd507a5e2a1b4a51444a81a701669a449f7697d8c70bcb7',
+  displayLabel: 'v1.0 · O.S.A.27',
+  published_at: '2026-12-30T09:30:00Z',
+  apkUrl: 'https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest/download/app-universal-release.apk',
+  sizeBytes: 14182145,
+  sizeMb: 13.53,
+  sha256: '244c438bbef4fa8d6a5a2e2b299edf33052423fd3b6f9a9cf22360262de6bb96',
+  apks: {
+    'arm64-v8a': {
+      url: 'https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest/download/app-arm64-v8a-release.apk',
+      sha256: 'd67d9d0e85496169273a62cdd056fa903a6b085f97d46cbe9f4a114b660752dc',
+      sizeBytes: 6219659,
+      sizeMb: 5.93
+    },
+    'armeabi-v7a': {
+      url: 'https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest/download/app-armeabi-v7a-release.apk',
+      sha256: '6b0c3782f48805c5e4a0d3bb4f92bbb790eef480dc19e9c3288d17cb54a163b6',
+      sizeBytes: 5201161,
+      sizeMb: 4.96
+    },
+    universal: {
+      url: 'https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest/download/app-universal-release.apk',
+      sha256: '244c438bbef4fa8d6a5a2e2b299edf33052423fd3b6f9a9cf22360262de6bb96',
+      sizeBytes: 14182145,
+      sizeMb: 13.53
+    }
+  },
   notes: [
-    'Verified signed Build O.S.A.27 universal 4-ABI release APK (3.1 MB, 16 KB page-size aligned, APK Signature Scheme v2).',
-    'Pure OLED dark & Porcelain Light themes, adaptive high-refresh motion, Vibe AI personal DJ, bilingual synced lyrics, and studio acoustics.',
-    'Next signed release update bundles Conscrypt TLS 1.3, unlimited playlist imports, 7 sort modes, folders, pins, Home Screen widgets, Vibe Replay, Lyric Quote cards, AutoMix, Per-Device EQ, Batch Downloads, and Android Auto.'
+    'Smart ABI auto-selection updater downloads the smallest verified APK (arm64-v8a 5.93 MB, armeabi-v7a 4.96 MB, universal 13.53 MB) with strict HTTPS + SHA-256 verification.',
+    'Signed CN=Sudeep Anand release builds sharing versionCode 1 with Conscrypt TLS 1.3 (Android 8–9), 16 KB page-size alignment, and Baseline Profiles.',
+    'Full 2027 suite: 3-tier global catalog, unlimited paginated playlist imports, 7 sort modes, folders, pins, notes, Home Screen widgets, Vibe Replay, Lyric Quote cards, A–B Loop, Mono Audio, Android Auto, and Predictive Back.',
+    'Zero-heating Thermal Guard pauses idle animations and drops paused Home CPU to ~0–1% while scaling cleanly up to peak display refresh rates during motion.'
   ]
 };
 
@@ -133,13 +156,27 @@ chapterBtns.forEach(btn => {
 if (vid && reducedMotion) { vid.removeAttribute('autoplay'); vid.pause(); }
 syncFilmUI();
 
+// Defer video metadata/stream load until after Hero LCP settles or user nears #film
+function armVideoPreload() {
+  if (!vid || vid.dataset.armed === '1') return;
+  vid.dataset.armed = '1';
+  vid.preload = 'metadata';
+  if (!userPaused && vid.paused) vid.play().catch(() => {});
+}
+window.addEventListener('load', () => {
+  if ('requestIdleCallback' in window) requestIdleCallback(armVideoPreload, { timeout: 1500 });
+  else setTimeout(armVideoPreload, 800);
+}, { once: true });
+
 if (vid && 'IntersectionObserver' in window) {
   const filmIO = new IntersectionObserver(entries => {
     entries.forEach(en => {
-      if (en.isIntersecting) { if (!userPaused) vid.play().catch(() => {}); }
-      else if (!vid.paused) vid.pause();
+      if (en.isIntersecting) {
+        armVideoPreload();
+        if (!userPaused) vid.play().catch(() => {});
+      } else if (!vid.paused) vid.pause();
     });
-  }, { threshold: 0.15 });
+  }, { rootMargin: '320px 0px', threshold: 0.1 });
   filmIO.observe(vid);
 }
 
@@ -188,6 +225,16 @@ window.addEventListener('resize', () => {
   positionTabIndicator();
   cacheCarousel();
 }, { passive: true });
+if ('ResizeObserver' in window) {
+  const ro = new ResizeObserver(() => {
+    cacheLayout();
+    positionTabIndicator();
+    cacheCarousel();
+  });
+  [manifesto, document.getElementById('highlights-track'), document.getElementById('showcase-tabs')].forEach(el => {
+    if (el) ro.observe(el);
+  });
+}
 window.addEventListener('load', () => {
   cacheLayout();
   positionTabIndicator();
@@ -284,16 +331,17 @@ const ptBtns = Array.from(document.querySelectorAll('.pt-btn'));
 let phoneTheme = 'dark';
 
 const SHOWCASE = {
-  launch: {
-    src: './assets/ui/meet_vibe.webp',
-    alt: 'Vibe minimalist launch screen on pure OLED black',
-    title: 'Instant cold launch.',
-    body: 'No splash spinners, no web wrappers, and no waiting. Native Android code opens Vibe straight into your music in a fraction of a second.',
-    chips: ['Native Kotlin', 'Pure OLED', 'Zero Bloat'],
+  home: {
+    src: './assets/images/home-dark.webp',
+    srcLight: './assets/images/home-light.webp',
+    alt: 'Vibe Home screen with Quick Picks, Recently Played, and Live Trending charts',
+    title: 'Clean discovery, zero clutter.',
+    body: 'Quick Picks with always-visible favorites, Recently Played history, Live Trending charts, and Vibe AI Mix anchored on pure OLED black.',
+    chips: ['Quick Picks', 'Live Trending', 'Instant Hearts'],
     showEq: false
   },
   nowplaying: {
-    src: './assets/ui/nowplaying.webp',
+    src: './assets/images/nowplaying.webp',
     alt: 'Vibe Now Playing screen with Phone Speaker selector and HQ 320k audio badge',
     title: 'Made for the chorus.',
     body: 'Ambient artwork glow, fluid waveform seeking, output switcher, and HQ 320k audio info anchored cleanly against OLED black.',
@@ -301,7 +349,7 @@ const SHOWCASE = {
     showEq: false
   },
   lyrics: {
-    src: './assets/ui/lyrics.webp',
+    src: './assets/images/lyrics.webp',
     alt: 'Vibe bilingual synced lyrics screen with Aa Quote button',
     title: 'Every word, right on beat.',
     body: 'Time-aligned lyrics with Aa scaling, on-device Romanization, and 1-tap shareable ambient Lyric Quote cards.',
@@ -309,7 +357,7 @@ const SHOWCASE = {
     showEq: false
   },
   ai: {
-    src: './assets/ui/vibe_ai.webp',
+    src: './assets/images/vibe-ai.webp',
     alt: 'Vibe AI Afternoon Autopilot and AI playlists screen',
     title: 'Intelligence that stays quiet.',
     body: 'Natural English & Hinglish commands, circadian Autopilot, Mood Blend, Hum-to-Find, and 1-tap Song Radio—ready when you ask.',
@@ -317,7 +365,7 @@ const SHOWCASE = {
     showEq: false
   },
   controls: {
-    src: './assets/ui/controls.webp',
+    src: './assets/images/controls.webp',
     alt: 'Vibe Studio Controls sheet with A-B loop, Balance, Mono Audio, Speed, Pitch, and Bass Boost',
     title: 'Studio acoustics, built in.',
     body: 'AutoMix fades, 5-band Equalizer, Bass Boost, 3D Surround, Mono Audio, A–B loop, Speed, Pitch, and saved per-device EQ profiles.',
@@ -325,8 +373,8 @@ const SHOWCASE = {
     showEq: true
   },
   library: {
-    src: './assets/ui/library-dark.webp',
-    srcLight: './assets/ui/library-light.webp',
+    src: './assets/images/library-dark.webp',
+    srcLight: './assets/images/library-light.webp',
     alt: 'Vibe Library screen with Vibe Replay, History, Pins, Folders, and 2x2 Mosaic',
     title: 'Your library. Your rules.',
     body: 'Unlimited playlist imports with zero 100-song caps, 7 sort modes, folders, up to 6 pins, Vibe Replay, History, and instant Porcelain Light mode.',
@@ -366,7 +414,7 @@ function selectTab(btn) {
   });
   positionTabIndicator();
 
-  const imgSrc = (key === 'library' && phoneTheme === 'light' && data.srcLight) ? data.srcLight : data.src;
+  const imgSrc = (phoneTheme === 'light' && data.srcLight) ? data.srcLight : data.src;
   swapShowcaseImage(imgSrc, data.alt);
   if (scTitle) scTitle.textContent = data.title;
   if (scBody) scBody.textContent = data.body;
@@ -395,8 +443,8 @@ ptBtns.forEach(btn => {
       b.classList.toggle('active', on);
       b.setAttribute('aria-pressed', String(on));
     });
-    const libBtn = tabBtns.find(b => b.dataset.tab === 'library');
-    if (libBtn) selectTab(libBtn);
+    const targetBtn = tabBtns.find(b => b.classList.contains('active') && SHOWCASE[b.dataset.tab]?.srcLight) || tabBtns.find(b => b.dataset.tab === 'library');
+    if (targetBtn) selectTab(targetBtn);
     if (e.detail > 0) btn.blur();
   });
 });
@@ -430,9 +478,44 @@ document.querySelectorAll('.acc-trigger').forEach(btn => {
   });
 });
 
+/* ---------- Expandable Smaller Architecture Builds ---------- */
+const archToggle = document.getElementById('arch-toggle');
+const archPanel = document.getElementById('arch-panel');
+archToggle?.addEventListener('click', e => {
+  const exp = archToggle.getAttribute('aria-expanded') === 'true';
+  archToggle.setAttribute('aria-expanded', String(!exp));
+  archPanel?.classList.toggle('open', !exp);
+  setTimeout(cacheLayout, 360);
+  if (e.detail > 0) archToggle.blur();
+});
+
+function bindArchShaButtons() {
+  document.querySelectorAll('.arch-sha').forEach(btn => {
+    if (btn.dataset.bound === '1') return;
+    btn.dataset.bound = '1';
+    btn.addEventListener('click', e => {
+      const sha = btn.dataset.sha || '';
+      const orig = btn.dataset.origLabel || btn.textContent;
+      btn.dataset.origLabel = orig;
+      const copyPromise = navigator.clipboard?.writeText(sha);
+      const doneUi = () => {
+        btn.textContent = 'Copied ✓';
+        btn.classList.add('done');
+        setTimeout(() => { btn.textContent = orig; btn.classList.remove('done'); }, 1800);
+      };
+      if (copyPromise) copyPromise.then(doneUi).catch(doneUi);
+      else doneUi();
+      if (e.detail > 0) btn.blur();
+    });
+  });
+}
+bindArchShaButtons();
+
 /* ---------- Live Static version.json + GitHub Releases Resolver ---------- */
 function applyRelease(rel) {
-  const mb = (rel.sizeBytes / 1048576).toFixed(1) + ' MB';
+  const univMbNum = typeof rel.sizeMb === 'number' && rel.sizeMb > 0 ? rel.sizeMb : (rel.sizeBytes / 1048576);
+  const mb = univMbNum.toFixed(2) + ' MB';
+  const arm64Mb = rel.apks?.['arm64-v8a']?.sizeMb;
   const verLabel = (rel.tag_name === 'v1.0-osa27' || rel.tag_name === 'v1.0-o.s.a.27')
     ? 'v1.0 · O.S.A.27'
     : (rel.displayLabel || rel.tag_name);
@@ -441,12 +524,15 @@ function applyRelease(rel) {
     : 'Dec 2026';
 
   const set = (id, v) => { const el = document.getElementById(id); if (el && v) el.textContent = v; };
-  set('hero-meta', `${verLabel} • ${mb} • Free forever • Android 8.0+`);
-  set('spec-size', mb);
-  set('spec-size-lbl', `Universal 4-ABI APK (${rel.sizeBytes.toLocaleString('en-US')} bytes)`);
+  set('hero-meta', `${verLabel} • ${mb} • Free forever • Android 8–17`);
+  set('spec-size', arm64Mb ? `${arm64Mb.toFixed(2)} MB` : mb);
+  set('spec-size-lbl', arm64Mb ? `arm64-v8a split APK (${mb} universal)` : `Universal APK (${rel.sizeBytes.toLocaleString('en-US')} bytes)`);
   set('dl-version', verLabel);
-  set('dl-meta', `Released ${dateStr} • ${mb} APK • Android 8.0+ • Free & ad-free`);
+  set('dl-meta', `Released ${dateStr} • ${mb} Universal APK • Android 8.0+ • Free & ad-free`);
   set('sha-short', rel.sha256 ? `${rel.sha256.slice(0, 12)}…${rel.sha256.slice(-8)}` : 'SHA-256 verified');
+
+  const cardDlSpan = document.querySelector('#card-dl span');
+  if (cardDlSpan) cardDlSpan.textContent = `Download Vibe (${mb})`;
 
   ['nav-dl', 'hero-dl', 'card-dl'].forEach(id => {
     const a = document.getElementById(id);
@@ -455,6 +541,33 @@ function applyRelease(rel) {
 
   const shaBtn = document.getElementById('sha-copy');
   if (shaBtn && rel.sha256) shaBtn.dataset.sha = rel.sha256;
+
+  // Populate architecture build rows dynamically from version.json apks
+  if (rel.apks) {
+    const descMap = {
+      'arm64-v8a': 'Recommended for Android 15 & Modern 64-bit Phones',
+      'armeabi-v7a': 'Older 32-bit Phones',
+      universal: 'All ARM Phones'
+    };
+    document.querySelectorAll('.arch-row').forEach(row => {
+      const abi = row.dataset.abi;
+      const entry = rel.apks[abi];
+      if (!entry) return;
+      const szEl = row.querySelector('.arch-size');
+      if (szEl && typeof entry.sizeMb === 'number') {
+        szEl.textContent = `${entry.sizeMb.toFixed(2)} MB • ${descMap[abi] || ''}`;
+      }
+      const dlEl = row.querySelector('.arch-dl');
+      if (dlEl && entry.url) dlEl.href = entry.url;
+      const shaEl = row.querySelector('.arch-sha');
+      if (shaEl && entry.sha256) {
+        shaEl.dataset.sha = entry.sha256;
+        const lbl = `${entry.sha256.slice(0, 8)}…${entry.sha256.slice(-4)} · Copy`;
+        shaEl.dataset.origLabel = lbl;
+        shaEl.textContent = lbl;
+      }
+    });
+  }
 
   const notesEl = document.getElementById('release-notes-list');
   if (notesEl && Array.isArray(rel.notes) && rel.notes.length) {
@@ -487,7 +600,7 @@ function parseRelease(data) {
 
 applyRelease(FALLBACK_RELEASE);
 try {
-  const cached = sessionStorage.getItem('vibe-rel-v8');
+  const cached = sessionStorage.getItem('vibe-rel-v10');
   if (cached) applyRelease(JSON.parse(cached));
   else {
     fetch('./version.json', { cache: 'no-cache' })
@@ -500,14 +613,16 @@ try {
           published_at: v.updatedAt || FALLBACK_RELEASE.published_at,
           apkUrl: v.apkUrl,
           sizeBytes: v.sizeBytes || Math.round((v.sizeMb || 0) * 1048576) || FALLBACK_RELEASE.sizeBytes,
+          sizeMb: v.sizeMb || FALLBACK_RELEASE.sizeMb,
           sha256: v.sha256 || FALLBACK_RELEASE.sha256,
+          apks: v.apks || FALLBACK_RELEASE.apks,
           notes: Array.isArray(v.changelog) && v.changelog.length ? v.changelog : FALLBACK_RELEASE.notes
         };
       })
       .then(parsed => {
         if (parsed) {
           applyRelease(parsed);
-          try { sessionStorage.setItem('vibe-rel-v8', JSON.stringify(parsed)); } catch {}
+          try { sessionStorage.setItem('vibe-rel-v10', JSON.stringify(parsed)); } catch {}
           return;
         }
         return fetch(REPO_API, { headers: { Accept: 'application/vnd.github+json' } })
@@ -516,7 +631,7 @@ try {
             if (!data) return;
             const gh = parseRelease(data);
             applyRelease(gh);
-            try { sessionStorage.setItem('vibe-rel-v8', JSON.stringify(gh)); } catch {}
+            try { sessionStorage.setItem('vibe-rel-v10', JSON.stringify(gh)); } catch {}
           });
       })
       .catch(() => {});

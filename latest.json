@@ -1,25 +1,37 @@
 {
-  "appName": "Vibe",
-  "packageName": "com.sudeep.vibe",
-  "buildLabel": "O.S.A.27",
-  "edition": "2027 Final Stable",
+  "version": "1.0",
   "versionCode": 1,
-  "versionName": "1.0",
+  "buildLabel": "O.S.A.27",
   "minSdk": 26,
   "targetSdk": 35,
-  "abis": [
-    "arm64-v8a",
-    "armeabi-v7a",
-    "x86",
-    "x86_64"
-  ],
-  "sizeBytes": 3289704,
-  "sha256": "cc6127dfc6047162acd507a5e2a1b4a51444a81a701669a449f7697d8c70bcb7",
-  "certSha256": "51872f85351d90f0c3f929cdc5756c83b2fd121db445281ffb8a04dddbcc8330",
-  "apkUrl": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest/download/Vibe-latest.apk",
-  "releaseUrl": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/tag/v1.0-osa27",
-  "githubProfile": "https://github.com/anandsudeep9430-btech-cse",
-  "linkedinProfile": "https://www.linkedin.com/in/sudeep-anand-87553041a/",
-  "releaseNotes": "Vibe O.S.A.27 (live signed release) — 3.14 MB universal native Android APK (API 26, target API 35, 16 KB aligned, signed by CN=Sudeep Anand). Next signed build adds Conscrypt TLS 1.3, unlimited imports, Home Screen widgets, Vibe Replay, Lyric Quote cards, AutoMix, Per-Device EQ, Batch Downloads, and Android Auto.",
-  "updatedAt": "2026-12-30T08:15:00Z"
+  "signer": "CN=Sudeep Anand",
+  "signerSha256": "51872f85351d90f0c3f929cdc5756c83b2fd121db445281ffb8a04dddbcc8330",
+  "apkUrl": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest/download/app-universal-release.apk",
+  "sha256": "244c438bbef4fa8d6a5a2e2b299edf33052423fd3b6f9a9cf22360262de6bb96",
+  "sizeBytes": 14182145,
+  "sizeMb": 13.53,
+  "apks": {
+    "arm64-v8a": {
+      "file": "app-arm64-v8a-release.apk",
+      "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest/download/app-arm64-v8a-release.apk",
+      "sha256": "d67d9d0e85496169273a62cdd056fa903a6b085f97d46cbe9f4a114b660752dc",
+      "sizeBytes": 6219659,
+      "sizeMb": 5.93
+    },
+    "armeabi-v7a": {
+      "file": "app-armeabi-v7a-release.apk",
+      "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest/download/app-armeabi-v7a-release.apk",
+      "sha256": "6b0c3782f48805c5e4a0d3bb4f92bbb790eef480dc19e9c3288d17cb54a163b6",
+      "sizeBytes": 5201161,
+      "sizeMb": 4.96
+    },
+    "universal": {
+      "file": "app-universal-release.apk",
+      "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest/download/app-universal-release.apk",
+      "sha256": "244c438bbef4fa8d6a5a2e2b299edf33052423fd3b6f9a9cf22360262de6bb96",
+      "sizeBytes": 14182145,
+      "sizeMb": 13.53
+    }
+  },
+  "updatedAt": "2026-12-30T09:30:00Z"
 }

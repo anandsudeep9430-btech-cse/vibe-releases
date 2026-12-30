@@ -8,22 +8,22 @@
   <meta name="description" content="An ultra-fast OLED music player for Android with studio acoustics, global 3-tier search, unlimited playlists, Home Screen widgets, Vibe Replay, synced lyrics, Android Auto, and zero ads. Created by Sudeep Anand." />
   <meta property="og:title" content="Vibe — Pure Sound. Nothing in the Way." />
   <meta property="og:description" content="Pure OLED black. Up to 240Hz motion. Studio acoustics, Vibe AI, unlimited playlists, and zero ads." />
-  <meta property="og:image" content="./assets/ui/og-preview.jpg" />
+  <meta property="og:image" content="./assets/images/og-preview.jpg" />
   <meta property="og:url" content="https://anandsudeep9430-btech-cse.github.io/vibe-releases/" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Vibe — Pure Sound. Nothing in the Way." />
   <meta name="twitter:description" content="Ultra-fast OLED Android music player with studio acoustics and zero ads." />
-  <meta name="twitter:image" content="./assets/ui/og-preview.jpg" />
+  <meta name="twitter:image" content="./assets/images/og-preview.jpg" />
   <link rel="canonical" id="canonical-link" href="https://anandsudeep9430-btech-cse.github.io/vibe-releases/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23000000'/%3E%3Cpath d='M35 16v24.2a7.5 7.5 0 1 1-4-6.6V20.5l16-4.2v7.2L35 26.8V16z' fill='%232997ff'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="./assets/vibe-logo.png" />
+  <link rel="apple-touch-icon" href="./assets/images/vibe-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <!-- Non-blocking async Inter load: zero render delay on cellular -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" /></noscript>
-  <link rel="preload" as="image" href="./assets/ui/nowplaying-hero.webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="./assets/images/hero.webp" fetchpriority="high" />
   <!-- Zero-FOUC synchronous theme init + dynamic canonical sync for dual-URL hosting -->
   <script>
     (function () {
@@ -48,7 +48,7 @@
     "operatingSystem": "Android 8.0+",
     "applicationCategory": "MultimediaApplication",
     "softwareVersion": "1.0",
-    "fileSize": "3.14MB",
+    "fileSize": "13.53MB",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
     "author": {
       "@type": "Person",
@@ -59,7 +59,7 @@
         "https://www.linkedin.com/in/sudeep-anand-87553041a/"
       ]
     },
-    "downloadUrl": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest/download/Vibe-latest.apk"
+    "downloadUrl": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest/download/app-universal-release.apk"
   }
   </script>
 </head>
@@ -68,14 +68,13 @@
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="#top" aria-label="Vibe home">
-        <img class="brand-glyph" src="./assets/ui/vibe-logo.webp" alt="" width="22" height="22" />
+        <img class="brand-glyph" src="./assets/images/vibe-logo.webp" alt="" width="22" height="22" />
         <span>Vibe</span>
       </a>
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="#overview">Overview</a>
         <a href="#highlights">Highlights</a>
-        <a href="#acoustics">Acoustics</a>
-        <a href="#library">Library</a>
+        <a href="#features">Features</a>
         <a href="#specs">Specs</a>
       </nav>
       <div class="nav-actions">
@@ -83,7 +82,7 @@
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
-        <a class="nav-dl" id="nav-dl" href="https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest/download/Vibe-latest.apk">Download</a>
+        <a class="nav-dl" id="nav-dl" href="https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest/download/app-universal-release.apk">Download</a>
         <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Menu">
           <span class="menu-lines" aria-hidden="true"><span></span><span></span></span>
         </button>
@@ -96,8 +95,8 @@
           <a href="#film">Watch the film</a>
           <a href="#overview">Overview</a>
           <a href="#highlights">Highlights</a>
-          <a href="#acoustics">Acoustics</a>
-          <a href="#library">Library</a>
+          <a href="#features">Features</a>
+          <a href="#library">More</a>
           <a href="#specs">Specs</a>
           <a href="#download">Download</a>
           <a href="#creator">Creator</a>
@@ -113,19 +112,19 @@
       <h1 class="h-in" style="--d:0ms">Pure sound. Nothing in the way.</h1>
       <p class="hero-sub h-in" style="--d:50ms">An ultra-fast OLED music player with studio acoustics, global song search, unlimited playlists, and zero ads.</p>
       <div class="hero-actions h-in" style="--d:80ms">
-        <a class="btn-cta" id="hero-dl" href="https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest/download/Vibe-latest.apk">
+        <a class="btn-cta" id="hero-dl" href="https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest/download/app-universal-release.apk">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
           <span>Download Vibe</span>
         </a>
         <a class="btn-text" href="#film">Watch the film <span class="chev" aria-hidden="true">›</span></a>
       </div>
-      <p class="hero-meta tnum h-in" id="hero-meta" style="--d:110ms">v1.0 · O.S.A.27 • 3.1 MB • Free forever • Android 8.0+</p>
+      <p class="hero-meta tnum h-in" id="hero-meta" style="--d:110ms">v1.0 · O.S.A.27 • 13.53 MB • Free forever • Android 8–17</p>
 
       <div class="hero-stage h-in" style="--d:140ms">
         <div class="device hero-device" id="hero-device">
           <div class="device-screen">
             <span class="device-cam" aria-hidden="true"></span>
-            <img src="./assets/ui/nowplaying-hero.webp" alt="Vibe Now Playing screen with ambient blur, Phone Speaker selector, and HQ 320k audio badge" width="720" height="1521" fetchpriority="high" decoding="sync" />
+            <img src="./assets/images/hero.webp" alt="Vibe Now Playing screen with ambient blur, Phone Speaker selector, and HQ 320k audio badge" width="720" height="1491" fetchpriority="high" decoding="sync" />
           </div>
         </div>
       </div>
@@ -144,13 +143,13 @@
                 loop
                 playsinline
                 webkit-playsinline
-                preload="metadata"
+                preload="none"
                 width="720"
                 height="1280"
-                poster="./assets/ui/vibe-intro-poster.webp"
+                poster="./assets/images/video-poster.webp"
                 aria-label="Vibe official 90-second launch film"
               >
-                <source src="./assets/ui/vibe-intro-web.mp4" type="video/mp4" />
+                <source src="./assets/video/vibe-intro.mp4" type="video/mp4" />
               </video>
 
               <div class="film-overlay-controls">
@@ -193,7 +192,7 @@
               <button class="chapter-btn" type="button" data-t="83"><span class="ch-title">Finale</span><span class="ch-time tnum">1:23</span></button>
             </div>
 
-            <a class="film-hd-link" href="./assets/vibe-intro.mp4" target="_blank" rel="noopener noreferrer">Open original 1080p60 master (19.5 MB) <span class="chev" aria-hidden="true">›</span></a>
+            <a class="film-hd-link" href="./assets/video/vibe-intro.mp4" target="_blank" rel="noopener noreferrer">Open 60fps intro film (6.2 MB) <span class="chev" aria-hidden="true">›</span></a>
           </div>
         </div>
       </div>
@@ -230,7 +229,7 @@
             <div class="mini-phone">
               <div class="mini-screen">
                 <span class="mini-cam" aria-hidden="true"></span>
-                <img src="./assets/ui/library-dark.webp" alt="Vibe Library with pins, folders, playlist import, and 2x2 album mosaic" width="600" height="1268" loading="lazy" decoding="async" />
+                <img src="./assets/images/library-dark.webp" alt="Vibe Library with pins, folders, playlist import, and 2x2 album mosaic" width="600" height="1242" loading="lazy" decoding="async" />
               </div>
             </div>
           </div>
@@ -245,7 +244,7 @@
             <div class="mini-phone">
               <div class="mini-screen">
                 <span class="mini-cam" aria-hidden="true"></span>
-                <img src="./assets/ui/charts.webp" alt="Vibe Charts and Latest Drops discovery screen" width="600" height="1268" loading="lazy" decoding="async" />
+                <img src="./assets/images/charts.webp" alt="Vibe Charts and Latest Drops discovery screen" width="600" height="1242" loading="lazy" decoding="async" />
               </div>
             </div>
           </div>
@@ -260,7 +259,7 @@
             <div class="mini-phone">
               <div class="mini-screen">
                 <span class="mini-cam" aria-hidden="true"></span>
-                <img src="./assets/ui/controls.webp" alt="Vibe Controls sheet with A-B loop, Balance, Mono Audio, Speed, Pitch, and Bass Boost" width="600" height="1268" loading="lazy" decoding="async" />
+                <img src="./assets/images/controls.webp" alt="Vibe Controls sheet with A-B loop, Balance, Mono Audio, Speed, Pitch, and Bass Boost" width="600" height="1242" loading="lazy" decoding="async" />
               </div>
             </div>
           </div>
@@ -275,7 +274,7 @@
             <div class="mini-phone">
               <div class="mini-screen">
                 <span class="mini-cam" aria-hidden="true"></span>
-                <img src="./assets/ui/replay.webp" alt="Vibe Replay private on-device monthly and all-time listening stats" width="600" height="1268" loading="lazy" decoding="async" />
+                <img src="./assets/images/replay.webp" alt="Vibe Replay private on-device monthly and all-time listening stats" width="600" height="1242" loading="lazy" decoding="async" />
               </div>
             </div>
           </div>
@@ -324,7 +323,7 @@
             <div class="mini-phone">
               <div class="mini-screen">
                 <span class="mini-cam" aria-hidden="true"></span>
-                <img src="./assets/ui/vibe_ai.webp" alt="Vibe AI Afternoon Autopilot and AI Playlists" width="600" height="1268" loading="lazy" decoding="async" />
+                <img src="./assets/images/vibe-ai.webp" alt="Vibe AI Afternoon Autopilot and AI Playlists" width="600" height="1242" loading="lazy" decoding="async" />
               </div>
             </div>
           </div>
@@ -339,7 +338,7 @@
             <div class="mini-phone">
               <div class="mini-screen">
                 <span class="mini-cam" aria-hidden="true"></span>
-                <img src="./assets/ui/home.webp" alt="Vibe Home screen running on pure OLED black" width="600" height="1268" loading="lazy" decoding="async" />
+                <img src="./assets/images/home-dark.webp" alt="Vibe Home screen running on pure OLED black" width="600" height="1242" loading="lazy" decoding="async" />
               </div>
             </div>
           </div>
@@ -366,7 +365,7 @@
     </section>
 
     <!-- Section 5 — Interactive 6-Tab Feature Showcase (2D GPU Sliding Pill!) -->
-    <section id="acoustics" class="section defer">
+    <section id="features" class="section defer">
       <div class="container">
         <div class="section-head centered reveal">
           <p class="section-kicker">Interactive Preview</p>
@@ -376,7 +375,7 @@
         <div class="tab-wrap">
           <div class="tab-bar" id="showcase-tabs" role="tablist" aria-label="App screen preview">
             <span class="tab-indicator" id="tab-indicator" aria-hidden="true"></span>
-            <button class="seg-tab active" type="button" role="tab" aria-selected="true" data-tab="launch">Launch</button>
+            <button class="seg-tab active" type="button" role="tab" aria-selected="true" data-tab="home">Home</button>
             <button class="seg-tab" type="button" role="tab" aria-selected="false" data-tab="nowplaying">Now Playing</button>
             <button class="seg-tab" type="button" role="tab" aria-selected="false" data-tab="lyrics">Lyrics</button>
             <button class="seg-tab" type="button" role="tab" aria-selected="false" data-tab="ai">Vibe AI</button>
@@ -387,12 +386,12 @@
 
         <div class="showcase-shell reveal">
           <div class="showcase-copy">
-            <h3 id="sc-title">Instant cold launch.</h3>
-            <p id="sc-body">No splash spinners, no web wrappers, and no waiting. Native Android code opens Vibe straight into your music in a fraction of a second.</p>
+            <h3 id="sc-title">Clean discovery, zero clutter.</h3>
+            <p id="sc-body">Quick Picks with always-visible favorites, Recently Played history, Live Trending charts, and Vibe AI Mix anchored on pure OLED black.</p>
             <ul class="chip-list" id="sc-chips">
-              <li>Native Kotlin</li>
-              <li>Pure OLED</li>
-              <li>Zero Bloat</li>
+              <li>Quick Picks</li>
+              <li>Live Trending</li>
+              <li>Instant Hearts</li>
             </ul>
 
             <div class="eq-panel" id="sc-eq" hidden aria-label="Interactive 5-band equalizer">
@@ -418,7 +417,7 @@
             <div class="device">
               <div class="device-screen">
                 <span class="device-cam" aria-hidden="true"></span>
-                <img id="sc-img" src="./assets/ui/meet_vibe.webp" alt="Vibe minimalist launch screen on pure OLED black" width="600" height="1268" loading="lazy" decoding="async" />
+                <img id="sc-img" src="./assets/images/home-dark.webp" alt="Vibe Home screen with Quick Picks, Recently Played, and Live Trending charts" width="600" height="1242" loading="lazy" decoding="async" />
               </div>
             </div>
 
@@ -504,8 +503,8 @@
 
         <div class="specs-grid tnum reveal">
           <div class="spec-cell">
-            <div class="spec-val" id="spec-size">3.1 MB</div>
-            <div class="spec-lbl" id="spec-size-lbl">R8-minified universal APK (3,289,704 bytes)</div>
+            <div class="spec-val" id="spec-size">5.93 MB</div>
+            <div class="spec-lbl" id="spec-size-lbl">arm64-v8a split APK (13.53 MB universal)</div>
           </div>
           <div class="spec-cell">
             <div class="spec-val">240Hz<sup>*</sup></div>
@@ -520,8 +519,8 @@
             <div class="spec-lbl">API 26 · target API 35 · 16 KB page-size aligned</div>
           </div>
           <div class="spec-cell">
-            <div class="spec-val">4 ABIs</div>
-            <div class="spec-lbl">Universal arm64, armv7, x86, and x86_64</div>
+            <div class="spec-val">3 APKs</div>
+            <div class="spec-lbl">Auto-selected arm64, armv7, or universal</div>
           </div>
           <div class="spec-cell">
             <div class="spec-val">Zero Ads</div>
@@ -538,19 +537,62 @@
           <div class="dl-main">
             <p class="dl-badge"><span class="dot" aria-hidden="true"></span> <span id="dl-version">v1.0 · O.S.A.27</span></p>
             <h3>Get Vibe for Android.</h3>
-            <p class="dl-meta tnum" id="dl-meta">Released Dec 30, 2026 • 3.1 MB APK • Android 8.0+ • Free &amp; ad-free</p>
+            <p class="dl-meta tnum" id="dl-meta">Released Dec 30, 2026 • 13.53 MB Universal APK • Android 8.0+ • Free &amp; ad-free</p>
 
             <div class="dl-actions">
-              <a class="btn-cta" id="card-dl" href="https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest/download/Vibe-latest.apk">
+              <a class="btn-cta" id="card-dl" href="https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest/download/app-universal-release.apk">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
-                <span>Download APK for Android</span>
+                <span>Download Vibe (13.53 MB)</span>
               </a>
             </div>
 
-            <button class="sha-chip" id="sha-copy" type="button" data-sha="cc6127dfc6047162acd507a5e2a1b4a51444a81a701669a449f7697d8c70bcb7" aria-label="Copy SHA-256 checksum">
-              <span class="sha-text" id="sha-short">cc6127dfc604…8c70bcb7</span>
+            <button class="sha-chip" id="sha-copy" type="button" data-sha="244c438bbef4fa8d6a5a2e2b299edf33052423fd3b6f9a9cf22360262de6bb96" aria-label="Copy SHA-256 checksum">
+              <span class="sha-text" id="sha-short">244c438bbef4…2de6bb96</span>
               <span class="sha-state" id="sha-state">Copy SHA-256</span>
             </button>
+
+            <div class="arch-builds">
+              <button class="arch-toggle" id="arch-toggle" type="button" aria-expanded="false" aria-controls="arch-panel">
+                <span>Smaller architecture builds</span>
+                <span class="arch-chev" aria-hidden="true">›</span>
+              </button>
+              <div class="arch-panel" id="arch-panel">
+                <div class="arch-inner">
+                  <div class="arch-list" id="arch-list">
+                    <div class="arch-row" data-abi="arm64-v8a">
+                      <div class="arch-meta">
+                        <strong>arm64-v8a</strong>
+                        <span class="tnum arch-size">5.93 MB • Recommended for Android 15 &amp; Modern 64-bit Phones</span>
+                      </div>
+                      <div class="arch-actions">
+                        <a class="arch-dl" href="https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest/download/app-arm64-v8a-release.apk">Download</a>
+                        <button class="arch-sha" type="button" data-sha="d67d9d0e85496169273a62cdd056fa903a6b085f97d46cbe9f4a114b660752dc">d67d9d0e…52dc · Copy</button>
+                      </div>
+                    </div>
+                    <div class="arch-row" data-abi="armeabi-v7a">
+                      <div class="arch-meta">
+                        <strong>armeabi-v7a</strong>
+                        <span class="tnum arch-size">4.96 MB • Older 32-bit Phones</span>
+                      </div>
+                      <div class="arch-actions">
+                        <a class="arch-dl" href="https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest/download/app-armeabi-v7a-release.apk">Download</a>
+                        <button class="arch-sha" type="button" data-sha="6b0c3782f48805c5e4a0d3bb4f92bbb790eef480dc19e9c3288d17cb54a163b6">6b0c3782…63b6 · Copy</button>
+                      </div>
+                    </div>
+                    <div class="arch-row" data-abi="universal">
+                      <div class="arch-meta">
+                        <strong>universal</strong>
+                        <span class="tnum arch-size">13.53 MB • All ARM Phones</span>
+                      </div>
+                      <div class="arch-actions">
+                        <a class="arch-dl" href="https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest/download/app-universal-release.apk">Download</a>
+                        <button class="arch-sha" type="button" data-sha="244c438bbef4fa8d6a5a2e2b299edf33052423fd3b6f9a9cf22360262de6bb96">244c438b…bb96 · Copy</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
 
             <div class="accordions">
               <div class="acc-item">
@@ -562,9 +604,10 @@
                   <div class="acc-content">
                     <div class="acc-inner">
                       <ol id="release-notes-list">
-                        <li>Verified signed Build O.S.A.27 universal 4-ABI release APK (3.1 MB, 16 KB page-size aligned, APK Signature Scheme v2).</li>
-                        <li>Pure OLED dark &amp; Porcelain Light themes, adaptive high-refresh motion, Vibe AI personal DJ, bilingual synced lyrics, and studio acoustics.</li>
-                        <li>Next signed release update bundles Conscrypt TLS 1.3, unlimited playlist imports, 7 sort modes, folders, pins, Home Screen widgets, Vibe Replay, Lyric Quote cards, AutoMix, Per-Device EQ, Batch Downloads, and Android Auto.</li>
+                        <li>Smart ABI auto-selection updater downloads the smallest verified APK (arm64-v8a 5.93 MB, armeabi-v7a 4.96 MB, universal 13.53 MB) with strict HTTPS + SHA-256 verification.</li>
+                        <li>Signed CN=Sudeep Anand release builds sharing versionCode 1 with Conscrypt TLS 1.3 (Android 8–9), 16 KB page-size alignment, and Baseline Profiles.</li>
+                        <li>Full 2027 suite: 3-tier catalog, unlimited paginated playlist imports, 7 sort modes, folders, pins, notes, Home Screen widgets, Vibe Replay, Lyric Quote cards, A-B Loop, Mono Audio, Android Auto, and Predictive Back.</li>
+                        <li>Zero-heating Thermal Guard pauses idle animations and drops paused Home CPU to ~0-1% while scaling cleanly up to peak display refresh rates during motion.</li>
                       </ol>
                     </div>
                   </div>
@@ -580,7 +623,7 @@
                   <div class="acc-content">
                     <div class="acc-inner">
                       <ol>
-                        <li>Tap <strong>Download APK</strong> above to save <code>Vibe-latest.apk</code>.</li>
+                        <li>Tap <strong>Download Vibe</strong> above (or expand <strong>Smaller architecture builds</strong> for a lighter APK).</li>
                         <li>Open the downloaded file from your notifications or Files app.</li>
                         <li>Allow <strong>Install unknown apps</strong> once if Android asks, then enjoy Vibe.</li>
                       </ol>
@@ -593,7 +636,7 @@
 
           <div class="qr-panel">
             <div class="qr-box">
-              <img src="./assets/ui/download-qr.svg" alt="QR code to download Vibe APK on Android" width="148" height="148" loading="lazy" />
+              <img src="./assets/images/download-qr.svg" alt="QR code to download Vibe APK on Android" width="148" height="148" loading="lazy" />
             </div>
             <strong>Scan on Android</strong>
             <span>Point your phone camera here to download the verified APK directly.</span>

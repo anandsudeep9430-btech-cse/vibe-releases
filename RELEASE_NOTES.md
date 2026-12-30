@@ -1,18 +1,14 @@
-# Vibe — v1.0 · O.S.A.27 Release Notes
+# Vibe — v1.0 · O.S.A.27 (2027 Final Stable)
 
-## Live Downloadable Signed Release (`v1.0-osa27`)
-- **APK:** `Vibe-latest.apk` (`3,289,704` bytes / `3.14 MiB`)
-- **SHA-256:** `cc6127dfc6047162acd507a5e2a1b4a51444a81a701669a449f7697d8c70bcb7`
-- **Signer:** `CN=Sudeep Anand` (`certSha256: 51872f85351d90f0c3f929cdc5756c83b2fd121db445281ffb8a04dddbcc8330`)
-- **Compatibility:** Android 8.0 (API 26)+ · Target API 35 · `16 KB` page-size aligned · Universal 4-ABI (`arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`)
+Signed production release builds (`CN=Sudeep Anand`, SHA-256 cert `51872f85351d90f0c3f929cdc5756c83b2fd121db445281ffb8a04dddbcc8330`). All three Release APKs share **`versionCode = 1`** (`versionName = 1.0`), include Conscrypt TLS 1.3 for Android 8–9, pack `assets/dexopt/baseline.prof`, and pass **`zipalign -c -P 16 4`** (16 KB page-size aligned).
 
-## Local 2027 Premium Suite Build (Awaiting `VibeKey.jks` Release Signing)
-A newer local build (`14,697,113` bytes / `14.02 MiB`, SHA-256 `379a495a5485fdb48e7fcad99f7ebbbb7889c89db70f6ac88a0de758d299456f`, `libconscrypt_jni.so` TLS 1.3 for Android 8–9) is compiled locally and running on the emulator, **but is currently signed with `CN=Android Debug`** because `RELEASE_STORE_FILE` is not set in `VibeMusic/local.properties`.
+| Build | File | Size | SHA-256 |
+| :--- | :--- | :--- | :--- |
+| **`arm64-v8a` (Recommended for Android 15 & Modern 64-bit Phones)** | `app-arm64-v8a-release.apk` | `5.93 MB` (`6,219,659` B) | `d67d9d0e85496169273a62cdd056fa903a6b085f97d46cbe9f4a114b660752dc` |
+| **`armeabi-v7a` (Older 32-bit Phones)** | `app-armeabi-v7a-release.apk` | `4.96 MB` (`5,201,161` B) | `6b0c3782f48805c5e4a0d3bb4f92bbb790eef480dc19e9c3288d17cb54a163b6` |
+| **`universal` (All ARM Phones)** | `app-universal-release.apk` | `13.53 MB` (`14,182,145` B) | `244c438bbef4fa8d6a5a2e2b299edf33052423fd3b6f9a9cf22360262de6bb96` |
 
-> Do **not** publish the debug-signed APK over `v1.0-osa27`: Android rejects upgrades when the signing certificate changes. Once rebuilt with `VibeKey.jks`, upload it to GitHub Releases and bump `version.json`, `latest.json`, and `SHA256SUMS.txt`.
-
-## 2027 Feature Suite (Showcased in the Live Emulator Captures)
-- **Unlimited Paginated Importing & 7 Sort Modes** — YouTube Music, YouTube, JioSaavn, Deezer, web metadata, M3U, and song lists with no 100-song cap, plus folders, up to 6 Library pins, custom covers, multi-select, Hide Track, and Undo.
-- **Studio Acoustics & AutoMix** — AutoMix transitions, 180ms soft play/pause fades, 5-band Equalizer, Bass Boost, 3D Surround, Mono Audio, Balance, Speed, Pitch, A–B Loop, Audio Output Switcher, and per-device EQ profiles.
-- **Vibe Replay & Lyric Quote Cards** — On-device Monthly & All-Time Replay stats, `Aa` lyrics scaling, Romanization, and 1-tap shareable PNG quote/recap cards.
-- **Widgets, Android Auto & Batch Offline** — `4×1` & `4×2` OLED/Light Home Screen widgets, Android Auto browsing with voice search, Wi-Fi-only batch downloads, storage breakdown, `.vibe.json` backup/restore, Listening History, and Predictive Back.
+## What’s New
+- **Bulletproof ABI Auto-Selection Updater** — Picks the smallest compatible HTTPS-verified APK via `Build.SUPPORTED_ABIS` (`arm64-v8a` → `armeabi-v7a` → `universal` → legacy fallback) with strict 64-char hex SHA-256 validation and OOM-safe streaming disk copy.
+- **Zero-Heating Thermal Guard & Tightened R8** — `PowerManager.OnThermalStatusChangedListener` (API 29+) + lifecycle pausing drop paused Home CPU to `0–1%` while scaling cleanly up to peak display refresh rates during motion.
+- **Full 2027 Feature Suite** — 3-tier global catalog, unlimited paginated playlist imports, 7 sort modes, folders, pins, notes, Home Screen widgets, Vibe Replay, Lyric Quote cards, A–B Loop, Mono Audio, Android Auto (`pl_<id>` browsing), `vibe://shortcut` deep links, and Predictive Back.
