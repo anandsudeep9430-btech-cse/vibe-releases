@@ -70,13 +70,18 @@
   var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
   var scrollTick = false;
 
+  var allRevealed = false;
   function sweepReveals() {
+    if (allRevealed) return;
     var vh = window.innerHeight || 900;
+    var remaining = 0;
     reveals.forEach(function (el) {
       if (el.classList.contains('is-visible')) return;
       var r = el.getBoundingClientRect();
       if (r.top < vh * 1.15 || r.bottom < 0) el.classList.add('is-visible');
+      else remaining++;
     });
+    if (remaining === 0) allRevealed = true;
   }
   function onScroll() {
     if (scrollTick) return;
@@ -107,6 +112,7 @@
     sweepReveals();
     window.setTimeout(function () {
       reveals.forEach(function (el) { el.classList.add('is-visible'); });
+      allRevealed = true;
     }, 1000);
   }
 
@@ -151,8 +157,8 @@
   function syncCinemaBtn() {
     if (!cinemaVideo) return;
     var paused = cinemaVideo.paused;
-    if (cinemaPauseIcon) cinemaPauseIcon.hidden = paused;
-    if (cinemaPlayIcon) cinemaPlayIcon.hidden = !paused;
+    if (cinemaPauseIcon) cinemaPauseIcon.toggleAttribute('hidden', paused);
+    if (cinemaPlayIcon) cinemaPlayIcon.toggleAttribute('hidden', !paused);
     if (cinemaLabel) cinemaLabel.textContent = paused ? 'Play' : 'Pause';
     if (cinemaToggle) cinemaToggle.setAttribute('aria-label', paused ? 'Play intro film' : 'Pause intro film');
   }
@@ -431,12 +437,12 @@
       var txt = code ? code.textContent : '';
       if (!txt) return;
       var done = function () {
-        if (icCopy) icCopy.hidden = true;
-        if (icCheck) icCheck.hidden = false;
+        if (icCopy) icCopy.setAttribute('hidden', '');
+        if (icCheck) icCheck.removeAttribute('hidden');
         if (labelSpan) labelSpan.textContent = 'Copied';
         window.setTimeout(function () {
-          if (icCopy) icCopy.hidden = false;
-          if (icCheck) icCheck.hidden = true;
+          if (icCopy) icCopy.removeAttribute('hidden');
+          if (icCheck) icCheck.setAttribute('hidden', '');
           if (labelSpan) labelSpan.textContent = 'Copy SHA-256';
         }, 1600);
       };

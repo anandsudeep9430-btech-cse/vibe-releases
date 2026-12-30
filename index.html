@@ -20,7 +20,6 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23090A0F'/%3E%3Cpath d='M35 16v24.2a7.5 7.5 0 1 1-4-6.6V20.5l16-4.2v7.2L35 26.8V16z' fill='%237B61FF'/%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="./assets/images/vibe-logo.png" />
   <link rel="preload" as="image" href="./assets/images/intro-poster.webp" fetchpriority="high" />
-  <link rel="preload" as="image" href="./assets/images/hero.webp" />
 
   <!-- Zero-FOUC synchronous theme init BEFORE CSS/body paint -->
   <script>
@@ -286,7 +285,7 @@
               muted
               loop
               playsinline
-              preload="metadata"
+              preload="none"
               poster="./assets/images/video-poster.webp"
               aria-label="Vibe full showcase preview">
               <source src="./assets/video/intro-clip.webm" type="video/webm" />
@@ -337,7 +336,7 @@
             <h3>Spatial Atmos &amp; Studio EQ</h3>
             <p>5-band equalizer, Bass Boost, A–B loop, Mono Audio, and smooth sleep fade.</p>
           </div>
-          <div class="reel-phone"><img src="./assets/images/controls.webp" alt="Studio Controls screen" width="600" height="1242" loading="lazy" decoding="async" /></div>
+          <div class="reel-phone"><img class="pos-controls" src="./assets/images/controls.webp" alt="Studio Controls screen" width="600" height="1242" loading="lazy" decoding="async" /></div>
         </button>
         <button type="button" class="reel-card" data-lightbox-idx="3">
           <div class="reel-head">
@@ -399,7 +398,7 @@
             </div>
           </div>
           <button type="button" class="bento-phone sm" data-lightbox-idx="7" aria-label="Expand Audio Info screenshot">
-            <img src="./assets/images/audio-info.webp" alt="320 kbps Audio Info badge" width="600" height="1242" loading="lazy" decoding="async" />
+            <img class="pos-bottom" src="./assets/images/audio-info.webp" alt="320 kbps Audio Info badge" width="600" height="1242" loading="lazy" decoding="async" />
           </button>
         </article>
 
@@ -623,7 +622,7 @@
           </div>
           <div class="sha-bar">
             <code id="hub-sha">c7288962d280306c3c0221c98eedae8c74893e81c6a84ee30ff04846ad860d2c</code>
-            <button type="button" class="copy-btn" id="copy-uni-sha" aria-label="Copy Universal APK SHA-256">
+            <button type="button" class="copy-btn" id="copy-uni-sha" aria-label="Copy SHA-256 for Universal APK">
               <svg class="ic-copy" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
               <svg class="ic-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M20 6L9 17l-5-5"/></svg>
               <span>Copy SHA-256</span>
@@ -750,7 +749,7 @@
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
     </button>
     <figure class="lb-figure">
-      <img id="lb-img" src="./assets/images/home-dark.webp" alt="" width="600" height="1242" />
+      <img id="lb-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="" width="600" height="1242" />
       <figcaption id="lb-cap"></figcaption>
     </figure>
     <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Next screenshot">
