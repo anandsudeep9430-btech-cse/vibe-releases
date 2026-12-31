@@ -1,43 +1,43 @@
 {
-  "latestVersionCode": 4,
-  "minRequiredVersionCode": 4,
-  "versionName": "1.3",
+  "latestVersionCode": 5,
+  "minRequiredVersionCode": 5,
+  "versionName": "1.4",
   "mandatory": true,
-  "apkUrl": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.3/app-universal-release.apk",
-  "sha256": "78109c03ef77f13414d292ca900d4c4e3b5ba38b8ade53a0a4ed4270324a9020",
-  "sizeBytes": 13892029,
-  "sizeMb": 13.25,
+  "apkUrl": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.4/app-universal-release.apk",
+  "sha256": "64b06d3975aeadca6dbf16de79f4bd467d3897bd7ae8336e429b723711a672d2",
+  "sizeBytes": 13908409,
+  "sizeMb": 13.26,
   "minSdk": 26,
   "targetSdk": 35,
   "apks": {
     "universal": {
       "label": "Universal \u2014 Recommended for All Android Phones",
-      "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.3/app-universal-release.apk",
-      "sha256": "78109c03ef77f13414d292ca900d4c4e3b5ba38b8ade53a0a4ed4270324a9020",
-      "sizeBytes": 13892029,
-      "sizeMb": 13.25
+      "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.4/app-universal-release.apk",
+      "sha256": "64b06d3975aeadca6dbf16de79f4bd467d3897bd7ae8336e429b723711a672d2",
+      "sizeBytes": 13908409,
+      "sizeMb": 13.26
     },
     "arm64-v8a": {
       "label": "arm64-v8a \u2014 Modern 64-bit Phones",
-      "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.3/app-arm64-v8a-release.apk",
-      "sha256": "dbad2f7ea60c7640c35c0e00df95f6326b2f54e8802792637066742ca8257f33",
-      "sizeBytes": 6011463,
-      "sizeMb": 5.73
+      "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.4/app-arm64-v8a-release.apk",
+      "sha256": "d8d927a55577e1e70a9968ab5e6d003a045687b39f75778880d873800f9e3386",
+      "sizeBytes": 6027843,
+      "sizeMb": 5.75
     },
     "armeabi-v7a": {
       "label": "armeabi-v7a \u2014 Older 32-bit Phones",
-      "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.3/app-armeabi-v7a-release.apk",
-      "sha256": "fecc2f93d2753eef13cd79e322d4d2caf571b6fe5eeceb2e831db667bef7a875",
-      "sizeBytes": 5009349,
-      "sizeMb": 4.78
+      "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.4/app-armeabi-v7a-release.apk",
+      "sha256": "e54262f1202c98830baf8b35f87543be4e3ff0fb34a6617cefcd383cda5db71b",
+      "sizeBytes": 5025729,
+      "sizeMb": 4.79
     }
   },
   "changelog": [
-    "Ad-Free 320 kbps Streaming & Offline Playback \u2014 Studio-grade sound with instant search, smart caching, offline downloads, and bundled lyrics.",
-    "Liquid Glass Player & Synced Lyrics \u2014 Frosted-blur synced lyrics, live 36-bar spectrum visualizer, and smooth 120\u2013240Hz+ cinematic animations.",
-    "Vibe AI Personal DJ & Live Charts \u2014 Ask your built-in music agent for moods, mixes, or instant queues alongside real-time trending hits and popular singers.",
-    "Spatial Atmos 3D & Dual-Deck Acoustics \u2014 Bass boost, equalizer presets, AI EQ, Sound Check, speed, pitch, balance, and gapless AutoMix crossfade.",
-    "Playlists & Cross-App Import \u2014 Import playlists from Spotify or YouTube Music, drag-and-drop reorder tracks, customize sorting, and switch OLED Dark & Porcelain Light themes."
+    "Optical Liquid Glass Synced Lyrics \u2014 Real-time frosted glass blur, vibrant album-art glow, micro-frost grain, and crisp specular edges with smooth manual scroll protection.",
+    "Apple iOS 27 Player Polish \u2014 Balanced multi-line lyric accent bars, instant tap-to-seek lyric recentering, refined dark and light sheets, and adaptive tablet navigation.",
+    "Instant Website Song Sharing \u2014 One-tap clickable song links opening a rich track spotlight on the official Vibe website that launches straight into playback.",
+    "Zero-Lag Motion & Max Refresh Rate \u2014 Fluid 120\u2013265Hz+ spring animations, seamless drag-release continuity across the dock, mini-player, artwork, and sheets, and isolated view updates.",
+    "Rock-Solid Timeline & Scrubber Accuracy \u2014 Unified 50ms playback clock, zero snap-back seeking on slow networks, and clean end-of-track transitions."
   ],
-  "updatedAt": "2026-12-30T22:01:06Z"
+  "updatedAt": "2026-12-31T11:18:38Z"
 }

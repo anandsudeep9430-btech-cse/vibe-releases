@@ -1,3 +1,3 @@
-78109c03ef77f13414d292ca900d4c4e3b5ba38b8ade53a0a4ed4270324a9020  app-universal-release.apk
-dbad2f7ea60c7640c35c0e00df95f6326b2f54e8802792637066742ca8257f33  app-arm64-v8a-release.apk
-fecc2f93d2753eef13cd79e322d4d2caf571b6fe5eeceb2e831db667bef7a875  app-armeabi-v7a-release.apk
+64b06d3975aeadca6dbf16de79f4bd467d3897bd7ae8336e429b723711a672d2  app-universal-release.apk
+d8d927a55577e1e70a9968ab5e6d003a045687b39f75778880d873800f9e3386  app-arm64-v8a-release.apk
+e54262f1202c98830baf8b35f87543be4e3ff0fb34a6617cefcd383cda5db71b  app-armeabi-v7a-release.apk
