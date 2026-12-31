@@ -202,6 +202,37 @@
     <!-- CHAPTER 1: Hero + Precision Phone & Auto-Playing Intro Video Stage -->
     <section class="hero" aria-labelledby="hero-heading">
       <div class="hero-aura" aria-hidden="true"></div>
+
+      <!-- Shared Track Spotlight Card (revealed strictly via safe textContent when ?song= is in URL) -->
+      <aside class="shared-spotlight" id="shared-track-card" aria-live="polite" hidden>
+        <div class="shared-spotlight-top">
+          <span class="shared-badge">
+            <span class="pill-dot" aria-hidden="true"></span>
+            Shared from Vibe &bull; 320 kbps Ad-Free
+          </span>
+          <button type="button" class="shared-dismiss" id="shared-dismiss-btn" aria-label="Dismiss shared track card">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div class="shared-spotlight-body">
+          <div class="shared-art" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+          </div>
+          <div class="shared-meta">
+            <h2 class="shared-title" id="shared-song-title"></h2>
+            <p class="shared-artist" id="shared-song-artist"></p>
+            <p class="shared-meta-sub" id="shared-version-note">v1.3 Universal APK &bull; 13.25 MB &bull; Free &amp; Ad-Free</p>
+          </div>
+        </div>
+        <div class="shared-actions">
+          <a class="btn-primary primary-dl-link" id="shared-dl-cta" href="https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest/download/app-universal-release.apk">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
+            <span id="shared-dl-label">Download Vibe to Play Free</span>
+          </a>
+          <a class="btn-glass" id="shared-open-app" href="vibe://play">Already have Vibe? Open Track</a>
+        </div>
+      </aside>
+
       <div class="hero-grid">
         <div class="hero-copy">
           <div class="hero-pill glass-pill">

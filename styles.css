@@ -1033,6 +1033,118 @@ html[data-theme="light"] .verified-pill { color: #0B7065; background: rgba(11, 1
 }
 .js-ready .reveal.is-visible { opacity: 1; transform: translate3d(0, 0, 0); }
 
+/* Shared Track Spotlight Card (?song=...&artist=...&id=...) */
+.shared-spotlight {
+  position: relative;
+  text-align: left;
+  margin: 0 auto 36px;
+  padding: clamp(18px, 3vw, 28px);
+  border-radius: 28px;
+  background:
+    radial-gradient(60% 100% at 100% 0%, rgba(123, 97, 255, 0.22), transparent 72%),
+    radial-gradient(50% 80% at 0% 100%, rgba(92, 225, 230, 0.14), transparent 70%),
+    var(--surface);
+  border: 1px solid var(--specular);
+  box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  animation: sharedReveal 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+html[data-theme="light"] .shared-spotlight {
+  background:
+    radial-gradient(60% 100% at 100% 0%, rgba(99, 72, 245, 0.12), transparent 72%),
+    radial-gradient(50% 80% at 0% 100%, rgba(8, 136, 166, 0.08), transparent 70%),
+    var(--surface);
+}
+@keyframes sharedReveal {
+  from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.985); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+.shared-spotlight-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.shared-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  color: var(--text);
+  background: var(--accent-soft);
+  border: 1px solid var(--border);
+}
+.shared-dismiss {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), color 0.18s ease;
+}
+.shared-dismiss:hover { color: var(--text); transform: scale(1.06); }
+.shared-spotlight-body {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+.shared-art {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #00AEFF 0%, #5B42F3 56%, #A78FFF 100%);
+  box-shadow: 0 12px 28px rgba(91, 66, 243, 0.35);
+}
+.shared-meta { min-width: 0; flex: 1; }
+.shared-title {
+  margin: 0 0 4px;
+  font-size: clamp(1.35rem, 3vw, 1.9rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.shared-artist {
+  margin: 0 0 6px;
+  font-size: clamp(0.95rem, 1.8vw, 1.08rem);
+  font-weight: 600;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.shared-meta-sub {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--cyan);
+  font-variant-numeric: tabular-nums;
+}
+.shared-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
 /* Responsive Breakpoints */
 @media (max-width: 960px) {
   .hero-grid, .cinema-band, .dl-primary-card, .split-2 { grid-template-columns: minmax(0, 1fr); }
@@ -1055,9 +1167,11 @@ html[data-theme="light"] .verified-pill { color: #0B7065; background: rgba(11, 1
 }
 @media (max-width: 480px) {
   .screen-switcher { flex-wrap: wrap; }
-  .hero-ctas, .dl-btn-row { flex-direction: column; width: 100%; }
+  .hero-ctas, .dl-btn-row, .shared-actions { flex-direction: column; width: 100%; }
   .dl-primary-card { padding: 22px 16px; }
-  .hero-ctas .btn-primary, .hero-ctas .btn-glass, .dl-btn-row .btn-primary, .dl-btn-row .btn-glass, .dl-btn-row a { width: 100%; flex: 0 0 auto; }
+  .hero-ctas .btn-primary, .hero-ctas .btn-glass, .dl-btn-row .btn-primary, .dl-btn-row .btn-glass, .dl-btn-row a, .shared-actions .btn-primary, .shared-actions .btn-glass { width: 100%; flex: 0 0 auto; }
+  .shared-spotlight-body { align-items: flex-start; gap: 14px; }
+  .shared-art { width: 52px; height: 52px; border-radius: 15px; }
   .btn-primary { padding: 0 14px; font-size: 13.5px; white-space: nowrap; }
   .platform-grid, .metrics-grid { grid-template-columns: minmax(0, 1fr); }
   .dl-spec-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1068,5 +1182,6 @@ html[data-theme="light"] .verified-pill { color: #0B7065; background: rgba(11, 1
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .ai-orb { animation: none !important; }
+  .shared-spotlight { animation: none !important; }
   .js-ready .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
 }

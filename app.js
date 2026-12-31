@@ -454,6 +454,53 @@
     });
   }
 
+  // --- Shared Track Spotlight Card (?song=...&artist=...&id=...) — strictly sanitized via textContent ---
+  var sharedCard = document.getElementById('shared-track-card');
+  var sharedOpenBtn = document.getElementById('shared-open-app');
+  var sharedDismissBtn = document.getElementById('shared-dismiss-btn');
+  var sharedMetaVersion = null;
+  var sharedMetaSize = null;
+  function cleanSharedParam(v, maxLen) {
+    return String(v || '').replace(/[\r\n\t]+/g, ' ').trim().slice(0, maxLen);
+  }
+  function updateSharedMetaLine() {
+    var noteEl = document.getElementById('shared-version-note');
+    var labelEl = document.getElementById('shared-dl-label');
+    if (noteEl && sharedMetaVersion && sharedMetaSize) {
+      noteEl.textContent = 'v' + sharedMetaVersion + ' Universal APK • ' + sharedMetaSize + ' • Free & Ad-Free';
+    }
+    if (labelEl && sharedMetaVersion && sharedMetaSize) {
+      labelEl.textContent = 'Download Vibe to Play Free · ' + sharedMetaSize;
+    }
+  }
+  (function initSharedTrackCard() {
+    if (!sharedCard || typeof URLSearchParams !== 'function') return;
+    var params = new URLSearchParams(window.location.search);
+    var songTitle = cleanSharedParam(params.get('song') || params.get('title'), 90);
+    if (!songTitle) return;
+    var artistName = cleanSharedParam(params.get('artist'), 80);
+    var songId = cleanSharedParam(params.get('id'), 64);
+
+    var titleEl = document.getElementById('shared-song-title');
+    var artistEl = document.getElementById('shared-song-artist');
+    if (titleEl) titleEl.textContent = songTitle;
+    if (artistEl) artistEl.textContent = artistName || 'Shared on Vibe Music';
+    if (sharedOpenBtn) {
+      var q = [];
+      if (songId) q.push('id=' + encodeURIComponent(songId));
+      q.push('song=' + encodeURIComponent(songTitle));
+      if (artistName) q.push('artist=' + encodeURIComponent(artistName));
+      sharedOpenBtn.setAttribute('href', 'vibe://play?' + q.join('&'));
+    }
+    sharedCard.removeAttribute('hidden');
+    document.title = songTitle + ' — Shared on Vibe';
+    if (sharedDismissBtn) {
+      sharedDismissBtn.addEventListener('click', function () {
+        sharedCard.setAttribute('hidden', '');
+      });
+    }
+  })();
+
   // --- Live Hydration from ./version.json (Universal ALWAYS on primary CTAs; ABIs strictly in #other-downloads) ---
   function setText(id, val) {
     var el = document.getElementById(id);
@@ -472,6 +519,10 @@
       var uni = d.apks.universal || { url: d.apkUrl, sha256: d.sha256, sizeMb: d.sizeMb };
       var arm64 = d.apks['arm64-v8a'];
       var v7a = d.apks['armeabi-v7a'];
+
+      sharedMetaVersion = vName;
+      sharedMetaSize = fmtMb(uni.sizeMb);
+      updateSharedMetaLine();
 
       setText('hero-status', 'v' + vName + ' • Free • Zero Ads • Android 16+');
       setText('dl-version', 'v' + vName);
