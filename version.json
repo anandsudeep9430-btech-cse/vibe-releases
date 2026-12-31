@@ -1,43 +1,43 @@
 {
-  "latestVersionCode": 5,
-  "minRequiredVersionCode": 5,
-  "versionName": "1.4",
+  "latestVersionCode": 6,
+  "minRequiredVersionCode": 6,
+  "versionName": "1.5",
   "mandatory": true,
-  "apkUrl": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.4/app-universal-release.apk",
-  "sha256": "64b06d3975aeadca6dbf16de79f4bd467d3897bd7ae8336e429b723711a672d2",
-  "sizeBytes": 13908409,
-  "sizeMb": 13.26,
+  "apkUrl": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5/app-universal-release.apk",
+  "sha256": "b4b546abaa849584d129eec6fc03a97c752232496042efff5ea5cdb9c263d166",
+  "sizeBytes": 14057141,
+  "sizeMb": 13.41,
   "minSdk": 26,
   "targetSdk": 35,
   "apks": {
     "universal": {
       "label": "Universal \u2014 Recommended for All Android Phones",
-      "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.4/app-universal-release.apk",
-      "sha256": "64b06d3975aeadca6dbf16de79f4bd467d3897bd7ae8336e429b723711a672d2",
-      "sizeBytes": 13908409,
-      "sizeMb": 13.26
+      "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5/app-universal-release.apk",
+      "sha256": "b4b546abaa849584d129eec6fc03a97c752232496042efff5ea5cdb9c263d166",
+      "sizeBytes": 14057141,
+      "sizeMb": 13.41
     },
     "arm64-v8a": {
       "label": "arm64-v8a \u2014 Modern 64-bit Phones",
-      "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.4/app-arm64-v8a-release.apk",
-      "sha256": "d8d927a55577e1e70a9968ab5e6d003a045687b39f75778880d873800f9e3386",
-      "sizeBytes": 6027843,
-      "sizeMb": 5.75
+      "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5/app-arm64-v8a-release.apk",
+      "sha256": "6a49f29be59f91fc39a3192ef0094329cbddc52084ee536868272d5c70dfa3cd",
+      "sizeBytes": 6176575,
+      "sizeMb": 5.89
     },
     "armeabi-v7a": {
       "label": "armeabi-v7a \u2014 Older 32-bit Phones",
-      "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.4/app-armeabi-v7a-release.apk",
-      "sha256": "e54262f1202c98830baf8b35f87543be4e3ff0fb34a6617cefcd383cda5db71b",
-      "sizeBytes": 5025729,
-      "sizeMb": 4.79
+      "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5/app-armeabi-v7a-release.apk",
+      "sha256": "878edea8fcabfda97b0c4b5eabe6f9908fe2fe9c2c543bc93a20e72e084363bd",
+      "sizeBytes": 5174461,
+      "sizeMb": 4.93
     }
   },
   "changelog": [
-    "Optical Liquid Glass Synced Lyrics \u2014 Real-time frosted glass blur, vibrant album-art glow, micro-frost grain, and crisp specular edges with smooth manual scroll protection.",
-    "Apple iOS 27 Player Polish \u2014 Balanced multi-line lyric accent bars, instant tap-to-seek lyric recentering, refined dark and light sheets, and adaptive tablet navigation.",
-    "Instant Website Song Sharing \u2014 One-tap clickable song links opening a rich track spotlight on the official Vibe website that launches straight into playback.",
-    "Zero-Lag Motion & Max Refresh Rate \u2014 Fluid 120\u2013265Hz+ spring animations, seamless drag-release continuity across the dock, mini-player, artwork, and sheets, and isolated view updates.",
-    "Rock-Solid Timeline & Scrubber Accuracy \u2014 Unified 50ms playback clock, zero snap-back seeking on slow networks, and clean end-of-track transitions."
+    "**Instant Playback & Refined Previous/Next Controls** \u2014 Dual-deck preloading with a 512 MB LRU disk cache, crisp instant cached skips, and accurate 3-second Previous step-back behavior.",
+    "**Verified Occasion Sync & Clean Anthem Queues** \u2014 Smart celebration and festival queues with balanced nested-title deduplication and strict SEO-spam filtering.",
+    "**120Hz+ Liquid Glass & Motion Polish** \u2014 Zero-jank keep-alive tab navigation, clipped full-bleed ambient artwork on Now Playing, animated chart shimmer cards, and instant Frame-0 system bar contrast switching.",
+    "**Safer & Smoother Input / Sheet Interactions** \u2014 Hoisted Singer Hub headers eliminating exit flashes, retry actions on empty states, swipe-guarded Mini Player taps, async backup restore off the main thread, and bounded text inputs across all sheets.",
+    "**99 Automated Unit Tests & 0 Lint Errors** \u2014 Verified 16 KB page-aligned native binaries signed with `CN=Sudeep Anand`."
   ],
-  "updatedAt": "2026-12-31T11:18:38Z"
+  "updatedAt": "2026-12-31T23:59:20Z"
 }
