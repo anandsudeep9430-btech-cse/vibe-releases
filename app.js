@@ -121,13 +121,14 @@ document.querySelectorAll('.acc-card > .acc-trigger').forEach((btn) => {
 });
 
 // --- 7. Floating Mobile Download Pill ---
+const floatWrap = $('float-cta-wrap');
 const floatCta = $('mobile-float-cta');
 const heroCtas = $('hero-ctas');
-if (floatCta && heroCtas && 'IntersectionObserver' in window) {
+if (floatWrap && floatCta && heroCtas && 'IntersectionObserver' in window) {
   new IntersectionObserver((entries) => {
     const show = !entries[0].isIntersecting && window.scrollY > 120;
-    floatCta.classList.toggle('is-visible', show);
-    floatCta.setAttribute('aria-hidden', show ? 'false' : 'true');
+    floatWrap.classList.toggle('is-visible', show);
+    floatWrap.setAttribute('aria-hidden', show ? 'false' : 'true');
     floatCta.tabIndex = show ? 0 : -1;
   }, { threshold: 0 }).observe(heroCtas);
 }
