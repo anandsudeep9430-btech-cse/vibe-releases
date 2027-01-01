@@ -1,45 +1,43 @@
 {
-  "latestVersionCode": 6,
+  "latestVersionCode": 7,
   "minRequiredVersionCode": 1,
-  "versionName": "1.5",
-  "releaseDate": "2027-01-01",
-  "releaseDateLabel": "January 1, 2027",
+  "versionName": "1.5.1",
   "mandatory": false,
-  "apkUrl": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5/app-universal-release.apk",
-  "sha256": "b4b546abaa849584d129eec6fc03a97c752232496042efff5ea5cdb9c263d166",
-  "sizeBytes": 14057141,
-  "sizeMb": 13.41,
+  "apkUrl": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5.1/app-universal-release.apk",
+  "sha256": "f4ac7b670554bdbdf1c91ebdc8f14c7eccf62de631cc63d346befbbbe15164d3",
+  "sizeBytes": 14089861,
+  "sizeMb": 13.44,
   "minSdk": 26,
   "targetSdk": 35,
   "apks": {
     "universal": {
-      "label": "Universal — Recommended for All Android Phones",
-      "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5/app-universal-release.apk",
-      "sha256": "b4b546abaa849584d129eec6fc03a97c752232496042efff5ea5cdb9c263d166",
-      "sizeBytes": 14057141,
-      "sizeMb": 13.41
+      "label": "Universal \u2014 Recommended for All Android Phones",
+      "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5.1/app-universal-release.apk",
+      "sha256": "f4ac7b670554bdbdf1c91ebdc8f14c7eccf62de631cc63d346befbbbe15164d3",
+      "sizeBytes": 14089861,
+      "sizeMb": 13.44
     },
     "arm64-v8a": {
-      "label": "arm64-v8a — Modern 64-bit Phones",
-      "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5/app-arm64-v8a-release.apk",
-      "sha256": "6a49f29be59f91fc39a3192ef0094329cbddc52084ee536868272d5c70dfa3cd",
-      "sizeBytes": 6176575,
-      "sizeMb": 5.89
+      "label": "arm64-v8a \u2014 Modern 64-bit Phones",
+      "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5.1/app-arm64-v8a-release.apk",
+      "sha256": "eab80545ba30c37cdba891218a30468adf04fa7ce76d5393bca8ff5a93e1ee83",
+      "sizeBytes": 6209295,
+      "sizeMb": 5.92
     },
     "armeabi-v7a": {
-      "label": "armeabi-v7a — Older 32-bit Phones",
-      "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5/app-armeabi-v7a-release.apk",
-      "sha256": "878edea8fcabfda97b0c4b5eabe6f9908fe2fe9c2c543bc93a20e72e084363bd",
-      "sizeBytes": 5174461,
-      "sizeMb": 4.93
+      "label": "armeabi-v7a \u2014 Older 32-bit Phones",
+      "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5.1/app-armeabi-v7a-release.apk",
+      "sha256": "f46443d9a6aa575aa633a0bab16d2a5e642f4bc42a45aede634f8c04dca5c6b3",
+      "sizeBytes": 5207181,
+      "sizeMb": 4.97
     }
   },
   "changelog": [
-    "Vibe AI Occasion Sync — Authentic curated playlists for festivals & special days with smart spam filtering.",
-    "Zero-Buffer Instant Playback — Dual-deck preloading, 512 MB smart cache & single-flight API stability.",
-    "120Hz Liquid Glass UI — Silky Now Playing transitions, zero bottom-bar glitch & live 36-bar spectrum.",
-    "Studio Audio DSP — Free Spatial Atmos 3D, 5-Band EQ, Bass Boost, Sound Check, Crossfade & A–B Loop.",
-    "Seamless Auto-Restart Updates — SHA-256 verified installs that relaunch Vibe automatically."
+    "**Instant Playback & Smart Streaming** \u2014 Faster track startup with intelligent read-ahead buffering for smoother, uninterrupted listening.",
+    "**Search Mood Radio** \u2014 Playing any song from Search, History, or Vibe Replay now automatically queues mood-matched tracks next.",
+    "**Real-Time History & Favorites** \u2014 Songs you play and heart now sync instantly across Home, Library, Recently Played, and Now Playing.",
+    "**Faster Home Launch** \u2014 Parallel chart loading brings your Quick Picks, Trending Today, and New Releases onto screen right away.",
+    "**Protected Library Across Updates** \u2014 Strengthened local library storage keeps your favorites, playlists, and followed singers safely synced."
   ],
-  "updatedAt": "2027-01-01T00:16:26Z"
+  "updatedAt": "2027-01-01T06:03:47Z"
 }
