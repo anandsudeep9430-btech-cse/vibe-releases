@@ -1,8 +1,8 @@
 {
   "latestVersionCode": 6,
-  "minRequiredVersionCode": 6,
+  "minRequiredVersionCode": 1,
   "versionName": "1.5",
-  "mandatory": true,
+  "mandatory": false,
   "apkUrl": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5/app-universal-release.apk",
   "sha256": "b4b546abaa849584d129eec6fc03a97c752232496042efff5ea5cdb9c263d166",
   "sizeBytes": 14057141,
@@ -33,13 +33,11 @@
     }
   },
   "changelog": [
-    "Instant Playback & Refined Previous/Next Controls \u2014 Dual-deck preloading with a 512 MB LRU disk cache, crisp instant cached skips, and accurate 3-second Previous step-back behavior.",
-    "Verified Occasion Sync & Clean Anthem Queues \u2014 Smart celebration and festival queues with balanced nested-title deduplication and strict SEO-spam filtering.",
-    "120Hz+ Liquid Glass & Motion Polish \u2014 Zero-jank keep-alive tab navigation, clipped full-bleed ambient artwork on Now Playing, animated chart shimmer cards, and instant Frame-0 system bar contrast switching.",
-    "Safer & Smoother Input / Sheet Interactions \u2014 Hoisted Singer Hub headers eliminating exit flashes, retry actions on empty states, swipe-guarded Mini Player taps, async backup restore off the main thread, and bounded text inputs across all sheets.",
-    "99 Automated Unit Tests & 0 Lint Errors \u2014 Verified 16 KB page-aligned native binaries signed with CN=Sudeep Anand."
+    "Vibe AI Occasion Sync \u2014 Authentic curated playlists for festivals & special days with smart spam filtering.",
+    "Zero-Buffer Instant Playback \u2014 Dual-deck preloading, 512 MB smart cache & single-flight API stability.",
+    "120Hz Liquid Glass UI \u2014 Silky Now Playing transitions, zero bottom-bar glitch & live 36-bar spectrum.",
+    "Studio Audio DSP \u2014 Free Spatial Atmos 3D, 5-Band EQ, Bass Boost, Sound Check, Crossfade & A\u2013B Loop.",
+    "Seamless Auto-Restart Updates \u2014 SHA-256 verified installs that relaunch Vibe automatically."
   ],
-  "updatedAt": "2026-12-31T23:59:20Z",
-  "releaseDate": "2027-01-01",
-  "releaseDateLabel": "January 1, 2027"
+  "updatedAt": "2027-01-01T00:16:26Z"
 }
