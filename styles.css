@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Vibe v1.5.1 — 2027 Native-Speed Mobile & Desktop Apple Liquid Glass System
+   Vibe v1.5.2 — 2027 Native-Speed Mobile & Desktop Apple Liquid Glass System
    Zero mobile GPU blur lag • Zero click-boxes • Portrait & Landscape Safe
    ========================================================================== */
 
@@ -1418,7 +1418,7 @@ html[data-theme="light"] .creator-name {
 }
 .vibe-toast.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
 
-/* Interactive "What's New in v1.5.1" Modal */
+/* Interactive "What's New in v1.5.2" Modal */
 body.modal-open { overflow: hidden; }
 .modal-backdrop {
   position: fixed;
@@ -1431,6 +1431,7 @@ body.modal-open { overflow: hidden; }
   background: rgba(4, 6, 14, 0.72);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+  overscroll-behavior: contain;
   opacity: 0;
   transition: opacity 220ms var(--ease-apple);
 }
@@ -1474,6 +1475,7 @@ html[data-theme="light"] .modal-backdrop { background: rgba(15, 23, 42, 0.42); }
   flex: 1;
   min-height: 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding-right: 2px;
   margin-bottom: 16px;
   -webkit-overflow-scrolling: touch;
@@ -1573,6 +1575,12 @@ html.js-ready .reveal.in {
   .mobile-sticky { display: flex; }
   .device-left { transform: translate3d(-92px, 14px, -30px) rotateZ(-7deg); }
   .device-right { transform: translate3d(92px, 14px, -30px) rotateZ(7deg); }
+}
+
+@media (max-width: 412px) {
+  .release-panel { padding: 18px 14px; }
+  .apk-card { padding: 14px; }
+  .sha-full { font-size: 0.7rem; overflow-wrap: anywhere; word-break: break-all; }
 }
 
 @media (max-width: 380px) {

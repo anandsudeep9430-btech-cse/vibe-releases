@@ -2,6 +2,23 @@
 
 All notable releases of **Vibe (`com.sudeep.vibe`)** are documented here following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.5.2] — 2027-01-01 (2027 Signature Edition, Build 8)
+
+### Highlights
+- **Precision Track & Lyrics Matching** — Smarter song identity pairs every search and playback with the exact recording and synced lyrics.
+- **Instant Spotify & Track Link Play** — Paste any Spotify, YouTube, or JioSaavn song link in Search to play the exact track right away.
+- **Seamless Full-Length Streaming** — Upgraded adaptive streaming and smarter pre-buffering keep long tracks flowing smoothly from start to finish.
+- **Richer Artist & Film Credits** — Search results and top picks now showcase co-singers and film or album details cleanly.
+- **Mood-Matched Radio & Gapless Flow** — Tap any track from Search, History, or Vibe Replay for curated queues with smooth crossfade handoffs.
+- **Faster Launch & 120Hz Polish** — Lighter startup, lazy audio DSP, and smoother floating dock and modal animations across every screen.
+- **Protected Library & Offline Sync** — Your favorites, playlists, followed singers, history, and offline lyrics stay safely synced across upgrades.
+- **Resilient Multi-Mirror Updates** — Smarter IPv4-first update checks with automatic mirror failover and one-tap release link copy.
+
+### Verified
+- `118` passing unit tests, `0` Kotlin warnings, `0` lint errors, `16 KB` page-aligned native binaries signed with `CN=Sudeep Anand` (`V2 + V3`).
+
+---
+
 ## [1.5.1] — 2027-01-01 (2027 Signature Edition, Build 7)
 
 ### Highlights
