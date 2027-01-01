@@ -1,11 +1,36 @@
 (() => {
   'use strict';
 
-  const OFFICIAL_RELEASES_URL = 'https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest';
+  const FALLBACK_APKS = {
+    universal: {
+      label: 'Universal',
+      url: 'https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5/app-universal-release.apk',
+      sha256: 'b4b546abaa849584d129eec6fc03a97c752232496042efff5ea5cdb9c263d166',
+      sizeMb: 13.41,
+    },
+    'arm64-v8a': {
+      label: 'ARM64',
+      url: 'https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5/app-arm64-v8a-release.apk',
+      sha256: '6a49f29be59f91fc39a3192ef0094329cbddc52084ee536868272d5c70dfa3cd',
+      sizeMb: 5.89,
+    },
+    'armeabi-v7a': {
+      label: 'ARM32',
+      url: 'https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5/app-armeabi-v7a-release.apk',
+      sha256: '878edea8fcabfda97b0c4b5eabe6f9908fe2fe9c2c543bc93a20e72e084363bd',
+      sizeMb: 4.93,
+    },
+  };
+
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const supportsFineHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  let currentSha256 = '';
+  const apkState = {
+    version: '1.5',
+    universal: { ...FALLBACK_APKS.universal },
+    'arm64-v8a': { ...FALLBACK_APKS['arm64-v8a'] },
+    'armeabi-v7a': { ...FALLBACK_APKS['armeabi-v7a'] },
+  };
   let toastTimer = null;
 
   /* ---------------- Dynamic-Island Top Toast ---------------- */
@@ -43,7 +68,31 @@
     }
   }
 
-  /* ---------------- Circular Iris Theme Toggle (Double-Click Safe) ---------------- */
+  /* ---------------- Battery & GPU Thermal Animation Guard ---------------- */
+  function initAnimationGuard() {
+    const aurora = document.getElementById('ambientAurora');
+    const heroFloat = document.getElementById('heroFloat');
+    const heroSec = document.getElementById('heroSection');
+    let heroVisible = true;
+
+    function syncMotionState() {
+      const hidden = document.hidden;
+      aurora?.classList.toggle('anim-paused', hidden);
+      heroFloat?.classList.toggle('anim-paused', hidden || !heroVisible);
+    }
+
+    document.addEventListener('visibilitychange', syncMotionState, { passive: true });
+
+    if (heroSec && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        heroVisible = Boolean(entries[0]?.isIntersecting);
+        syncMotionState();
+      }, { threshold: 0.05 });
+      io.observe(heroSec);
+    }
+  }
+
+  /* ---------------- Circular Iris Theme Toggle ---------------- */
   function initTheme() {
     const root = document.documentElement;
     const metaTheme = document.getElementById('metaThemeColor');
@@ -75,7 +124,7 @@
         vt.ready.then(() => {
           document.documentElement.animate(
             { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${maxR}px at ${x}px ${y}px)`] },
-            { duration: 460, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', pseudoElement: '::view-transition-new(root)' }
+            { duration: 420, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', pseudoElement: '::view-transition-new(root)' }
           );
         }).catch(() => {});
         vt.finished.finally(() => { isTransitioning = false; });
@@ -93,6 +142,7 @@
     const heroBtn = document.getElementById('heroDownloadBtn');
     const downloadSec = document.getElementById('download');
     const footerEl = document.getElementById('creatorFooter');
+    const introEl = document.getElementById('intro');
     const navAnchors = Array.from(document.querySelectorAll('#navLinks a[data-section]'));
     const nativeTimeline = CSS.supports && CSS.supports('animation-timeline: scroll()');
     let ticking = false;
@@ -103,7 +153,6 @@
       requestAnimationFrame(() => {
         const y = window.scrollY || 0;
         if (navbar) navbar.classList.toggle('scrolled', y > 24);
-        const introEl = document.getElementById('intro');
         if (introEl && y < introEl.offsetTop - window.innerHeight * 0.45) {
           navAnchors.forEach((a) => a.classList.remove('active'));
         }
@@ -148,7 +197,7 @@
     }
   }
 
-  /* ---------------- Scroll-Triggered Stagger Reveals ---------------- */
+  /* ---------------- Below-the-Fold Scroll Reveals ---------------- */
   function initReveals() {
     const targets = document.querySelectorAll('.reveal');
     if (!targets.length) return;
@@ -163,20 +212,20 @@
           io.unobserve(entry.target);
         }
       });
-    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
+    }, { rootMargin: '0px 0px -5% 0px', threshold: 0.04 });
     targets.forEach((el) => io.observe(el));
 
     setTimeout(() => {
       targets.forEach((el) => {
         if (el.getBoundingClientRect().top < window.innerHeight * 1.15) el.classList.add('in');
       });
-    }, 900);
+    }, 850);
   }
 
-  /* ---------------- Desktop 3D Specular Tilt & Spotlight ---------------- */
+  /* ---------------- Desktop-Only 3D Specular Tilt & Spotlight ---------------- */
   function initDesktop3D() {
     if (!supportsFineHover || prefersReducedMotion) return;
-    const panels = document.querySelectorAll('.surface-card, .liquid-glass, [data-tilt]');
+    const panels = document.querySelectorAll('.surface-card, [data-tilt]');
     panels.forEach((el) => {
       let rafId = 0;
       const tiltMode = el.getAttribute('data-tilt');
@@ -190,8 +239,8 @@
           el.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
           el.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
           if (tiltMode === 'card') {
-            const rx = ((0.5 - py) * 6.5).toFixed(2);
-            const ry = ((px - 0.5) * 6.5).toFixed(2);
+            const rx = ((0.5 - py) * 6).toFixed(2);
+            const ry = ((px - 0.5) * 6).toFixed(2);
             el.style.transform = `perspective(950px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-2px)`;
           }
         });
@@ -202,9 +251,11 @@
     });
   }
 
-  /* ---------------- Bulletproof Mobile & Tablet HTML5 Video ---------------- */
+  /* ---------------- Zero-Startup-Cost, Zero-Stall HTML5 Video ---------------- */
   function initVideoPlayer() {
     const video = document.getElementById('vibeVideo');
+    const introSection = document.getElementById('intro');
+    const watchIntroBtn = document.getElementById('watchIntroBtn');
     const bigPlay = document.getElementById('videoBigPlay');
     const spinner = document.getElementById('videoSpinner');
     const errOverlay = document.getElementById('videoErrorOverlay');
@@ -220,7 +271,7 @@
 
     const isMobileOrConstrained =
       window.innerWidth <= 1024 ||
-      Boolean(navigator.connection && navigator.connection.saveData) ||
+      Boolean(navigator.connection && (navigator.connection.saveData || /2g|3g/.test(navigator.connection.effectiveType || ''))) ||
       /Mobi|Android|iPad|iPhone/i.test(navigator.userAgent);
 
     const primarySrc = isMobileOrConstrained
@@ -228,12 +279,30 @@
       : 'assets/video/vibe-intro-hd.mp4';
     const fallbackSrc = 'assets/video/vibe-intro-mobile.mp4';
 
-    video.src = primarySrc;
-    video.muted = false;
-
+    let srcAttached = false;
     let stallTimer = null;
     let recoveryCount = 0;
     let isScrubbing = false;
+
+    function attachSourceIfNeeded() {
+      if (srcAttached) return;
+      srcAttached = true;
+      video.preload = 'metadata';
+      video.src = primarySrc;
+      video.load();
+    }
+
+    // Lazy-attach MP4 only when user approaches #intro (0 KB video network cost on initial load!)
+    if (introSection && 'IntersectionObserver' in window) {
+      const preloadIo = new IntersectionObserver((entries) => {
+        if (entries[0]?.isIntersecting) {
+          attachSourceIfNeeded();
+          preloadIo.disconnect();
+        }
+      }, { rootMargin: '300px 0px' });
+      preloadIo.observe(introSection);
+    }
+    watchIntroBtn?.addEventListener('click', attachSourceIfNeeded);
 
     const fmt = (sec) => {
       if (!Number.isFinite(sec) || sec < 0) return '0:00';
@@ -245,16 +314,13 @@
       const playing = !video.paused && !video.ended;
       if (bigPlay) bigPlay.classList.toggle('is-hidden', playing);
       if (playBtn) {
-        const icP = playBtn.querySelector('.ic-play');
-        const icPa = playBtn.querySelector('.ic-pause');
-        icP?.toggleAttribute('hidden', playing);
-        icPa?.toggleAttribute('hidden', !playing);
+        // SVGElement does not reflect JS .hidden property — always use toggleAttribute
+        playBtn.querySelector('.ic-play')?.toggleAttribute('hidden', playing);
+        playBtn.querySelector('.ic-pause')?.toggleAttribute('hidden', !playing);
       }
       if (muteBtn) {
-        const icV = muteBtn.querySelector('.ic-vol');
-        const icM = muteBtn.querySelector('.ic-muted');
-        icV?.toggleAttribute('hidden', video.muted);
-        icM?.toggleAttribute('hidden', !video.muted);
+        muteBtn.querySelector('.ic-vol')?.toggleAttribute('hidden', video.muted);
+        muteBtn.querySelector('.ic-muted')?.toggleAttribute('hidden', !video.muted);
       }
     }
 
@@ -290,6 +356,7 @@
     }
 
     async function togglePlay() {
+      attachSourceIfNeeded();
       if (errOverlay) errOverlay.hidden = true;
       if (video.paused || video.ended) {
         if (video.ended) video.currentTime = 0;
@@ -326,6 +393,7 @@
 
     retryBtn?.addEventListener('click', () => {
       recoveryCount = 0;
+      srcAttached = true;
       if (errOverlay) errOverlay.hidden = true;
       const t = video.currentTime || 0;
       video.src = fallbackSrc;
@@ -375,6 +443,7 @@
     video.addEventListener('waiting', armStallWatchdog);
     video.addEventListener('stalled', armStallWatchdog);
     video.addEventListener('error', () => {
+      if (!srcAttached) return;
       if (video.src.indexOf(fallbackSrc) === -1) {
         video.src = fallbackSrc;
         video.load();
@@ -459,7 +528,7 @@
       scrollRaf = requestAnimationFrame(() => { scrollRaf = 0; updateActiveDot(); });
     }, { passive: true });
 
-    const step = () => (cards[0]?.offsetWidth || 240) + 18;
+    const step = () => (cards[0]?.offsetWidth || 230) + 16;
     prev?.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
     next?.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
   }
@@ -483,72 +552,73 @@
     });
   }
 
-  /* ---------------- Live Release Feed (version.json / latest.json) ---------------- */
-  function resolveApkPayload(data) {
-    if (!data || typeof data !== 'object') return null;
-    const version = data.versionName || data.version || '1.5';
-    let url = data.apkUrl || data.downloadUrl || data.url || '';
-    let sha = data.sha256 || '';
-    let sizeMb = data.sizeMb || data.size_mb || '';
+  /* ---------------- Live Release Feed (Universal ALWAYS Primary + All 3 APKs) ---------------- */
+  function applyReleaseMetadata(data) {
+    if (!data || typeof data !== 'object') return;
+    const version = String(data.versionName || data.version || '1.5').replace(/^v/i, '');
+    apkState.version = version;
 
-    const splits = data.apks || data.splits || data.abiApks;
-    if (splits && typeof splits === 'object') {
-      const pick = splits['arm64-v8a'] || splits.universal || Object.values(splits)[0];
-      if (typeof pick === 'string') {
-        url = url || pick;
-      } else if (pick && typeof pick === 'object') {
-        url = pick.url || pick.apkUrl || url;
-        sha = pick.sha256 || sha;
-        sizeMb = pick.sizeMb || sizeMb;
-      }
-    }
-    return {
-      version: String(version).replace(/^v/i, ''),
-      url: url || OFFICIAL_RELEASES_URL,
-      sha: String(sha || ''),
-      sizeMb: sizeMb ? Number(sizeMb) : null,
-      changelog: Array.isArray(data.changelog) ? data.changelog : null
+    const splits = data.apks || data.splits || data.abiApks || {};
+    const topUniversal = {
+      url: data.apkUrl || data.downloadUrl || data.url || FALLBACK_APKS.universal.url,
+      sha256: data.sha256 || FALLBACK_APKS.universal.sha256,
+      sizeMb: Number(data.sizeMb || data.size_mb || FALLBACK_APKS.universal.sizeMb),
     };
-  }
 
-  async function initReleaseMetadata() {
-    let payload = null;
-    for (const file of ['version.json', 'latest.json']) {
-      try {
-        const res = await fetch(`${file}?t=${Math.floor(Date.now() / 60000)}`, { cache: 'no-cache' });
-        if (res.ok) {
-          payload = resolveApkPayload(await res.json());
-          if (payload) break;
-        }
-      } catch (_) { /* try next manifest */ }
-    }
-    if (!payload) return;
+    ['universal', 'arm64-v8a', 'armeabi-v7a'].forEach((abi) => {
+      const entry = splits[abi];
+      const base = abi === 'universal' ? topUniversal : FALLBACK_APKS[abi];
+      if (entry && typeof entry === 'object') {
+        apkState[abi] = {
+          label: FALLBACK_APKS[abi].label,
+          url: entry.url || entry.apkUrl || base.url,
+          sha256: String(entry.sha256 || base.sha256),
+          sizeMb: Number(entry.sizeMb || entry.size_mb || base.sizeMb),
+        };
+      } else if (typeof entry === 'string') {
+        apkState[abi] = { ...base, label: FALLBACK_APKS[abi].label, url: entry };
+      } else {
+        apkState[abi] = { ...base, label: FALLBACK_APKS[abi].label };
+      }
 
-    const verLabel = `v${payload.version}`;
+      const sizeEl = document.getElementById(`size-${abi}`);
+      const dlEl = document.getElementById(`dl-${abi}`);
+      const shaCodeEl = document.getElementById(`sha-code-${abi}`);
+      if (sizeEl && Number.isFinite(apkState[abi].sizeMb)) {
+        sizeEl.textContent = `${apkState[abi].sizeMb.toFixed(2)} MB`;
+      }
+      if (dlEl) {
+        dlEl.setAttribute('href', apkState[abi].url);
+        dlEl.setAttribute('download', '');
+      }
+      if (shaCodeEl && apkState[abi].sha256) {
+        shaCodeEl.textContent = `${apkState[abi].sha256.slice(0, 12)}…`;
+      }
+    });
+
+    // Primary CTAs ALWAYS point to Universal APK
+    const uni = apkState.universal;
+    const verLabel = `v${version}`;
     document.querySelectorAll('.js-ver-short').forEach((el) => { el.textContent = verLabel; });
     document.querySelectorAll('.js-apk-link').forEach((a) => {
-      a.setAttribute('href', payload.url);
-      if (payload.url.endsWith('.apk')) a.setAttribute('download', '');
+      a.setAttribute('href', uni.url);
+      a.setAttribute('download', '');
     });
 
     const sizeMeta = document.getElementById('apkSizeMeta');
-    if (sizeMeta && payload.sizeMb && Number.isFinite(payload.sizeMb)) {
-      sizeMeta.textContent = `Android 8.0+ • ${payload.sizeMb.toFixed(2)} MB APK`;
+    if (sizeMeta && Number.isFinite(uni.sizeMb)) {
+      sizeMeta.textContent = `Android 8.0+ • ${uni.sizeMb.toFixed(2)} MB Universal APK`;
     }
+    const shaPreview = document.getElementById('shaPreview');
+    const fullBox = document.getElementById('shaFullBox');
+    if (shaPreview && uni.sha256) shaPreview.textContent = `${uni.sha256.slice(0, 12)}…`;
+    if (fullBox && uni.sha256) fullBox.textContent = uni.sha256;
 
-    if (payload.sha) {
-      currentSha256 = payload.sha;
-      const preview = document.getElementById('shaPreview');
-      const fullBox = document.getElementById('shaFullBox');
-      if (preview) preview.textContent = `${payload.sha.slice(0, 12)}…`;
-      if (fullBox) fullBox.textContent = payload.sha;
-    }
-
-    if (payload.changelog && payload.changelog.length) {
+    if (Array.isArray(data.changelog) && data.changelog.length) {
       const list = document.getElementById('changelogList');
       if (list) {
         list.innerHTML = '';
-        payload.changelog.slice(0, 6).forEach((line) => {
+        data.changelog.slice(0, 6).forEach((line) => {
           const li = document.createElement('li');
           const text = String(line || '').trim();
           const idx = text.indexOf(' — ');
@@ -563,6 +633,18 @@
           list.appendChild(li);
         });
       }
+    }
+  }
+
+  async function initReleaseMetadata() {
+    for (const file of ['version.json', 'latest.json']) {
+      try {
+        const res = await fetch(`${file}?t=${Math.floor(Date.now() / 60000)}`, { cache: 'no-cache' });
+        if (res.ok) {
+          applyReleaseMetadata(await res.json());
+          return;
+        }
+      } catch (_) { /* try next manifest */ }
     }
   }
 
@@ -588,14 +670,33 @@
     dismissBtn?.addEventListener('click', () => { card.hidden = true; });
   }
 
-  /* ---------------- Copy Actions (SHA-256 & Creator Email) ---------------- */
-  function initCopyButtons() {
-    const copySha = () => {
-      if (!currentSha256) return showToast('SHA-256 is verified on GitHub Releases');
-      copyText(currentSha256, 'SHA-256 checksum copied');
+  /* ---------------- Copy & Download Toast Feedback ---------------- */
+  function initActions() {
+    const copyUniversalSha = () => {
+      copyText(apkState.universal.sha256, 'Universal SHA-256 copied');
     };
-    document.getElementById('shaCopyBtn')?.addEventListener('click', copySha);
-    document.getElementById('copyShaFullBtn')?.addEventListener('click', copySha);
+    document.getElementById('shaCopyBtn')?.addEventListener('click', copyUniversalSha);
+    document.getElementById('copyShaFullBtn')?.addEventListener('click', copyUniversalSha);
+
+    document.querySelectorAll('.apk-sha-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const abi = btn.getAttribute('data-abi') || 'universal';
+        const info = apkState[abi] || apkState.universal;
+        copyText(info.sha256, `${info.label} SHA-256 copied`);
+      });
+    });
+
+    document.querySelectorAll('.js-apk-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        showToast(`Starting Vibe v${apkState.version} Universal download…`);
+      });
+    });
+    document.querySelectorAll('.apk-dl-btn').forEach((link) => {
+      link.addEventListener('click', () => {
+        const label = link.getAttribute('data-label') || 'Universal';
+        showToast(`Starting Vibe v${apkState.version} ${label} download…`);
+      });
+    });
 
     const emailBtn = document.getElementById('copyEmailBtn');
     emailBtn?.addEventListener('click', async () => {
@@ -607,6 +708,7 @@
 
   /* ---------------- Boot ---------------- */
   document.addEventListener('DOMContentLoaded', () => {
+    initAnimationGuard();
     initTheme();
     initScrollChrome();
     initReveals();
@@ -615,7 +717,7 @@
     initGallery();
     initFaq();
     initDeepLinks();
-    initCopyButtons();
+    initActions();
     initReleaseMetadata();
   });
 })();

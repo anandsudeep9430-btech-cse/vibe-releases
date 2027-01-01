@@ -17,11 +17,11 @@
   <link rel="icon" type="image/svg+xml" href="assets/icons/vibe-logo.svg" />
   <link rel="apple-touch-icon" sizes="512x512" href="assets/icons/vibe-logo-512.png" />
   <link rel="preload" as="image" href="assets/images/screen-home-dark.webp" fetchpriority="high" />
-  <!-- Synchronous pre-paint theme & reveal-ready script (zero flash, zero invisible fallback) -->
+  <!-- Pre-paint theme & progressive reveal bootstrap (0ms flash, never traps content hidden) -->
   <script>
     (function () {
       var d = document.documentElement;
-      d.classList.add('js-anim');
+      d.classList.add('js-ready');
       try {
         var t = localStorage.getItem('vibe_web_theme');
         if (t === 'light' || t === 'dark') {
@@ -32,15 +32,15 @@
       } catch (_) {}
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=2027f" />
+  <link rel="stylesheet" href="styles.css?v=2027g" />
 </head>
 <body>
   <!-- Off-Main-Thread 120Hz Scroll Progress Hairline -->
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-  <!-- Tactile Anodized Micro-Grain Film Texture + Composited Aurora -->
+  <!-- Desktop Micro-Grain Texture (auto-disabled on mobile for 0% overdraw) + Studio Aurora -->
   <div class="grain-overlay" aria-hidden="true"></div>
-  <div class="ambient-aurora" aria-hidden="true">
+  <div class="ambient-aurora" id="ambientAurora" aria-hidden="true">
     <span class="orb orb-1"></span>
     <span class="orb orb-2"></span>
     <span class="orb orb-3"></span>
@@ -48,7 +48,7 @@
 
   <!-- Apple iOS 27 Floating Liquid Glass Navigation -->
   <header class="nav-wrap" id="navbar">
-    <nav class="nav-pill liquid-glass" aria-label="Primary">
+    <nav class="nav-pill nav-glass" aria-label="Primary">
       <a class="brand" href="#top" aria-label="Vibe Home">
         <span class="brand-mark">
           <img
@@ -82,7 +82,7 @@
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
           </svg>
         </button>
-        <a class="btn btn-primary btn-sm js-apk-link" id="navDownloadBtn" href="https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest">
+        <a class="btn btn-primary btn-sm js-apk-link" id="navDownloadBtn" href="https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5/app-universal-release.apk" download>
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 20h16"/>
           </svg>
@@ -95,7 +95,7 @@
   <main id="top">
     <!-- Preserved Shared-Song Deep Link Card -->
     <section class="shared-wrap" id="sharedSongCard" hidden aria-live="polite">
-      <div class="shared-card liquid-glass">
+      <div class="shared-card surface-card">
         <div class="shared-left">
           <img
             class="shared-logo"
@@ -113,7 +113,7 @@
         </div>
         <div class="shared-actions">
           <a class="btn btn-primary btn-sm" id="openInAppBtn" href="#">Open in Vibe</a>
-          <a class="btn btn-glass btn-sm js-apk-link" id="sharedDownloadBtn" href="https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest">Get Vibe v1.5</a>
+          <a class="btn btn-glass btn-sm js-apk-link" id="sharedDownloadBtn" href="https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5/app-universal-release.apk" download>Get Vibe v1.5</a>
           <button type="button" class="icon-btn" id="dismissSharedBtn" aria-label="Dismiss shared song">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
               <path d="M18 6 6 18M6 6l12 12"/>
@@ -123,37 +123,37 @@
       </div>
     </section>
 
-    <!-- HERO SECTION -->
-    <section class="hero container">
+    <!-- HERO SECTION (Frame-0 Instant LCP — Zero opacity:0 delay on H1 or Hero Phone) -->
+    <section class="hero container" id="heroSection">
       <div class="hero-copy">
-        <div class="hero-brand-lockup entrance" style="--d:0ms">
+        <div class="hero-brand-lockup">
           <span class="hero-logo-squircle">
             <img
               src="assets/icons/vibe-logo-192.png"
               alt="Vibe Official App Icon"
-              width="52"
-              height="52"
+              width="58"
+              height="58"
               fetchpriority="high"
               onerror="this.onerror=null;this.src='assets/icons/vibe-logo.svg';"
             />
           </span>
           <div class="hero-pill">
             <span class="live-dot" aria-hidden="true"></span>
-            <span>Official <strong class="js-ver-short">v1.5</strong> • Jan 1, 2027 • Zero Ads</span>
+            <span>Official <strong class="js-ver-short">v1.5</strong> • Jan&nbsp;1,&nbsp;2027 • Zero Ads</span>
           </div>
         </div>
 
-        <h1 class="hero-title entrance" style="--d:75ms">
+        <h1 class="hero-title">
           Feel Every <span class="text-gradient">Frequency.</span>
         </h1>
 
-        <p class="hero-sub entrance" style="--d:145ms">
+        <p class="hero-sub">
           Pure <strong>120Hz native Android</strong> music built in <strong>Kotlin &amp; Jetpack Compose</strong> —
           <strong>zero ads</strong>, <strong>zero paywalls</strong>, studio-grade audio.
         </p>
 
-        <div class="hero-ctas entrance" style="--d:215ms">
-          <a class="btn btn-primary btn-lg has-sheen js-apk-link" id="heroDownloadBtn" href="https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest">
+        <div class="hero-ctas">
+          <a class="btn btn-primary btn-lg has-sheen js-apk-link" id="heroDownloadBtn" href="https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5/app-universal-release.apk" download>
             <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true">
               <path d="M17.523 15.341a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm-9.546 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm9.873-4.636 1.605-2.78a.35.35 0 1 0-.606-.35l-1.63 2.822a9.92 9.92 0 0 0-10.438 0l-1.63-2.822a.35.35 0 1 0-.606.35l1.605 2.78A9.38 9.38 0 0 0 2 18.5h20a9.38 9.38 0 0 0-4.15-7.795Z"/>
             </svg>
@@ -167,43 +167,43 @@
           </a>
         </div>
 
-        <div class="hero-meta entrance" style="--d:280ms">
-          <span class="meta-item" id="apkSizeMeta">Android 8.0+ • Signed APK</span>
+        <div class="hero-meta">
+          <span class="meta-item" id="apkSizeMeta">Android 8.0+ • 13.41 MB Universal APK</span>
           <span class="meta-sep" aria-hidden="true">•</span>
-          <button type="button" class="meta-copy" id="shaCopyBtn" title="Copy SHA-256 checksum">
+          <button type="button" class="meta-copy" id="shaCopyBtn" title="Copy Universal SHA-256 checksum">
             <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
             </svg>
-            <span>SHA-256: <code id="shaPreview">Verified</code></span>
+            <span>SHA-256: <code id="shaPreview">b4b546abaa84…</code></span>
           </button>
         </div>
       </div>
 
-      <!-- 3D Fanned 3-Phone Hero Showcase (Isolated Float + Tilt Layers) -->
-      <div class="hero-stage entrance" style="--d:310ms" id="heroStage">
+      <!-- 3D Fanned 3-Phone Hero Showcase (Landscape & Portrait Safe) -->
+      <div class="hero-stage" id="heroStage">
         <div class="phone-trio">
           <div class="device-slot device-left">
             <figure class="device-frame">
-              <img src="assets/images/screen-now-playing.webp" alt="Vibe v1.5 Now Playing screen with live 36-bar spectrum" width="390" height="844" decoding="async" />
+              <img src="assets/images/screen-now-playing.webp" alt="Vibe v1.5 Now Playing screen with live 36-bar spectrum" width="450" height="1000" decoding="async" />
             </figure>
           </div>
           <div class="device-slot device-center">
-            <div class="device-float">
+            <div class="device-float" id="heroFloat">
               <figure class="device-frame">
-                <img src="assets/images/screen-home-dark.webp" alt="Vibe v1.5 Pure OLED Dark Home screen with charts and Vibe AI" width="390" height="844" fetchpriority="high" decoding="async" />
+                <img src="assets/images/screen-home-dark.webp" alt="Vibe v1.5 Pure OLED Dark Home screen with charts and Vibe AI" width="450" height="1000" fetchpriority="high" decoding="sync" />
               </figure>
             </div>
           </div>
           <div class="device-slot device-right">
             <figure class="device-frame">
-              <img src="assets/images/screen-lyrics.webp" alt="Vibe v1.5 Liquid Glass synced lyrics screen" width="390" height="844" decoding="async" />
+              <img src="assets/images/screen-lyrics.webp" alt="Vibe v1.5 Liquid Glass synced lyrics screen" width="450" height="1000" decoding="async" />
             </figure>
           </div>
         </div>
       </div>
 
       <!-- Keynote Spec Strip -->
-      <div class="metrics-strip reveal">
+      <div class="metrics-strip">
         <div class="metric-pill surface-card">
           <span class="metric-val">0 Ads</span>
           <span class="metric-lbl">Forever Free</span>
@@ -223,8 +223,8 @@
       </div>
     </section>
 
-    <!-- OFFICIAL INTRO VIDEO SHOWCASE -->
-    <section class="section container" id="intro">
+    <!-- OFFICIAL INTRO VIDEO SHOWCASE (0 KB initial load, viewport-fit portrait & landscape) -->
+    <section class="section lazy-section container" id="intro">
       <div class="section-head reveal">
         <span class="eyebrow">Official 2027 Preview</span>
         <h2>Built to feel <span class="text-gradient">effortless.</span></h2>
@@ -232,12 +232,12 @@
       </div>
 
       <div class="video-stage reveal">
-        <div class="video-phone liquid-glass" id="videoShell">
+        <div class="video-phone surface-card" id="videoShell">
           <video
             id="vibeVideo"
             playsinline
             webkit-playsinline
-            preload="metadata"
+            preload="none"
             poster="assets/video/vibe-intro-poster.webp"
             disablepictureinpicture
           ></video>
@@ -298,7 +298,7 @@
     </section>
 
     <!-- KEYNOTE BENTO FEATURES -->
-    <section class="section container" id="features">
+    <section class="section lazy-section container" id="features">
       <div class="section-head reveal">
         <span class="eyebrow">Engineered for Android</span>
         <h2>Every detail. <span class="text-gradient">Zero compromise.</span></h2>
@@ -313,7 +313,7 @@
           <p>Dual-deck preloading &amp; <strong>512 MB smart cache</strong> for instant skips.</p>
         </article>
 
-        <article class="bento-card surface-card reveal" style="--st:55ms" data-tilt="card">
+        <article class="bento-card surface-card reveal" style="--st:50ms" data-tilt="card">
           <div class="card-icon">
             <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h12M4 17h8"/><circle cx="18" cy="16" r="2.5"/></svg>
           </div>
@@ -321,7 +321,7 @@
           <p>Synced lines over <strong>frosted artwork optics</strong>, Romanization &amp; quote cards.</p>
         </article>
 
-        <article class="bento-card surface-card reveal" style="--st:110ms" data-tilt="card">
+        <article class="bento-card surface-card reveal" style="--st:100ms" data-tilt="card">
           <div class="card-icon">
             <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 8v8M17 6v12M3 11v2M21 10v4"/></svg>
           </div>
@@ -329,7 +329,7 @@
           <p>Free <strong>Spatial Atmos 3D</strong>, <strong>5-Band EQ</strong>, Bass Boost, Crossfade &amp; A–B Loop.</p>
         </article>
 
-        <article class="bento-card surface-card reveal" style="--st:165ms" data-tilt="card">
+        <article class="bento-card surface-card reveal" style="--st:150ms" data-tilt="card">
           <div class="card-icon">
             <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor"><path d="M12 2l2.1 6.2L20.3 10l-6.2 1.8L12 18l-2.1-6.2L3.7 10l6.2-1.8L12 2Zm7 13 1 3 3 1-3 1-1 3-1-3-3-1 3-1 1-3Z"/></svg>
           </div>
@@ -337,7 +337,7 @@
           <p><strong>Hum-to-Identify</strong>, Mood Blending &amp; <strong>Occasion Sync</strong> festival mixes.</p>
         </article>
 
-        <article class="bento-card surface-card reveal" style="--st:220ms" data-tilt="card">
+        <article class="bento-card surface-card reveal" style="--st:200ms" data-tilt="card">
           <div class="card-icon">
             <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           </div>
@@ -345,7 +345,7 @@
           <p>Switch in seconds — <strong>Spotify • YouTube • JioSaavn • Apple • M3U</strong>.</p>
         </article>
 
-        <article class="bento-card surface-card reveal" style="--st:275ms" data-tilt="card">
+        <article class="bento-card surface-card reveal" style="--st:250ms" data-tilt="card">
           <div class="card-icon">
             <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
           </div>
@@ -356,7 +356,7 @@
     </section>
 
     <!-- NATIVE SCROLL-SNAP INTERFACE GALLERY -->
-    <section class="section container" id="gallery">
+    <section class="section lazy-section container" id="gallery">
       <div class="section-head section-head-row reveal">
         <div>
           <span class="eyebrow">120Hz Native Compose</span>
@@ -374,27 +374,27 @@
 
       <div class="gallery-track reveal" id="galleryTrack">
         <figure class="shot-card">
-          <div class="shot-bezel"><img src="assets/images/screen-home-dark.webp" alt="Vibe Home Dark OLED" width="390" height="844" loading="lazy" decoding="async" /></div>
+          <div class="shot-bezel"><img src="assets/images/screen-home-dark.webp" alt="Vibe Home Dark OLED" width="450" height="1000" loading="lazy" decoding="async" /></div>
           <figcaption><strong>Home • Pure OLED</strong><span>Live charts &amp; Occasion Sync</span></figcaption>
         </figure>
         <figure class="shot-card">
-          <div class="shot-bezel"><img src="assets/images/screen-home-light.webp" alt="Vibe Home Pearl Light" width="390" height="844" loading="lazy" decoding="async" /></div>
+          <div class="shot-bezel"><img src="assets/images/screen-home-light.webp" alt="Vibe Home Pearl Light" width="450" height="1000" loading="lazy" decoding="async" /></div>
           <figcaption><strong>Home • Pearl Light</strong><span>Circular iris theme morph</span></figcaption>
         </figure>
         <figure class="shot-card">
-          <div class="shot-bezel"><img src="assets/images/screen-now-playing.webp" alt="Vibe Now Playing 36-bar spectrum" width="390" height="844" loading="lazy" decoding="async" /></div>
+          <div class="shot-bezel"><img src="assets/images/screen-now-playing.webp" alt="Vibe Now Playing 36-bar spectrum" width="450" height="1000" loading="lazy" decoding="async" /></div>
           <figcaption><strong>Now Playing</strong><span>36-bar live spectrum &amp; HQ badge</span></figcaption>
         </figure>
         <figure class="shot-card">
-          <div class="shot-bezel"><img src="assets/images/screen-lyrics.webp" alt="Vibe Liquid Glass Synced Lyrics" width="390" height="844" loading="lazy" decoding="async" /></div>
+          <div class="shot-bezel"><img src="assets/images/screen-lyrics.webp" alt="Vibe Liquid Glass Synced Lyrics" width="450" height="1000" loading="lazy" decoding="async" /></div>
           <figcaption><strong>Liquid Glass Lyrics</strong><span>Synced lines &amp; quote cards</span></figcaption>
         </figure>
         <figure class="shot-card">
-          <div class="shot-bezel"><img src="assets/images/screen-dsp.webp" alt="Vibe Spatial Atmos 3D and 5-Band EQ" width="390" height="844" loading="lazy" decoding="async" /></div>
+          <div class="shot-bezel"><img src="assets/images/screen-dsp.webp" alt="Vibe Spatial Atmos 3D and 5-Band EQ" width="450" height="1000" loading="lazy" decoding="async" /></div>
           <figcaption><strong>Studio Audio DSP</strong><span>Spatial Atmos 3D &amp; 5-Band EQ</span></figcaption>
         </figure>
         <figure class="shot-card">
-          <div class="shot-bezel"><img src="assets/images/screen-vibe-ai.webp" alt="Vibe AI Personal DJ" width="390" height="844" loading="lazy" decoding="async" /></div>
+          <div class="shot-bezel"><img src="assets/images/screen-vibe-ai.webp" alt="Vibe AI Personal DJ" width="450" height="1000" loading="lazy" decoding="async" /></div>
           <figcaption><strong>Vibe AI Studio</strong><span>Hum-to-ID &amp; Mood Blending</span></figcaption>
         </figure>
       </div>
@@ -402,9 +402,9 @@
       <div class="gallery-dots" id="galleryDots" role="tablist" aria-label="Interface slides"></div>
     </section>
 
-    <!-- OFFICIAL v1.5 DOWNLOAD & CHANGELOG -->
-    <section class="section container" id="download">
-      <div class="release-panel liquid-glass reveal">
+    <!-- OFFICIAL v1.5 DOWNLOAD & 3-APK ARCHITECTURE GRID -->
+    <section class="section lazy-section container" id="download">
+      <div class="release-panel surface-card reveal">
         <div class="release-top">
           <div class="release-brand">
             <img
@@ -417,25 +417,76 @@
               onerror="this.onerror=null;this.src='assets/icons/vibe-logo.svg';"
             />
             <div>
-              <span class="eyebrow">Official Release • Jan 1, 2027</span>
+              <span class="eyebrow">Official Release • Jan&nbsp;1,&nbsp;2027</span>
               <h2>Get Vibe <span class="text-gradient js-ver-short">v1.5</span></h2>
             </div>
           </div>
-          <a class="btn btn-primary btn-lg has-sheen js-apk-link" id="mainDownloadBtn" href="https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest">
+          <a class="btn btn-primary btn-lg has-sheen js-apk-link" id="mainDownloadBtn" href="https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5/app-universal-release.apk" download>
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 20h16"/>
             </svg>
-            <span>Download Official APK</span>
+            <span>Download Universal APK</span>
           </a>
         </div>
 
         <ul class="changelog-list" id="changelogList">
-          <li><strong>Vibe AI Occasion Sync</strong> — Curated festival &amp; special-day playlists with smart spam filtering.</li>
-          <li><strong>Zero-Buffer Playback</strong> — Dual-deck preloading, 512 MB smart cache &amp; single-flight API resilience.</li>
-          <li><strong>120Hz Liquid Glass UI</strong> — Silky Now Playing transitions &amp; live 36-bar spectrum visualizer.</li>
-          <li><strong>Studio Audio DSP</strong> — Free Spatial Atmos 3D, 5-Band EQ, Bass Boost, Crossfade &amp; A–B Loop.</li>
-          <li><strong>Seamless Auto-Restart</strong> — SHA-256 verified updates that relaunch Vibe automatically.</li>
+          <li><strong>Vibe AI Occasion Sync</strong> — Authentic curated playlists for festivals &amp; special days with smart spam filtering.</li>
+          <li><strong>Zero-Buffer Instant Playback</strong> — Dual-deck preloading, 512 MB smart cache &amp; single-flight API stability.</li>
+          <li><strong>120Hz Liquid Glass UI</strong> — Silky Now Playing transitions, zero bottom-bar glitch &amp; live 36-bar spectrum.</li>
+          <li><strong>Studio Audio DSP</strong> — Free Spatial Atmos 3D, 5-Band EQ, Bass Boost, Sound Check, Crossfade &amp; A–B Loop.</li>
+          <li><strong>Seamless Auto-Restart Updates</strong> — SHA-256 verified installs that relaunch Vibe automatically.</li>
         </ul>
+
+        <!-- 3 Verified Signed APK Variants -->
+        <div class="apk-grid" id="apkGrid" aria-label="Choose APK variant">
+          <article class="apk-card apk-card-primary" data-abi="universal">
+            <div class="apk-card-head">
+              <div>
+                <span class="apk-badge">Recommended</span>
+                <h3>Universal APK</h3>
+              </div>
+              <span class="apk-size" id="size-universal">13.41 MB</span>
+            </div>
+            <p class="apk-desc">Works on all Android 8.0+ phones &amp; tablets</p>
+            <div class="apk-card-actions">
+              <a class="btn btn-primary btn-sm apk-dl-btn" id="dl-universal" data-label="Universal" href="https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5/app-universal-release.apk" download>Download</a>
+              <button type="button" class="btn btn-glass btn-sm apk-sha-btn" id="sha-btn-universal" data-abi="universal">Copy SHA-256</button>
+            </div>
+            <code class="apk-sha-preview" id="sha-code-universal">b4b546abaa84…</code>
+          </article>
+
+          <article class="apk-card" data-abi="arm64-v8a">
+            <div class="apk-card-head">
+              <div>
+                <span class="apk-badge apk-badge-subtle">64-bit</span>
+                <h3>ARM64 (arm64-v8a)</h3>
+              </div>
+              <span class="apk-size" id="size-arm64-v8a">5.89 MB</span>
+            </div>
+            <p class="apk-desc">Modern 64-bit phones • Smaller download</p>
+            <div class="apk-card-actions">
+              <a class="btn btn-glass btn-sm apk-dl-btn" id="dl-arm64-v8a" data-label="ARM64" href="https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5/app-arm64-v8a-release.apk" download>Download</a>
+              <button type="button" class="btn btn-glass btn-sm apk-sha-btn" id="sha-btn-arm64-v8a" data-abi="arm64-v8a">Copy SHA-256</button>
+            </div>
+            <code class="apk-sha-preview" id="sha-code-arm64-v8a">6a49f29be59f…</code>
+          </article>
+
+          <article class="apk-card" data-abi="armeabi-v7a">
+            <div class="apk-card-head">
+              <div>
+                <span class="apk-badge apk-badge-subtle">32-bit</span>
+                <h3>ARM32 (armeabi-v7a)</h3>
+              </div>
+              <span class="apk-size" id="size-armeabi-v7a">4.93 MB</span>
+            </div>
+            <p class="apk-desc">Older 32-bit Android phones • Compact</p>
+            <div class="apk-card-actions">
+              <a class="btn btn-glass btn-sm apk-dl-btn" id="dl-armeabi-v7a" data-label="ARM32" href="https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5/app-armeabi-v7a-release.apk" download>Download</a>
+              <button type="button" class="btn btn-glass btn-sm apk-sha-btn" id="sha-btn-armeabi-v7a" data-abi="armeabi-v7a">Copy SHA-256</button>
+            </div>
+            <code class="apk-sha-preview" id="sha-code-armeabi-v7a">878edea8fcab…</code>
+          </article>
+        </div>
 
         <div class="install-steps">
           <div class="step-chip"><span>1</span> Download APK</div>
@@ -444,15 +495,15 @@
         </div>
 
         <div class="sha-bar">
-          <span class="sha-label">SHA-256</span>
-          <code class="sha-full" id="shaFullBox">Verified via Official GitHub Release</code>
+          <span class="sha-label">UNIVERSAL SHA-256</span>
+          <code class="sha-full" id="shaFullBox">b4b546abaa849584d129eec6fc03a97c752232496042efff5ea5cdb9c263d166</code>
           <button type="button" class="btn btn-glass btn-sm" id="copyShaFullBtn">Copy</button>
         </div>
       </div>
     </section>
 
     <!-- CONCISE SMOOTH FAQ -->
-    <section class="section container" id="faq">
+    <section class="section lazy-section container" id="faq">
       <div class="section-head reveal">
         <span class="eyebrow">Quick Answers</span>
         <h2>Everything you <span class="text-gradient">need to know.</span></h2>
@@ -477,10 +528,10 @@
 
         <div class="faq-item surface-card">
           <button type="button" class="faq-trigger" aria-expanded="false">
-            <span>How do future updates work?</span>
+            <span>Which APK variant should I download?</span>
             <span class="faq-plus" aria-hidden="true"></span>
           </button>
-          <div class="faq-body"><div><p>Vibe checks this release feed automatically, verifies the SHA-256 hash, installs cleanly, and <strong>auto-restarts</strong> into the newest build.</p></div></div>
+          <div class="faq-body"><div><p>Choose <strong>Universal APK</strong> if unsure — it works on every Android 8.0+ device. Modern 64-bit phones can pick <strong>ARM64</strong> for a smaller download, and older 32-bit phones can pick <strong>ARM32</strong>.</p></div></div>
         </div>
 
         <div class="faq-item surface-card">
@@ -494,8 +545,8 @@
     </section>
 
     <!-- SIGNATURE CREATOR SPOTLIGHT FOOTER (SUDEEP ANAND) -->
-    <footer class="footer container" id="creatorFooter">
-      <div class="creator-card liquid-glass has-sheen reveal">
+    <footer class="footer lazy-section container" id="creatorFooter">
+      <div class="creator-card surface-card has-sheen reveal">
         <div class="creator-overline">
           <span class="line-grad line-l" aria-hidden="true"></span>
           <span>CREATOR &amp; ARCHITECT</span>
@@ -542,9 +593,9 @@
     </footer>
   </main>
 
-  <!-- Floating Mobile Sticky Download Bar -->
+  <!-- Floating Mobile Sticky Download Bar (Portrait Only) -->
   <div class="mobile-sticky" id="mobileStickyBar" aria-hidden="true">
-    <a class="btn btn-primary has-sheen js-apk-link" href="https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest">
+    <a class="btn btn-primary has-sheen js-apk-link" href="https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5/app-universal-release.apk" download>
       <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 20h16"/>
       </svg>
@@ -552,9 +603,9 @@
     </a>
   </div>
 
-  <!-- Top-Floating Apple Dynamic Island Toast (Never Collides with Mobile Sticky Bar) -->
+  <!-- Top-Floating Apple Dynamic Island Toast -->
   <div class="vibe-toast" id="vibeToast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=2027f" defer></script>
+  <script src="app.js?v=2027g" defer></script>
 </body>
 </html>
