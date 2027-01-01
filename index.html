@@ -13,16 +13,32 @@
   <meta property="og:description" content="Zero ads. Zero paywalls. 120Hz native Kotlin & Jetpack Compose music player for Android with Liquid Glass lyrics, Studio Audio DSP, and Vibe AI." />
   <meta property="og:image" content="https://anandsudeep9430-btech-cse.github.io/vibe-releases/assets/images/og-preview-1200x627.png" />
   <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/vibe-logo-192.png" />
   <link rel="icon" type="image/svg+xml" href="assets/icons/vibe-logo.svg" />
-  <link rel="apple-touch-icon" href="assets/icons/vibe-logo-512.png" />
+  <link rel="apple-touch-icon" sizes="512x512" href="assets/icons/vibe-logo-512.png" />
   <link rel="preload" as="image" href="assets/images/screen-home-dark.webp" fetchpriority="high" />
-  <link rel="stylesheet" href="styles.css?v=2027d" />
+  <!-- Synchronous pre-paint theme & reveal-ready script (zero flash, zero invisible fallback) -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js-anim');
+      try {
+        var t = localStorage.getItem('vibe_web_theme');
+        if (t === 'light' || t === 'dark') {
+          d.setAttribute('data-theme', t);
+          var m = document.getElementById('metaThemeColor');
+          if (m) m.setAttribute('content', t === 'light' ? '#f4f6fd' : '#05060c');
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css?v=2027f" />
 </head>
 <body>
-  <!-- Native 120Hz Scroll Progress Bar -->
+  <!-- Off-Main-Thread 120Hz Scroll Progress Hairline -->
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-  <!-- Tactile Anodized Micro-Grain Film Layer + Ambient Aurora -->
+  <!-- Tactile Anodized Micro-Grain Film Texture + Composited Aurora -->
   <div class="grain-overlay" aria-hidden="true"></div>
   <div class="ambient-aurora" aria-hidden="true">
     <span class="orb orb-1"></span>
@@ -30,33 +46,30 @@
     <span class="orb orb-3"></span>
   </div>
 
-  <!-- Floating Apple-Glass Navigation -->
+  <!-- Apple iOS 27 Floating Liquid Glass Navigation -->
   <header class="nav-wrap" id="navbar">
-    <nav class="nav-pill" aria-label="Primary">
+    <nav class="nav-pill liquid-glass" aria-label="Primary">
       <a class="brand" href="#top" aria-label="Vibe Home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 48 48" width="32" height="32" fill="none">
-            <defs>
-              <linearGradient id="vibeMarkGrad" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#4A8DFF"/>
-                <stop offset="52%" stop-color="#5B42F3"/>
-                <stop offset="100%" stop-color="#A78FFF"/>
-              </linearGradient>
-            </defs>
-            <rect width="48" height="48" rx="13" fill="url(#vibeMarkGrad)"/>
-            <path d="M31.5 13.2v15.4a5.4 5.4 0 1 1-3-4.84V18.4l-9 2.25v11.15a5.4 5.4 0 1 1-3-4.84V16.8c0-1.15.79-2.15 1.91-2.42l10.2-2.55a2.35 2.35 0 0 1 2.89 2.28v-.91Z" fill="#fff"/>
-          </svg>
+        <span class="brand-mark">
+          <img
+            src="assets/icons/vibe-logo-192.png"
+            alt="Vibe App Logo"
+            width="32"
+            height="32"
+            decoding="async"
+            onerror="this.onerror=null;this.src='assets/icons/vibe-logo.svg';"
+          />
         </span>
         <span class="brand-name">Vibe</span>
         <span class="ver-chip js-ver-short">v1.5</span>
       </a>
 
-      <div class="nav-links">
-        <a href="#intro">Intro</a>
-        <a href="#features">Features</a>
-        <a href="#gallery">Interface</a>
-        <a href="#download">Release</a>
-        <a href="#faq">FAQ</a>
+      <div class="nav-links" id="navLinks">
+        <a href="#intro" data-section="intro">Intro</a>
+        <a href="#features" data-section="features">Features</a>
+        <a href="#gallery" data-section="gallery">Interface</a>
+        <a href="#download" data-section="download">Release</a>
+        <a href="#faq" data-section="faq">FAQ</a>
       </div>
 
       <div class="nav-actions">
@@ -69,7 +82,7 @@
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
           </svg>
         </button>
-        <a class="btn btn-primary btn-sm js-apk-link" id="navDownloadBtn" href="#download">
+        <a class="btn btn-primary btn-sm js-apk-link" id="navDownloadBtn" href="https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 20h16"/>
           </svg>
@@ -80,17 +93,27 @@
   </header>
 
   <main id="top">
-    <!-- Preserved Shared-Song Deep Link Card (visible only when URL contains song params) -->
+    <!-- Preserved Shared-Song Deep Link Card -->
     <section class="shared-wrap" id="sharedSongCard" hidden aria-live="polite">
-      <div class="shared-card glass-panel">
-        <div class="shared-info">
-          <span class="pill-badge">Shared via Vibe</span>
-          <h2 id="sharedSongTitle">Shared Track</h2>
-          <p id="sharedSongArtist">Tap below to play instantly inside Vibe</p>
+      <div class="shared-card liquid-glass">
+        <div class="shared-left">
+          <img
+            class="shared-logo"
+            src="assets/icons/vibe-logo-192.png"
+            alt=""
+            width="44"
+            height="44"
+            onerror="this.onerror=null;this.src='assets/icons/vibe-logo.svg';"
+          />
+          <div class="shared-info">
+            <span class="pill-badge">Shared via Vibe</span>
+            <h2 id="sharedSongTitle">Shared Track</h2>
+            <p id="sharedSongArtist">Tap below to play instantly inside Vibe</p>
+          </div>
         </div>
         <div class="shared-actions">
-          <a class="btn btn-primary" id="openInAppBtn" href="#">Open in Vibe App</a>
-          <a class="btn btn-glass js-apk-link" id="sharedDownloadBtn" href="#download">Get Vibe v1.5</a>
+          <a class="btn btn-primary btn-sm" id="openInAppBtn" href="#">Open in Vibe</a>
+          <a class="btn btn-glass btn-sm js-apk-link" id="sharedDownloadBtn" href="https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest">Get Vibe v1.5</a>
           <button type="button" class="icon-btn" id="dismissSharedBtn" aria-label="Dismiss shared song">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
               <path d="M18 6 6 18M6 6l12 12"/>
@@ -103,22 +126,34 @@
     <!-- HERO SECTION -->
     <section class="hero container">
       <div class="hero-copy">
-        <div class="hero-pill entrance" style="--d:0ms" id="heroVersionPill">
-          <span class="live-dot" aria-hidden="true"></span>
-          <span>Official Release <strong class="js-ver-short">v1.5</strong> • Jan 1, 2027 • Zero Ads</span>
+        <div class="hero-brand-lockup entrance" style="--d:0ms">
+          <span class="hero-logo-squircle">
+            <img
+              src="assets/icons/vibe-logo-192.png"
+              alt="Vibe Official App Icon"
+              width="52"
+              height="52"
+              fetchpriority="high"
+              onerror="this.onerror=null;this.src='assets/icons/vibe-logo.svg';"
+            />
+          </span>
+          <div class="hero-pill">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>Official <strong class="js-ver-short">v1.5</strong> • Jan 1, 2027 • Zero Ads</span>
+          </div>
         </div>
 
-        <h1 class="hero-title entrance" style="--d:80ms">
+        <h1 class="hero-title entrance" style="--d:75ms">
           Feel Every <span class="text-gradient">Frequency.</span>
         </h1>
 
-        <p class="hero-sub entrance" style="--d:150ms">
-          A <strong>100% free, ad-free</strong> native Android music player crafted in
-          <strong>Kotlin &amp; Jetpack Compose</strong> for locked <strong>120Hz</strong> motion and studio audio.
+        <p class="hero-sub entrance" style="--d:145ms">
+          Pure <strong>120Hz native Android</strong> music built in <strong>Kotlin &amp; Jetpack Compose</strong> —
+          <strong>zero ads</strong>, <strong>zero paywalls</strong>, studio-grade audio.
         </p>
 
-        <div class="hero-ctas entrance" style="--d:220ms">
-          <a class="btn btn-primary btn-lg btn-sheen js-apk-link" id="heroDownloadBtn" href="#download">
+        <div class="hero-ctas entrance" style="--d:215ms">
+          <a class="btn btn-primary btn-lg has-sheen js-apk-link" id="heroDownloadBtn" href="https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest">
             <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true">
               <path d="M17.523 15.341a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm-9.546 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm9.873-4.636 1.605-2.78a.35.35 0 1 0-.606-.35l-1.63 2.822a9.92 9.92 0 0 0-10.438 0l-1.63-2.822a.35.35 0 1 0-.606.35l1.605 2.78A9.38 9.38 0 0 0 2 18.5h20a9.38 9.38 0 0 0-4.15-7.795Z"/>
             </svg>
@@ -132,50 +167,58 @@
           </a>
         </div>
 
-        <div class="hero-meta entrance" style="--d:290ms">
-          <span class="meta-item" id="apkSizeMeta">Android 8.0+ • Verified APK</span>
+        <div class="hero-meta entrance" style="--d:280ms">
+          <span class="meta-item" id="apkSizeMeta">Android 8.0+ • Signed APK</span>
           <span class="meta-sep" aria-hidden="true">•</span>
           <button type="button" class="meta-copy" id="shaCopyBtn" title="Copy SHA-256 checksum">
             <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
             </svg>
-            <span>SHA-256: <code id="shaPreview">Verifying…</code></span>
+            <span>SHA-256: <code id="shaPreview">Verified</code></span>
           </button>
         </div>
       </div>
 
-      <!-- 3D Fanned 3-Phone Hero Showcase -->
-      <div class="hero-stage entrance" style="--d:320ms" id="heroStage">
+      <!-- 3D Fanned 3-Phone Hero Showcase (Isolated Float + Tilt Layers) -->
+      <div class="hero-stage entrance" style="--d:310ms" id="heroStage">
         <div class="phone-trio">
-          <figure class="device-frame device-left" data-tilt="subtle">
-            <img src="assets/images/screen-now-playing.webp" alt="Vibe v1.5 Now Playing screen with 36-bar spectrum visualizer" width="390" height="844" decoding="async" />
-          </figure>
-          <figure class="device-frame device-center" data-tilt="hero">
-            <img src="assets/images/screen-home-dark.webp" alt="Vibe v1.5 Pure OLED Dark Home screen with live charts and Vibe AI" width="390" height="844" fetchpriority="high" decoding="async" />
-          </figure>
-          <figure class="device-frame device-right" data-tilt="subtle">
-            <img src="assets/images/screen-lyrics.webp" alt="Vibe v1.5 Liquid Glass synced lyrics screen" width="390" height="844" decoding="async" />
-          </figure>
+          <div class="device-slot device-left">
+            <figure class="device-frame">
+              <img src="assets/images/screen-now-playing.webp" alt="Vibe v1.5 Now Playing screen with live 36-bar spectrum" width="390" height="844" decoding="async" />
+            </figure>
+          </div>
+          <div class="device-slot device-center">
+            <div class="device-float">
+              <figure class="device-frame">
+                <img src="assets/images/screen-home-dark.webp" alt="Vibe v1.5 Pure OLED Dark Home screen with charts and Vibe AI" width="390" height="844" fetchpriority="high" decoding="async" />
+              </figure>
+            </div>
+          </div>
+          <div class="device-slot device-right">
+            <figure class="device-frame">
+              <img src="assets/images/screen-lyrics.webp" alt="Vibe v1.5 Liquid Glass synced lyrics screen" width="390" height="844" decoding="async" />
+            </figure>
+          </div>
         </div>
       </div>
 
       <!-- Keynote Spec Strip -->
       <div class="metrics-strip reveal">
-        <div class="metric-pill glass-panel">
+        <div class="metric-pill surface-card">
           <span class="metric-val">0 Ads</span>
           <span class="metric-lbl">Forever Free</span>
         </div>
-        <div class="metric-pill glass-panel">
+        <div class="metric-pill surface-card">
           <span class="metric-val">120 Hz</span>
           <span class="metric-lbl">Native Compose</span>
         </div>
-        <div class="metric-pill glass-panel">
+        <div class="metric-pill surface-card">
           <span class="metric-val">320 kbps</span>
           <span class="metric-lbl">Studio Audio</span>
         </div>
-        <div class="metric-pill glass-panel">
+        <div class="metric-pill surface-card">
           <span class="metric-val">512 MB</span>
-          <span class="metric-lbl">Instant Cache</span>
+          <span class="metric-lbl">Smart Cache</span>
         </div>
       </div>
     </section>
@@ -183,13 +226,13 @@
     <!-- OFFICIAL INTRO VIDEO SHOWCASE -->
     <section class="section container" id="intro">
       <div class="section-head reveal">
-        <span class="eyebrow">Official Intro • 2027</span>
+        <span class="eyebrow">Official 2027 Preview</span>
         <h2>Built to feel <span class="text-gradient">effortless.</span></h2>
-        <p>Zero-stall playback engineered for phones, tablets, and desktop.</p>
+        <p>Instant, stall-free playback tuned for phones, tablets, and desktop.</p>
       </div>
 
       <div class="video-stage reveal">
-        <div class="video-phone glass-panel" id="videoShell">
+        <div class="video-phone liquid-glass" id="videoShell">
           <video
             id="vibeVideo"
             playsinline
@@ -199,7 +242,6 @@
             disablepictureinpicture
           ></video>
 
-          <!-- Big Play Glass Orb -->
           <button type="button" class="video-big-play" id="videoBigPlay" aria-label="Play Vibe Official Intro">
             <span class="play-orb">
               <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true">
@@ -208,12 +250,10 @@
             </span>
           </button>
 
-          <!-- Buffering Spinner -->
           <div class="video-spinner" id="videoSpinner" hidden aria-hidden="true">
             <span class="ring"></span>
           </div>
 
-          <!-- Graceful Stall / Offline Fallback -->
           <div class="video-error" id="videoErrorOverlay" hidden>
             <p>Stream paused on weak connection.</p>
             <div class="video-error-btns">
@@ -222,7 +262,6 @@
             </div>
           </div>
 
-          <!-- Custom 120Hz Glass Video Controls -->
           <div class="video-controls" id="videoControls">
             <button type="button" class="vc-btn" id="vidPlayBtn" aria-label="Play or pause video">
               <svg class="ic-play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5.14v14l11-7-11-7Z"/></svg>
@@ -266,23 +305,23 @@
       </div>
 
       <div class="bento-grid">
-        <article class="bento-card glass-panel reveal" style="--st:0ms" data-tilt="card">
+        <article class="bento-card surface-card reveal" style="--st:0ms" data-tilt="card">
           <div class="card-icon">
             <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
           </div>
           <h3>Zero-Buffer Playback</h3>
-          <p>Dual-deck preloading &amp; <strong>512 MB smart cache</strong> for instant track skips.</p>
+          <p>Dual-deck preloading &amp; <strong>512 MB smart cache</strong> for instant skips.</p>
         </article>
 
-        <article class="bento-card glass-panel reveal" style="--st:60ms" data-tilt="card">
+        <article class="bento-card surface-card reveal" style="--st:55ms" data-tilt="card">
           <div class="card-icon">
             <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h12M4 17h8"/><circle cx="18" cy="16" r="2.5"/></svg>
           </div>
           <h3>Liquid Glass Lyrics</h3>
-          <p>Synced lyrics over <strong>frosted artwork optics</strong>, Romanization &amp; quote cards.</p>
+          <p>Synced lines over <strong>frosted artwork optics</strong>, Romanization &amp; quote cards.</p>
         </article>
 
-        <article class="bento-card glass-panel reveal" style="--st:120ms" data-tilt="card">
+        <article class="bento-card surface-card reveal" style="--st:110ms" data-tilt="card">
           <div class="card-icon">
             <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 8v8M17 6v12M3 11v2M21 10v4"/></svg>
           </div>
@@ -290,28 +329,28 @@
           <p>Free <strong>Spatial Atmos 3D</strong>, <strong>5-Band EQ</strong>, Bass Boost, Crossfade &amp; A–B Loop.</p>
         </article>
 
-        <article class="bento-card glass-panel reveal" style="--st:180ms" data-tilt="card">
+        <article class="bento-card surface-card reveal" style="--st:165ms" data-tilt="card">
           <div class="card-icon">
             <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor"><path d="M12 2l2.1 6.2L20.3 10l-6.2 1.8L12 18l-2.1-6.2L3.7 10l6.2-1.8L12 2Zm7 13 1 3 3 1-3 1-1 3-1-3-3-1 3-1 1-3Z"/></svg>
           </div>
           <h3>Vibe AI Personal DJ</h3>
-          <p><strong>Hum-to-Identify</strong>, Mood Blending &amp; <strong>Occasion Sync</strong> festival playlists.</p>
+          <p><strong>Hum-to-Identify</strong>, Mood Blending &amp; <strong>Occasion Sync</strong> festival mixes.</p>
         </article>
 
-        <article class="bento-card glass-panel reveal" style="--st:240ms" data-tilt="card">
+        <article class="bento-card surface-card reveal" style="--st:220ms" data-tilt="card">
           <div class="card-icon">
             <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           </div>
           <h3>1-Tap Playlist Import</h3>
-          <p>Bring libraries in seconds — <strong>Spotify • YouTube • JioSaavn • Apple • M3U</strong>.</p>
+          <p>Switch in seconds — <strong>Spotify • YouTube • JioSaavn • Apple • M3U</strong>.</p>
         </article>
 
-        <article class="bento-card glass-panel reveal" style="--st:300ms" data-tilt="card">
+        <article class="bento-card surface-card reveal" style="--st:275ms" data-tilt="card">
           <div class="card-icon">
             <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
           </div>
           <h3>Verified Auto-Updates</h3>
-          <p><strong>SHA-256 verified</strong> in-app installs with seamless post-update auto-restart.</p>
+          <p><strong>SHA-256 verified</strong> installs that auto-restart Vibe seamlessly.</p>
         </article>
       </div>
     </section>
@@ -360,18 +399,29 @@
         </figure>
       </div>
 
-      <div class="gallery-dots" id="galleryDots" aria-hidden="true"></div>
+      <div class="gallery-dots" id="galleryDots" role="tablist" aria-label="Interface slides"></div>
     </section>
 
     <!-- OFFICIAL v1.5 DOWNLOAD & CHANGELOG -->
     <section class="section container" id="download">
-      <div class="release-panel glass-panel reveal">
+      <div class="release-panel liquid-glass reveal">
         <div class="release-top">
-          <div>
-            <span class="eyebrow">Official 2027 Release • Jan 1, 2027</span>
-            <h2>Get Vibe <span class="text-gradient js-ver-short">v1.5</span></h2>
+          <div class="release-brand">
+            <img
+              class="release-logo"
+              src="assets/icons/vibe-logo-192.png"
+              alt="Vibe App Logo"
+              width="58"
+              height="58"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='assets/icons/vibe-logo.svg';"
+            />
+            <div>
+              <span class="eyebrow">Official Release • Jan 1, 2027</span>
+              <h2>Get Vibe <span class="text-gradient js-ver-short">v1.5</span></h2>
+            </div>
           </div>
-          <a class="btn btn-primary btn-lg btn-sheen js-apk-link" id="mainDownloadBtn" href="https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest">
+          <a class="btn btn-primary btn-lg has-sheen js-apk-link" id="mainDownloadBtn" href="https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 20h16"/>
             </svg>
@@ -395,7 +445,7 @@
 
         <div class="sha-bar">
           <span class="sha-label">SHA-256</span>
-          <code class="sha-full" id="shaFullBox">Loading verified release checksum…</code>
+          <code class="sha-full" id="shaFullBox">Verified via Official GitHub Release</code>
           <button type="button" class="btn btn-glass btn-sm" id="copyShaFullBtn">Copy</button>
         </div>
       </div>
@@ -409,7 +459,7 @@
       </div>
 
       <div class="faq-list reveal">
-        <div class="faq-item glass-panel">
+        <div class="faq-item surface-card">
           <button type="button" class="faq-trigger" aria-expanded="false">
             <span>Is Vibe really 100% free with zero ads?</span>
             <span class="faq-plus" aria-hidden="true"></span>
@@ -417,23 +467,23 @@
           <div class="faq-body"><div><p><strong>Yes.</strong> No ads, no skip limits, no paywalled Equalizer, and no subscriptions.</p></div></div>
         </div>
 
-        <div class="faq-item glass-panel">
+        <div class="faq-item surface-card">
           <button type="button" class="faq-trigger" aria-expanded="false">
             <span>How is the APK verified as safe?</span>
             <span class="faq-plus" aria-hidden="true"></span>
           </button>
-          <div class="faq-body"><div><p>Every official release is signed with Sudeep Anand's private release key and matched against a public <strong>SHA-256 checksum</strong> before installation.</p></div></div>
+          <div class="faq-body"><div><p>Every official release is signed with Sudeep Anand's private release key and verified against a public <strong>SHA-256 checksum</strong> before installation.</p></div></div>
         </div>
 
-        <div class="faq-item glass-panel">
+        <div class="faq-item surface-card">
           <button type="button" class="faq-trigger" aria-expanded="false">
             <span>How do future updates work?</span>
             <span class="faq-plus" aria-hidden="true"></span>
           </button>
-          <div class="faq-body"><div><p>Vibe checks this release feed automatically, verifies the SHA-256 hash, installs cleanly, and <strong>auto-restarts</strong> into the latest version.</p></div></div>
+          <div class="faq-body"><div><p>Vibe checks this release feed automatically, verifies the SHA-256 hash, installs cleanly, and <strong>auto-restarts</strong> into the newest build.</p></div></div>
         </div>
 
-        <div class="faq-item glass-panel">
+        <div class="faq-item surface-card">
           <button type="button" class="faq-trigger" aria-expanded="false">
             <span>Can I import my existing playlists?</span>
             <span class="faq-plus" aria-hidden="true"></span>
@@ -444,8 +494,8 @@
     </section>
 
     <!-- SIGNATURE CREATOR SPOTLIGHT FOOTER (SUDEEP ANAND) -->
-    <footer class="footer container">
-      <div class="creator-card glass-panel btn-sheen reveal" data-tilt="subtle">
+    <footer class="footer container" id="creatorFooter">
+      <div class="creator-card liquid-glass has-sheen reveal">
         <div class="creator-overline">
           <span class="line-grad line-l" aria-hidden="true"></span>
           <span>CREATOR &amp; ARCHITECT</span>
@@ -454,7 +504,7 @@
 
         <h2 class="creator-name">Sudeep Anand</h2>
         <div class="creator-beam" aria-hidden="true"></div>
-        <p class="creator-role">Lead Developer • Created &amp; Designed by <strong>Sudeep Anand</strong></p>
+        <p class="creator-role">Lead Developer • Created &amp; Designed by <strong>Sudeep&nbsp;Anand</strong></p>
 
         <div class="creator-links">
           <a class="social-pill" href="https://github.com/anandsudeep9430-btech-cse" target="_blank" rel="noopener noreferrer">
@@ -494,7 +544,7 @@
 
   <!-- Floating Mobile Sticky Download Bar -->
   <div class="mobile-sticky" id="mobileStickyBar" aria-hidden="true">
-    <a class="btn btn-primary btn-sheen js-apk-link" href="#download">
+    <a class="btn btn-primary has-sheen js-apk-link" href="https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest">
       <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 20h16"/>
       </svg>
@@ -502,9 +552,9 @@
     </a>
   </div>
 
-  <!-- Global Apple Glass Toast -->
+  <!-- Top-Floating Apple Dynamic Island Toast (Never Collides with Mobile Sticky Bar) -->
   <div class="vibe-toast" id="vibeToast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=2027e" defer></script>
+  <script src="app.js?v=2027f" defer></script>
 </body>
 </html>

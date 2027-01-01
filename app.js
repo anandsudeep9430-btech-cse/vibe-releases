@@ -8,7 +8,7 @@
   let currentSha256 = '';
   let toastTimer = null;
 
-  /* ---------------- Global Apple Glass Toast ---------------- */
+  /* ---------------- Dynamic-Island Top Toast ---------------- */
   function showToast(msg) {
     const el = document.getElementById('vibeToast');
     if (!el || !msg) return;
@@ -26,7 +26,7 @@
         showToast(successMsg);
         return true;
       }
-    } catch (_) { /* fall through */ }
+    } catch (_) { /* fallback below */ }
     try {
       const ta = document.createElement('textarea');
       ta.value = text;
@@ -43,11 +43,12 @@
     }
   }
 
-  /* ---------------- Circular Iris Theme Toggle ---------------- */
+  /* ---------------- Circular Iris Theme Toggle (Double-Click Safe) ---------------- */
   function initTheme() {
     const root = document.documentElement;
     const metaTheme = document.getElementById('metaThemeColor');
     const toggle = document.getElementById('themeToggle');
+    let isTransitioning = false;
 
     function applyTheme(mode) {
       root.setAttribute('data-theme', mode);
@@ -55,38 +56,44 @@
       try { localStorage.setItem('vibe_web_theme', mode); } catch (_) {}
     }
 
-    try {
-      const saved = localStorage.getItem('vibe_web_theme');
-      if (saved === 'light' || saved === 'dark') applyTheme(saved);
-    } catch (_) {}
-
     if (!toggle) return;
     toggle.addEventListener('click', (e) => {
+      if (isTransitioning) return;
       const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
       if (!document.startViewTransition || prefersReducedMotion) {
         applyTheme(next);
         return;
       }
+      isTransitioning = true;
       const rect = toggle.getBoundingClientRect();
       const x = e.clientX || rect.left + rect.width / 2;
       const y = e.clientY || rect.top + rect.height / 2;
       const maxR = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
 
-      const vt = document.startViewTransition(() => applyTheme(next));
-      vt.ready.then(() => {
-        document.documentElement.animate(
-          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${maxR}px at ${x}px ${y}px)`] },
-          { duration: 460, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', pseudoElement: '::view-transition-new(root)' }
-        );
-      }).catch(() => {});
+      try {
+        const vt = document.startViewTransition(() => applyTheme(next));
+        vt.ready.then(() => {
+          document.documentElement.animate(
+            { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${maxR}px at ${x}px ${y}px)`] },
+            { duration: 460, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', pseudoElement: '::view-transition-new(root)' }
+          );
+        }).catch(() => {});
+        vt.finished.finally(() => { isTransitioning = false; });
+      } catch (_) {
+        applyTheme(next);
+        isTransitioning = false;
+      }
     });
   }
 
-  /* ---------------- Scroll Progress, Nav & Mobile Sticky Bar ---------------- */
+  /* ---------------- Scroll Chrome, Active Nav Spy & Smart Mobile Sticky Bar ---------------- */
   function initScrollChrome() {
     const navbar = document.getElementById('navbar');
     const stickyBar = document.getElementById('mobileStickyBar');
     const heroBtn = document.getElementById('heroDownloadBtn');
+    const downloadSec = document.getElementById('download');
+    const footerEl = document.getElementById('creatorFooter');
+    const navAnchors = Array.from(document.querySelectorAll('#navLinks a[data-section]'));
     const nativeTimeline = CSS.supports && CSS.supports('animation-timeline: scroll()');
     let ticking = false;
 
@@ -96,6 +103,10 @@
       requestAnimationFrame(() => {
         const y = window.scrollY || 0;
         if (navbar) navbar.classList.toggle('scrolled', y > 24);
+        const introEl = document.getElementById('intro');
+        if (introEl && y < introEl.offsetTop - window.innerHeight * 0.45) {
+          navAnchors.forEach((a) => a.classList.remove('active'));
+        }
         if (!nativeTimeline) {
           const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
           document.documentElement.style.setProperty('--scroll-p', Math.min(1, Math.max(0, y / max)).toFixed(4));
@@ -106,13 +117,34 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
-    if (stickyBar && heroBtn && 'IntersectionObserver' in window) {
-      const io = new IntersectionObserver((entries) => {
-        const heroVisible = entries[0]?.isIntersecting;
-        stickyBar.classList.toggle('visible', !heroVisible);
-        stickyBar.setAttribute('aria-hidden', heroVisible ? 'true' : 'false');
-      }, { threshold: 0.1 });
-      io.observe(heroBtn);
+    if ('IntersectionObserver' in window) {
+      const sectionIds = navAnchors.map((a) => a.getAttribute('data-section'));
+      const spyIo = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            navAnchors.forEach((a) => a.classList.toggle('active', a.getAttribute('data-section') === id));
+          }
+        });
+      }, { rootMargin: '-35% 0px -55% 0px', threshold: 0.01 });
+      sectionIds.forEach((id) => {
+        const sec = id && document.getElementById(id);
+        if (sec) spyIo.observe(sec);
+      });
+
+      if (stickyBar && heroBtn) {
+        const visibleSet = new Set();
+        const stickyIo = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) visibleSet.add(entry.target);
+            else visibleSet.delete(entry.target);
+          });
+          const show = visibleSet.size === 0;
+          stickyBar.classList.toggle('visible', show);
+          stickyBar.setAttribute('aria-hidden', show ? 'false' : 'true');
+        }, { threshold: 0.08 });
+        [heroBtn, downloadSec, footerEl].filter(Boolean).forEach((el) => stickyIo.observe(el));
+      }
     }
   }
 
@@ -131,22 +163,20 @@
           io.unobserve(entry.target);
         }
       });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
-
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
     targets.forEach((el) => io.observe(el));
 
-    // Safety fallback so nothing ever stays hidden
     setTimeout(() => {
       targets.forEach((el) => {
-        if (el.getBoundingClientRect().top < window.innerHeight * 1.1) el.classList.add('in');
+        if (el.getBoundingClientRect().top < window.innerHeight * 1.15) el.classList.add('in');
       });
-    }, 950);
+    }, 900);
   }
 
   /* ---------------- Desktop 3D Specular Tilt & Spotlight ---------------- */
   function initDesktop3D() {
     if (!supportsFineHover || prefersReducedMotion) return;
-    const panels = document.querySelectorAll('.glass-panel, [data-tilt]');
+    const panels = document.querySelectorAll('.surface-card, .liquid-glass, [data-tilt]');
     panels.forEach((el) => {
       let rafId = 0;
       const tiltMode = el.getAttribute('data-tilt');
@@ -160,9 +190,9 @@
           el.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
           el.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
           if (tiltMode === 'card') {
-            const rx = ((0.5 - py) * 7).toFixed(2);
-            const ry = ((px - 0.5) * 7).toFixed(2);
-            el.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-2px)`;
+            const rx = ((0.5 - py) * 6.5).toFixed(2);
+            const ry = ((px - 0.5) * 6.5).toFixed(2);
+            el.style.transform = `perspective(950px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-2px)`;
           }
         });
       });
@@ -266,12 +296,9 @@
         try {
           await video.play();
         } catch (_) {
-          // Mobile autoplay fallback: retry muted cleanly
           video.muted = true;
           syncIcons();
-          video.play().catch(() => {
-            if (errOverlay) errOverlay.hidden = false;
-          });
+          video.play().catch(() => { if (errOverlay) errOverlay.hidden = false; });
         }
       } else {
         video.pause();
@@ -309,13 +336,19 @@
       }, { once: true });
     });
 
+    function seekToFraction(frac) {
+      if (!video.duration) return;
+      const c = Math.min(1, Math.max(0, frac));
+      video.currentTime = c * video.duration;
+      if (playBar) playBar.style.width = `${(c * 100).toFixed(2)}%`;
+      if (scrubber) scrubber.setAttribute('aria-valuenow', String(Math.round(c * 100)));
+      if (timeEl) timeEl.textContent = fmt(video.currentTime);
+    }
+
     function seekFromEvent(e) {
       if (!scrubber || !video.duration) return;
       const r = scrubber.getBoundingClientRect();
-      const frac = Math.min(1, Math.max(0, (e.clientX - r.left) / Math.max(1, r.width)));
-      video.currentTime = frac * video.duration;
-      if (playBar) playBar.style.width = `${(frac * 100).toFixed(2)}%`;
-      if (timeEl) timeEl.textContent = fmt(video.currentTime);
+      seekToFraction((e.clientX - r.left) / Math.max(1, r.width));
     }
 
     scrubber?.addEventListener('pointerdown', (e) => {
@@ -323,11 +356,17 @@
       scrubber.setPointerCapture?.(e.pointerId);
       seekFromEvent(e);
     });
-    scrubber?.addEventListener('pointermove', (e) => {
-      if (isScrubbing) seekFromEvent(e);
-    });
+    scrubber?.addEventListener('pointermove', (e) => { if (isScrubbing) seekFromEvent(e); });
     scrubber?.addEventListener('pointerup', () => { isScrubbing = false; });
     scrubber?.addEventListener('pointercancel', () => { isScrubbing = false; });
+    scrubber?.addEventListener('keydown', (e) => {
+      if (!video.duration) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); seekToFraction((video.currentTime + 5) / video.duration); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); seekToFraction((video.currentTime - 5) / video.duration); }
+      else if (e.key === 'Home') { e.preventDefault(); seekToFraction(0); }
+      else if (e.key === 'End') { e.preventDefault(); seekToFraction(1); }
+      else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); togglePlay(); }
+    });
 
     video.addEventListener('play', syncIcons);
     video.addEventListener('pause', () => { clearStall(); syncIcons(); });
@@ -359,7 +398,6 @@
       bufBar.style.width = `${Math.min(100, (end / video.duration) * 100).toFixed(2)}%`;
     });
 
-    // Auto-pause when scrolled out of viewport
     if ('IntersectionObserver' in window) {
       const vio = new IntersectionObserver((entries) => {
         if (!entries[0]?.isIntersecting && !video.paused) video.pause();
@@ -370,7 +408,7 @@
     syncIcons();
   }
 
-  /* ---------------- Native Scroll-Snap Gallery ---------------- */
+  /* ---------------- Interactive Scroll-Snap Gallery ---------------- */
   function initGallery() {
     const track = document.getElementById('galleryTrack');
     const prev = document.getElementById('galleryPrev');
@@ -381,10 +419,24 @@
     const cards = Array.from(track.querySelectorAll('.shot-card'));
     if (!cards.length) return;
 
+    const dots = [];
     if (dotsWrap) {
-      dotsWrap.innerHTML = cards.map((_, i) => `<span class="g-dot${i === 0 ? ' active' : ''}"></span>`).join('');
+      dotsWrap.innerHTML = '';
+      cards.forEach((card, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `g-dot${i === 0 ? ' active' : ''}`;
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+        btn.setAttribute('aria-label', `Show screenshot ${i + 1}`);
+        btn.addEventListener('click', () => {
+          const targetLeft = card.offsetLeft - (track.clientWidth - card.offsetWidth) / 2;
+          track.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+        });
+        dotsWrap.appendChild(btn);
+        dots.push(btn);
+      });
     }
-    const dots = dotsWrap ? Array.from(dotsWrap.querySelectorAll('.g-dot')) : [];
 
     function updateActiveDot() {
       const center = track.scrollLeft + track.clientWidth / 2;
@@ -394,7 +446,11 @@
         const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - center);
         if (d < bestDist) { bestDist = d; best = i; }
       });
-      dots.forEach((dot, i) => dot.classList.toggle('active', i === best));
+      dots.forEach((dot, i) => {
+        const active = i === best;
+        dot.classList.toggle('active', active);
+        dot.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
     }
 
     let scrollRaf = 0;
@@ -527,11 +583,7 @@
 
     if (titleEl) titleEl.textContent = title || 'Shared Track';
     if (artistEl) artistEl.textContent = artist ? `${artist} • Play instantly in Vibe` : 'Play instantly inside Vibe';
-
-    const deepQuery = params.toString();
-    if (openBtn) {
-      openBtn.href = `vibe://play?${deepQuery}`;
-    }
+    if (openBtn) openBtn.href = `vibe://play?${params.toString()}`;
     card.hidden = false;
     dismissBtn?.addEventListener('click', () => { card.hidden = true; });
   }
@@ -539,7 +591,7 @@
   /* ---------------- Copy Actions (SHA-256 & Creator Email) ---------------- */
   function initCopyButtons() {
     const copySha = () => {
-      if (!currentSha256) return showToast('Checksum loads from official release feed');
+      if (!currentSha256) return showToast('SHA-256 is verified on GitHub Releases');
       copyText(currentSha256, 'SHA-256 checksum copied');
     };
     document.getElementById('shaCopyBtn')?.addEventListener('click', copySha);
