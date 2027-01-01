@@ -32,7 +32,7 @@
       } catch (_) {}
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=2027h" />
+  <link rel="stylesheet" href="styles.css?v=2027i" />
 </head>
 <body>
   <!-- Off-Main-Thread 120Hz Scroll Progress Hairline -->
@@ -488,10 +488,55 @@
           </article>
         </div>
 
-        <div class="install-steps">
-          <div class="step-chip"><span>1</span> Download APK</div>
-          <div class="step-chip"><span>2</span> Allow Install</div>
-          <div class="step-chip"><span>3</span> Press Play</div>
+        <!-- Safe 3-Step Direct Install Guide -->
+        <div class="install-guide" aria-label="How to install Vibe v1.5 safely">
+          <div class="install-guide-head">
+            <span class="trust-badge">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+              <span>Signed &amp; SHA-256 Verified</span>
+            </span>
+            <span class="install-guide-note">Takes ~15 seconds • Zero ads</span>
+          </div>
+
+          <ol class="install-cards">
+            <li class="install-card">
+              <span class="step-num" aria-hidden="true">1</span>
+              <div>
+                <strong>Tap &ldquo;Download anyway&rdquo;</strong>
+                <p>Chrome shows <em>&ldquo;File might be harmful&rdquo;</em> for <strong>every</strong> Android APK downloaded outside the Play Store.</p>
+              </div>
+            </li>
+
+            <li class="install-card">
+              <span class="step-num" aria-hidden="true">2</span>
+              <div>
+                <strong>Allow browser installs</strong>
+                <p>Open the downloaded APK and toggle <strong>Allow from this source</strong> once if Android prompts you.</p>
+              </div>
+            </li>
+
+            <li class="install-card">
+              <span class="step-num" aria-hidden="true">3</span>
+              <div>
+                <strong>Install &amp; press play</strong>
+                <p>If <strong>Play Protect</strong> asks to scan, tap <strong>Scan app</strong> — Vibe is 100% clean, ad-free, and release-signed.</p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="chrome-trust-note" role="note">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 16v-4m0-4h.01"/>
+            </svg>
+            <p>
+              <strong>Why does Chrome warn on APKs?</strong> It is a standard Android Chrome notice shown for all direct website downloads.
+              Every official Vibe <span class="js-ver-short">v1.5</span> file is signed with Sudeep Anand&rsquo;s private release key and matches the public <strong>SHA-256</strong> below.
+            </p>
+          </div>
         </div>
 
         <div class="sha-bar">
@@ -520,10 +565,17 @@
 
         <div class="faq-item surface-card">
           <button type="button" class="faq-trigger" aria-expanded="false">
-            <span>How is the APK verified as safe?</span>
+            <span>Why does Chrome say &ldquo;File might be harmful&rdquo; when downloading?</span>
             <span class="faq-plus" aria-hidden="true"></span>
           </button>
-          <div class="faq-body"><div><p>Every official release is signed with Sudeep Anand's private release key and verified against a public <strong>SHA-256 checksum</strong> before installation.</p></div></div>
+          <div class="faq-body">
+            <div>
+              <p>
+                Android Chrome displays that generic banner for <strong>every</strong> <code>.apk</code> file downloaded outside the Google Play Store.
+                Vibe <span class="js-ver-short">v1.5</span> is 100% ad-free, signed with Sudeep Anand&rsquo;s private release key, and verifiable via the public <strong>SHA-256 checksum</strong> above. Tap <strong>Download anyway</strong> and let Play Protect scan if prompted.
+              </p>
+            </div>
+          </div>
         </div>
 
         <div class="faq-item surface-card">
