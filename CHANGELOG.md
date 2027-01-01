@@ -2,32 +2,46 @@
 
 All notable releases of **Vibe (`com.sudeep.vibe`)** are documented here following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.5.1] — 2027-01-01 (2027 Signature Edition, Build 7)
+
+### Highlights
+- **Instant Playback & Smart Streaming** — Faster track startup with intelligent read-ahead buffering for smoother, uninterrupted listening.
+- **Search Mood Radio** — Playing any song from Search, History, or Vibe Replay now automatically queues mood-matched tracks next.
+- **Real-Time History & Favorites** — Songs you play and heart now sync instantly across Home, Library, Recently Played, and Now Playing.
+- **Faster Home Launch** — Parallel chart loading brings your Quick Picks, Trending Today, and New Releases onto screen right away.
+- **Protected Library Across Updates** — Strengthened local library storage keeps your favorites, playlists, and followed singers safely synced.
+- **Smoother 120Hz Motion & Controls** — Refined tab transitions, magnetic 1.00x speed & pitch snap, and more accurate song matching.
+- **Vibe AI & Occasion Sync** — Smarter live mood tuning, cleaner queue automation, and real-time time-of-day mixes.
+- **Polish & Efficiency** — Under-the-hood optimizations for lighter battery use, seamless audio handoffs, and everyday reliability.
+
+### Verified
+- `110` passing unit tests, `0` lint errors, `16 KB` page-aligned native binaries signed with `CN=Sudeep Anand` (`V2 + V3`).
+
+---
+
 ## [1.5] — 2027-01-01 (Official Release, Build 6)
 
 ### Added
-- **Vibe AI Occasion Sync** — Authentic curated playlists for festivals & special days with balanced nested-title deduplication and strict spam filtering.
-- **Website Rebuild & Zero-Stall Video Masters** — Adaptive `720p` Main@L3.1 mobile (`5.01 MB`) & `1080p` High@L4.0 desktop (`9.68 MB`) H.264 faststart streams, live `v1.5` showcase gallery, and `.well-known/assetlinks.json`.
+- **Vibe AI Occasion Sync** — Authentic curated playlists for festivals & special days with balanced nested-title deduplication and smart filtering.
+- **Website Rebuild & Adaptive Video Masters** — Fast-start `720p` mobile and `1080p` desktop intro streams, live interface gallery, and `.well-known/assetlinks.json`.
 - **Android Auto-Restart Support** — Seamless post-update relaunch after verified installs.
 
 ### Improved
 - **Zero-Buffer Instant Playback** — Dual-deck preloading, `512 MB` LRU disk cache, single-flight request coalescing, and accurate 3-second Previous step-back behavior.
 - **120Hz Liquid Glass UI** — Clipped full-bleed ambient artwork on Now Playing, instant Frame-0 system bar contrast switching, animated chart shimmer cards, and live 36-bar spectrum.
 - **Studio Audio DSP** — Free Spatial Atmos 3D, 5-Band EQ, Bass Boost, Sound Check, Crossfade & A–B Loop.
-- **Safer Sheets & Off-Main Backup Restore** — Hoisted Singer Hub headers, empty-state Retry button, swipe-guarded Mini Player taps, async JSON backup restore, and bounded text inputs.
-
-### Verified
-- `99` passing unit tests, `0` lint errors, `16 KB` page-aligned native binaries signed with `CN=Sudeep Anand`.
+- **Refined Sheets & Backup Restore** — Hoisted Singer Hub headers, empty-state Retry button, swipe-guarded Mini Player taps, async JSON backup restore, and bounded text inputs.
 
 ---
 
 ## [1.4] — 2026-12-31 (Build 5)
 - Optical Liquid Glass synced lyrics (AGSL RuntimeShader blur, vibrancy, micro-frost grain).
 - Instant website song sharing (`?song=` / `?artist=` / `?id=` → `vibe://play`).
-- Unified 50ms playback clock & scrubber accuracy fixes.
+- Unified 50ms playback clock & scrubber accuracy refinements.
 - 120–265Hz+ spring animation continuity across dock, mini-player, artwork, and sheets.
 
 ## [1.3] — 2026-12-30 (Build 4)
-- Mandatory update safety locks and enhanced OTA reliability.
+- Enhanced update reliability and version checks.
 
 ## [1.2] — 2026-12-30 (Build 3)
 - Smart auto-update check scheduling and ABI asset selection.

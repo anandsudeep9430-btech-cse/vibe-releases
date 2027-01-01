@@ -132,23 +132,24 @@ jobs:
               s = line.strip()
               if s.startswith(("- ", "* ", "• ")):
                   txt = s[2:].strip()
-                  if txt and not txt.lower().startswith(("sha-256", "sha256")):
+                  txt = txt.replace("**", "")
+                  if txt and not txt.lower().startswith(("sha-256", "sha256", "verify")):
                       bullets.append(txt)
           if not bullets:
               bullets = [
                   f"Official signed Vibe v{v_name} release (Build {v_code}) with SHA-256 verification.",
-                  "Improved playback stability, animations, queue drag-and-drop, and auto-updater reliability."
+                  "Improved playback stability, animations, queue transitions, and update reliability."
               ]
-          bullets = bullets[:5]
+          bullets = bullets[:8]
 
           base_dl = f"https://github.com/{repo}/releases/download/{tag}"
           labels = {
-              "universal": "Universal — Recommended for All Android Phones",
-              "arm64-v8a": "arm64-v8a — Modern 64-bit Phones",
+              "arm64-v8a": "arm64-v8a — Recommended for Modern 64-bit Phones",
+              "universal": "Universal — Works on All Android Phones",
               "armeabi-v7a": "armeabi-v7a — Older 32-bit Phones",
           }
           apks_obj = {}
-          for abi in ("universal", "arm64-v8a", "armeabi-v7a"):
+          for abi in ("arm64-v8a", "universal", "armeabi-v7a"):
               if abi in found:
                   fn, m = found[abi]
                   apks_obj[abi] = {
@@ -159,11 +160,21 @@ jobs:
                       "sizeMb": m["sizeMb"],
                   }
 
+          # Preserve releaseDate / releaseDateLabel & custom changelog if version.json already matches this build
+          existing_ver = {}
+          if os.path.isfile("version.json"):
+              with open("version.json", "r", encoding="utf-8") as f:
+                  existing_ver = json.load(f)
+          if existing_ver.get("latestVersionCode") == v_code and len(existing_ver.get("changelog", [])) >= len(bullets):
+              bullets = existing_ver["changelog"][:8]
+
           now_iso = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
           version_data = {
               "latestVersionCode": v_code,
               "minRequiredVersionCode": min_req,
               "versionName": v_name,
+              "releaseDate": existing_ver.get("releaseDate", now_iso[:10]),
+              "releaseDateLabel": existing_ver.get("releaseDateLabel", now_iso[:10]),
               "mandatory": mandatory,
               "apkUrl": f"{base_dl}/{primary_file}",
               "sha256": primary["sha256"],
@@ -178,6 +189,37 @@ jobs:
           with open("version.json", "w", encoding="utf-8") as f:
               json.dump(version_data, f, indent=2)
               f.write("\n")
+
+          if os.path.isfile("latest.json"):
+              with open("latest.json", "r", encoding="utf-8") as f:
+                  latest_data = json.load(f)
+              latest_apks = {}
+              for abi in ("arm64-v8a", "universal", "armeabi-v7a"):
+                  if abi in found:
+                      fn, m = found[abi]
+                      latest_apks[abi] = {"file": fn, **apks_obj[abi]}
+              latest_data.update({
+                  "version": v_name,
+                  "versionCode": v_code,
+                  "latestVersionCode": v_code,
+                  "minRequiredVersionCode": min_req,
+                  "versionName": v_name,
+                  "releaseDate": version_data["releaseDate"],
+                  "releaseDateLabel": version_data["releaseDateLabel"],
+                  "mandatory": mandatory,
+                  "minSdk": primary["minSdk"],
+                  "targetSdk": primary["targetSdk"],
+                  "apkUrl": version_data["apkUrl"],
+                  "sha256": primary["sha256"],
+                  "sizeBytes": primary["sizeBytes"],
+                  "sizeMb": primary["sizeMb"],
+                  "apks": latest_apks,
+                  "changelog": bullets,
+                  "updatedAt": now_iso,
+              })
+              with open("latest.json", "w", encoding="utf-8") as f:
+                  json.dump(latest_data, f, indent=2)
+                  f.write("\n")
 
           # Preserve all existing fields in config.json while keeping officialWebsiteUrl intact
           if os.path.isfile("config.json"):
@@ -198,12 +240,12 @@ jobs:
 
       - name: Commit & push updated manifests if changed
         run: |
-          if git diff --quiet version.json config.json SHA256SUMS.txt; then
+          if git diff --quiet version.json latest.json config.json SHA256SUMS.txt; then
             echo "Manifests already up to date."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add version.json config.json SHA256SUMS.txt
+          git add version.json latest.json config.json SHA256SUMS.txt
           git commit -m "chore(release): auto-sync version.json & checksums"
           git push origin main

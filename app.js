@@ -2,36 +2,57 @@
   'use strict';
 
   const FALLBACK_APKS = {
-    universal: {
-      label: 'Universal',
-      url: 'https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5/app-universal-release.apk',
-      sha256: 'b4b546abaa849584d129eec6fc03a97c752232496042efff5ea5cdb9c263d166',
-      sizeMb: 13.41,
-    },
     'arm64-v8a': {
       label: 'ARM64',
-      url: 'https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5/app-arm64-v8a-release.apk',
-      sha256: '6a49f29be59f91fc39a3192ef0094329cbddc52084ee536868272d5c70dfa3cd',
-      sizeMb: 5.89,
+      url: 'https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5.1/app-arm64-v8a-release.apk',
+      sha256: 'eab80545ba30c37cdba891218a30468adf04fa7ce76d5393bca8ff5a93e1ee83',
+      sizeMb: 5.92,
+    },
+    universal: {
+      label: 'Universal',
+      url: 'https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5.1/app-universal-release.apk',
+      sha256: 'f4ac7b670554bdbdf1c91ebdc8f14c7eccf62de631cc63d346befbbbe15164d3',
+      sizeMb: 13.44,
     },
     'armeabi-v7a': {
       label: 'ARM32',
-      url: 'https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5/app-armeabi-v7a-release.apk',
-      sha256: '878edea8fcabfda97b0c4b5eabe6f9908fe2fe9c2c543bc93a20e72e084363bd',
-      sizeMb: 4.93,
+      url: 'https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5.1/app-armeabi-v7a-release.apk',
+      sha256: 'f46443d9a6aa575aa633a0bab16d2a5e642f4bc42a45aede634f8c04dca5c6b3',
+      sizeMb: 4.97,
     },
   };
 
+  const RX_SHA256 = /^[0-9a-f]{64}$/i;
+  const PRIMARY_ABI = 'arm64-v8a';
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const supportsFineHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   const apkState = {
-    version: '1.5',
-    universal: { ...FALLBACK_APKS.universal },
+    version: '1.5.1',
     'arm64-v8a': { ...FALLBACK_APKS['arm64-v8a'] },
+    universal: { ...FALLBACK_APKS.universal },
     'armeabi-v7a': { ...FALLBACK_APKS['armeabi-v7a'] },
   };
   let toastTimer = null;
+
+  function safeHttpsUrl(raw, fallback) {
+    if (typeof raw !== 'string') return fallback;
+    const trimmed = raw.trim();
+    try {
+      const parsed = new URL(trimmed);
+      if (parsed.protocol === 'https:') return parsed.toString();
+    } catch (_) {}
+    return fallback;
+  }
+
+  function safeSha256(raw, fallback) {
+    const clean = String(raw || '').trim().toLowerCase();
+    return RX_SHA256.test(clean) ? clean : fallback;
+  }
+
+  function sanitizeParam(raw, maxLen) {
+    return String(raw || '').replace(/[\u0000-\u001F\u007F]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, maxLen);
+  }
 
   /* ---------------- Dynamic-Island Top Toast ---------------- */
   function showToast(msg) {
@@ -62,8 +83,10 @@
       const ok = document.execCommand('copy');
       document.body.removeChild(ta);
       if (ok) showToast(successMsg);
+      else showToast('Copy unavailable — select checksum manually');
       return ok;
     } catch (_) {
+      showToast('Copy unavailable — select checksum manually');
       return false;
     }
   }
@@ -552,31 +575,103 @@
     });
   }
 
-  /* ---------------- Live Release Feed (Universal ALWAYS Primary + All 3 APKs) ---------------- */
+  /* ---------------- Interactive "What's New" Modal (Accessible, Focus-Safe, Zero Jump) ---------------- */
+  function initWhatsNewModal() {
+    const modal = document.getElementById('whatsNewModal');
+    const sheet = document.getElementById('whatsNewSheet');
+    const closeBtn = document.getElementById('closeWhatsNewBtn');
+    const openers = Array.from(document.querySelectorAll('.js-open-whats-new'));
+    if (!modal || !sheet || !openers.length) return;
+
+    let lastFocused = null;
+    let isOpen = false;
+    let closeTimer = null;
+
+    function getFocusable() {
+      return Array.from(
+        sheet.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+      ).filter((el) => el.offsetParent !== null);
+    }
+
+    function openModal(trigger) {
+      if (isOpen) return;
+      isOpen = true;
+      lastFocused = trigger || document.activeElement;
+      clearTimeout(closeTimer);
+      const scrollbarGap = window.innerWidth - document.documentElement.clientWidth;
+      if (scrollbarGap > 0) document.body.style.paddingRight = `${scrollbarGap}px`;
+      document.body.classList.add('modal-open');
+      modal.hidden = false;
+      requestAnimationFrame(() => modal.classList.add('open'));
+      setTimeout(() => (closeBtn || sheet).focus(), 40);
+    }
+
+    function closeModal() {
+      if (!isOpen) return;
+      isOpen = false;
+      modal.classList.remove('open');
+      document.body.classList.remove('modal-open');
+      document.body.style.paddingRight = '';
+      clearTimeout(closeTimer);
+      closeTimer = setTimeout(() => {
+        if (!isOpen) modal.hidden = true;
+        if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+      }, prefersReducedMotion ? 0 : 220);
+    }
+
+    openers.forEach((btn) => btn.addEventListener('click', () => openModal(btn)));
+    closeBtn?.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', (e) => {
+      if (!isOpen) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeModal();
+      } else if (e.key === 'Tab') {
+        const focusable = getFocusable();
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+  }
+
+  /* ---------------- Live Release Feed (ARM64 Primary + Universal + ARM32, Cache-Safe) ---------------- */
   function applyReleaseMetadata(data) {
     if (!data || typeof data !== 'object') return;
-    const version = String(data.versionName || data.version || '1.5').replace(/^v/i, '');
+    const rawVer = String(data.versionName || data.version || '1.5.1').replace(/^v/i, '').trim();
+    const version = /^[0-9][0-9a-zA-Z.\-_]{0,20}$/.test(rawVer) ? rawVer : '1.5.1';
     apkState.version = version;
 
     const splits = data.apks || data.splits || data.abiApks || {};
     const topUniversal = {
-      url: data.apkUrl || data.downloadUrl || data.url || FALLBACK_APKS.universal.url,
-      sha256: data.sha256 || FALLBACK_APKS.universal.sha256,
-      sizeMb: Number(data.sizeMb || data.size_mb || FALLBACK_APKS.universal.sizeMb),
+      url: safeHttpsUrl(data.apkUrl || data.downloadUrl || data.url, FALLBACK_APKS.universal.url),
+      sha256: safeSha256(data.sha256, FALLBACK_APKS.universal.sha256),
+      sizeMb: Number.isFinite(Number(data.sizeMb || data.size_mb)) && Number(data.sizeMb || data.size_mb) > 0
+        ? Number(data.sizeMb || data.size_mb)
+        : FALLBACK_APKS.universal.sizeMb,
     };
 
-    ['universal', 'arm64-v8a', 'armeabi-v7a'].forEach((abi) => {
+    ['arm64-v8a', 'universal', 'armeabi-v7a'].forEach((abi) => {
       const entry = splits[abi];
       const base = abi === 'universal' ? topUniversal : FALLBACK_APKS[abi];
       if (entry && typeof entry === 'object') {
+        const candidateMb = Number(entry.sizeMb || entry.size_mb);
         apkState[abi] = {
           label: FALLBACK_APKS[abi].label,
-          url: entry.url || entry.apkUrl || base.url,
-          sha256: String(entry.sha256 || base.sha256),
-          sizeMb: Number(entry.sizeMb || entry.size_mb || base.sizeMb),
+          url: safeHttpsUrl(entry.url || entry.apkUrl, base.url),
+          sha256: safeSha256(entry.sha256, base.sha256),
+          sizeMb: Number.isFinite(candidateMb) && candidateMb > 0 ? candidateMb : base.sizeMb,
         };
       } else if (typeof entry === 'string') {
-        apkState[abi] = { ...base, label: FALLBACK_APKS[abi].label, url: entry };
+        apkState[abi] = { ...base, label: FALLBACK_APKS[abi].label, url: safeHttpsUrl(entry, base.url) };
       } else {
         apkState[abi] = { ...base, label: FALLBACK_APKS[abi].label };
       }
@@ -596,29 +691,38 @@
       }
     });
 
-    // Primary CTAs ALWAYS point to Universal APK
-    const uni = apkState.universal;
+    const primary = apkState[PRIMARY_ABI];
     const verLabel = `v${version}`;
     document.querySelectorAll('.js-ver-short').forEach((el) => { el.textContent = verLabel; });
     document.querySelectorAll('.js-apk-link').forEach((a) => {
-      a.setAttribute('href', uni.url);
+      const abi = a.getAttribute('data-abi') || PRIMARY_ABI;
+      const target = apkState[abi] || primary;
+      a.setAttribute('href', target.url);
       a.setAttribute('download', '');
     });
 
     const sizeMeta = document.getElementById('apkSizeMeta');
-    if (sizeMeta && Number.isFinite(uni.sizeMb)) {
-      sizeMeta.textContent = `Android 8.0+ • ${uni.sizeMb.toFixed(2)} MB Universal APK`;
+    if (sizeMeta && Number.isFinite(primary.sizeMb)) {
+      sizeMeta.textContent = `Android 8.0+ • ${primary.sizeMb.toFixed(2)} MB ARM64 (Recommended)`;
     }
     const shaPreview = document.getElementById('shaPreview');
     const fullBox = document.getElementById('shaFullBox');
-    if (shaPreview && uni.sha256) shaPreview.textContent = `${uni.sha256.slice(0, 12)}…`;
-    if (fullBox && uni.sha256) fullBox.textContent = uni.sha256;
+    if (shaPreview && primary.sha256) shaPreview.textContent = `${primary.sha256.slice(0, 12)}…`;
+    if (fullBox && primary.sha256) fullBox.textContent = primary.sha256;
+
+    const modalArm64Btn = document.querySelector('#whatsNewModal .js-apk-link[data-abi="arm64-v8a"]');
+    if (modalArm64Btn) modalArm64Btn.textContent = `Download ARM64 (${primary.sizeMb.toFixed(2)} MB)`;
+    const modalUniBtn = document.querySelector('#whatsNewModal .apk-dl-btn[data-label="Universal"]');
+    if (modalUniBtn) {
+      modalUniBtn.setAttribute('href', apkState.universal.url);
+      modalUniBtn.textContent = `Universal APK (${apkState.universal.sizeMb.toFixed(2)} MB)`;
+    }
 
     if (Array.isArray(data.changelog) && data.changelog.length) {
       const list = document.getElementById('changelogList');
       if (list) {
         list.innerHTML = '';
-        data.changelog.slice(0, 6).forEach((line) => {
+        data.changelog.slice(0, 8).forEach((line) => {
           const li = document.createElement('li');
           const text = String(line || '').trim();
           const idx = text.indexOf(' — ');
@@ -637,9 +741,10 @@
   }
 
   async function initReleaseMetadata() {
+    const bust = Date.now();
     for (const file of ['version.json', 'latest.json']) {
       try {
-        const res = await fetch(`${file}?t=${Math.floor(Date.now() / 60000)}`, { cache: 'no-cache' });
+        const res = await fetch(`${file}?t=${bust}`, { cache: 'no-store' });
         if (res.ok) {
           applyReleaseMetadata(await res.json());
           return;
@@ -648,12 +753,12 @@
     }
   }
 
-  /* ---------------- Shared-Song Deep Link Preservation ---------------- */
+  /* ---------------- Shared-Song Deep Link Preservation (XSS-Safe) ---------------- */
   function initDeepLinks() {
     const params = new URLSearchParams(window.location.search);
-    const id = params.get('id') || params.get('songId') || '';
-    const title = params.get('title') || params.get('song') || params.get('q') || '';
-    const artist = params.get('artist') || '';
+    const id = sanitizeParam(params.get('id') || params.get('songId') || '', 64);
+    const title = sanitizeParam(params.get('title') || params.get('song') || params.get('q') || '', 90);
+    const artist = sanitizeParam(params.get('artist') || '', 80);
     if (!id && !title) return;
 
     const card = document.getElementById('sharedSongCard');
@@ -663,32 +768,38 @@
     const dismissBtn = document.getElementById('dismissSharedBtn');
     if (!card) return;
 
+    const cleanParams = new URLSearchParams();
+    if (id) cleanParams.set('id', id);
+    if (title) cleanParams.set('song', title);
+    if (artist) cleanParams.set('artist', artist);
+
     if (titleEl) titleEl.textContent = title || 'Shared Track';
     if (artistEl) artistEl.textContent = artist ? `${artist} • Play instantly in Vibe` : 'Play instantly inside Vibe';
-    if (openBtn) openBtn.href = `vibe://play?${params.toString()}`;
+    if (openBtn) openBtn.setAttribute('href', `vibe://play?${cleanParams.toString()}`);
     card.hidden = false;
     dismissBtn?.addEventListener('click', () => { card.hidden = true; });
   }
 
   /* ---------------- Copy & Download Toast Feedback ---------------- */
   function initActions() {
-    const copyUniversalSha = () => {
-      copyText(apkState.universal.sha256, 'Universal SHA-256 copied');
+    const copyPrimarySha = () => {
+      copyText(apkState[PRIMARY_ABI].sha256, 'ARM64 SHA-256 copied');
     };
-    document.getElementById('shaCopyBtn')?.addEventListener('click', copyUniversalSha);
-    document.getElementById('copyShaFullBtn')?.addEventListener('click', copyUniversalSha);
+    document.getElementById('shaCopyBtn')?.addEventListener('click', copyPrimarySha);
+    document.getElementById('copyShaFullBtn')?.addEventListener('click', copyPrimarySha);
 
     document.querySelectorAll('.apk-sha-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const abi = btn.getAttribute('data-abi') || 'universal';
-        const info = apkState[abi] || apkState.universal;
+        const abi = btn.getAttribute('data-abi') || PRIMARY_ABI;
+        const info = apkState[abi] || apkState[PRIMARY_ABI];
         copyText(info.sha256, `${info.label} SHA-256 copied`);
       });
     });
 
     document.querySelectorAll('.js-apk-link').forEach((link) => {
       link.addEventListener('click', () => {
-        showToast(`Starting Vibe v${apkState.version} Universal download…`);
+        const label = link.getAttribute('data-label') || 'ARM64';
+        showToast(`Starting Vibe v${apkState.version} ${label} download…`);
       });
     });
     document.querySelectorAll('.apk-dl-btn').forEach((link) => {
@@ -716,6 +827,7 @@
     initVideoPlayer();
     initGallery();
     initFaq();
+    initWhatsNewModal();
     initDeepLinks();
     initActions();
     initReleaseMetadata();

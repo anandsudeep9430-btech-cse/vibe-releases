@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Vibe v1.5 — 2027 Native-Speed Mobile & Desktop Apple Liquid Glass System
+   Vibe v1.5.1 — 2027 Native-Speed Mobile & Desktop Apple Liquid Glass System
    Zero mobile GPU blur lag • Zero click-boxes • Portrait & Landscape Safe
    ========================================================================== */
 
@@ -268,6 +268,9 @@ html[data-theme="light"] .surface-card {
 .nav-wrap.scrolled .nav-pill {
   max-width: 900px;
   box-shadow: inset 0 1px 0 var(--specular-top), 0 16px 40px rgba(0, 0, 0, 0.36);
+}
+html[data-theme="light"] .nav-wrap.scrolled .nav-pill {
+  box-shadow: inset 0 1px 0 var(--specular-top), 0 14px 34px rgba(34, 46, 98, 0.14);
 }
 
 .brand {
@@ -539,6 +542,18 @@ html[data-theme="light"] .icon-sun { display: none; }
 }
 .meta-copy:hover { color: var(--text); background: rgba(123, 97, 255, 0.14); }
 .meta-copy code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; }
+.meta-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  color: var(--accent-glow);
+  transition: background 150ms ease, color 150ms ease;
+}
+.meta-link:hover { background: rgba(123, 97, 255, 0.14); color: var(--text); }
+.release-top-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
 /* 3D Fanned Hero Phones (Viewport-Safe Portrait & Landscape) */
 .hero-stage {
@@ -1383,7 +1398,7 @@ html[data-theme="light"] .creator-name {
   position: fixed;
   left: 50%;
   top: max(76px, calc(env(safe-area-inset-top) + 66px));
-  z-index: 95;
+  z-index: 130;
   transform: translate(-50%, -16px) scale(0.96);
   opacity: 0;
   pointer-events: none;
@@ -1402,6 +1417,113 @@ html[data-theme="light"] .creator-name {
   transition: opacity 200ms var(--ease-apple), transform 220ms var(--ease-apple);
 }
 .vibe-toast.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
+
+/* Interactive "What's New in v1.5.1" Modal */
+body.modal-open { overflow: hidden; }
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+  background: rgba(4, 6, 14, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  transition: opacity 220ms var(--ease-apple);
+}
+html[data-theme="light"] .modal-backdrop { background: rgba(15, 23, 42, 0.42); }
+.modal-backdrop.open { opacity: 1; }
+
+.modal-sheet {
+  width: min(860px, 100%);
+  max-height: min(88dvh, 780px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: clamp(18px, 3vw, 26px);
+  border-radius: 30px;
+  transform: translateY(18px) scale(0.97);
+  transition: transform 240ms var(--ease-apple);
+}
+.modal-backdrop.open .modal-sheet { transform: translateY(0) scale(1); }
+
+.modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+  flex-shrink: 0;
+}
+.modal-head h2 {
+  margin: 6px 0 4px;
+  font-size: clamp(1.45rem, 3.2vw, 2rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.modal-head p { margin: 0; color: var(--text-muted); font-size: 0.92rem; }
+
+.wn-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 2px;
+  margin-bottom: 16px;
+  -webkit-overflow-scrolling: touch;
+}
+.wn-card {
+  padding: 13px 15px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--border);
+  box-shadow: inset 0 1px 0 var(--specular-top);
+}
+html[data-theme="light"] .wn-card { background: rgba(15, 23, 42, 0.025); }
+.wn-tag {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--accent-glow);
+  background: rgba(123, 97, 255, 0.14);
+  border: 1px solid rgba(167, 143, 255, 0.24);
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 6px;
+}
+.wn-card h3 {
+  margin: 0 0 4px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+.wn-card p { margin: 0; font-size: 0.83rem; line-height: 1.42; color: var(--text-muted); }
+
+.modal-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+@media (max-width: 640px) {
+  .modal-backdrop { align-items: flex-end; padding: 12px 10px max(10px, env(safe-area-inset-bottom)); }
+  .modal-sheet { max-height: 86dvh; border-radius: 26px; }
+  .wn-grid { grid-template-columns: 1fr; }
+  .modal-foot { flex-direction: column; align-items: stretch; gap: 8px; }
+  .modal-foot .btn { width: 100%; }
+}
 
 /* Scroll Reveals (Below-the-Fold Only — Zero LCP Blocking!) */
 html.js-ready .reveal {

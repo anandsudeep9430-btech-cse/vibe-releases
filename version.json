@@ -2,6 +2,8 @@
   "latestVersionCode": 7,
   "minRequiredVersionCode": 1,
   "versionName": "1.5.1",
+  "releaseDate": "2027-01-01",
+  "releaseDateLabel": "January 1, 2027",
   "mandatory": false,
   "apkUrl": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5.1/app-universal-release.apk",
   "sha256": "f4ac7b670554bdbdf1c91ebdc8f14c7eccf62de631cc63d346befbbbe15164d3",
@@ -10,22 +12,22 @@
   "minSdk": 26,
   "targetSdk": 35,
   "apks": {
-    "universal": {
-      "label": "Universal \u2014 Recommended for All Android Phones",
-      "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5.1/app-universal-release.apk",
-      "sha256": "f4ac7b670554bdbdf1c91ebdc8f14c7eccf62de631cc63d346befbbbe15164d3",
-      "sizeBytes": 14089861,
-      "sizeMb": 13.44
-    },
     "arm64-v8a": {
-      "label": "arm64-v8a \u2014 Modern 64-bit Phones",
+      "label": "arm64-v8a — Recommended for Modern 64-bit Phones",
       "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5.1/app-arm64-v8a-release.apk",
       "sha256": "eab80545ba30c37cdba891218a30468adf04fa7ce76d5393bca8ff5a93e1ee83",
       "sizeBytes": 6209295,
       "sizeMb": 5.92
     },
+    "universal": {
+      "label": "Universal — Works on All Android Phones",
+      "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5.1/app-universal-release.apk",
+      "sha256": "f4ac7b670554bdbdf1c91ebdc8f14c7eccf62de631cc63d346befbbbe15164d3",
+      "sizeBytes": 14089861,
+      "sizeMb": 13.44
+    },
     "armeabi-v7a": {
-      "label": "armeabi-v7a \u2014 Older 32-bit Phones",
+      "label": "armeabi-v7a — Older 32-bit Phones",
       "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5.1/app-armeabi-v7a-release.apk",
       "sha256": "f46443d9a6aa575aa633a0bab16d2a5e642f4bc42a45aede634f8c04dca5c6b3",
       "sizeBytes": 5207181,
@@ -33,11 +35,14 @@
     }
   },
   "changelog": [
-    "**Instant Playback & Smart Streaming** \u2014 Faster track startup with intelligent read-ahead buffering for smoother, uninterrupted listening.",
-    "**Search Mood Radio** \u2014 Playing any song from Search, History, or Vibe Replay now automatically queues mood-matched tracks next.",
-    "**Real-Time History & Favorites** \u2014 Songs you play and heart now sync instantly across Home, Library, Recently Played, and Now Playing.",
-    "**Faster Home Launch** \u2014 Parallel chart loading brings your Quick Picks, Trending Today, and New Releases onto screen right away.",
-    "**Protected Library Across Updates** \u2014 Strengthened local library storage keeps your favorites, playlists, and followed singers safely synced."
+    "Instant Playback & Smart Streaming — Faster track startup with intelligent read-ahead buffering for smoother, uninterrupted listening.",
+    "Search Mood Radio — Playing any song from Search, History, or Vibe Replay now automatically queues mood-matched tracks next.",
+    "Real-Time History & Favorites — Songs you play and heart now sync instantly across Home, Library, Recently Played, and Now Playing.",
+    "Faster Home Launch — Parallel chart loading brings your Quick Picks, Trending Today, and New Releases onto screen right away.",
+    "Protected Library Across Updates — Strengthened local library storage keeps your favorites, playlists, and followed singers safely synced.",
+    "Smoother 120Hz Motion & Controls — Refined tab transitions, magnetic 1.00x speed & pitch snap, and more accurate song matching.",
+    "Vibe AI & Occasion Sync — Smarter live mood tuning, cleaner queue automation, and real-time time-of-day mixes.",
+    "Polish & Efficiency — Under-the-hood optimizations for lighter battery use, seamless audio handoffs, and everyday reliability."
   ],
-  "updatedAt": "2027-01-01T06:03:47Z"
+  "updatedAt": "2027-01-01T05:52:23Z"
 }
