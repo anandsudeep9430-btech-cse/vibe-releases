@@ -1,16 +1,33 @@
-// Vibe v1.5 (2027) — Zero-Lag Video Engine, Shared Link Router, OTA Hydration & UI Controller
+// Vibe v1.5 (2027) — 120Hz Motion, 3D Specular Cards, Zero-Stall Video, Deep-Link Router & OTA Hydration
 
 const root = document.documentElement;
 const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 const finePointer = window.matchMedia?.('(hover: hover) and (pointer: fine)').matches ?? false;
 const $ = (id) => document.getElementById(id);
 
-// --- 1. Theme Toggle ---
+// --- 0. Shared Sleek Floating Glass Toast ---
+let toastTimer = null;
+function showToast(msg) {
+  const el = $('glass-toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  el.setAttribute('aria-hidden', 'false');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    el.classList.remove('show');
+    el.setAttribute('aria-hidden', 'true');
+  }, 2100);
+}
+
+// --- 1. Smooth Animated Theme Toggle ---
 const themeMeta = $('theme-color-meta');
 function setTheme(t) {
+  root.classList.add('theme-anim');
   root.dataset.theme = t;
-  themeMeta?.setAttribute('content', t === 'light' ? '#F4F6FC' : '#05060A');
+  themeMeta?.setAttribute('content', t === 'light' ? '#F4F6FC' : '#05060C');
   try { localStorage.setItem('vibe-theme', t); } catch {}
+  setTimeout(() => root.classList.remove('theme-anim'), 420);
 }
 $('theme-toggle')?.addEventListener('click', () => {
   setTheme(root.dataset.theme === 'light' ? 'dark' : 'light');
@@ -31,7 +48,7 @@ $('sheet-close')?.addEventListener('click', closeSheet);
 sheet?.addEventListener('click', (e) => { if (e.target === sheet) closeSheet(); });
 sheet?.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeSheet));
 
-// --- 3. Scroll Progress & One-Shot Reveal Observer (0% idle scroll CPU after reveal!) ---
+// --- 3. Scroll Progress & GPU Hero Parallax (--sy) ---
 const progBar = $('scroll-progress');
 let scrollTick = false;
 window.addEventListener('scroll', () => {
@@ -39,13 +56,18 @@ window.addEventListener('scroll', () => {
   scrollTick = true;
   requestAnimationFrame(() => {
     scrollTick = false;
+    const y = window.scrollY;
     if (progBar) {
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      progBar.style.transform = `scaleX(${max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)).toFixed(4) : 0})`;
+      progBar.style.transform = `scaleX(${max > 0 ? Math.min(1, Math.max(0, y / max)).toFixed(4) : 0})`;
+    }
+    if (!reducedMotion && y < 1100) {
+      root.style.setProperty('--sy', `${y.toFixed(1)}px`);
     }
   });
 }, { passive: true });
 
+// --- 4. Scroll-Triggered Reveals + Hard Fallback Timer ---
 const reveals = document.querySelectorAll('.reveal');
 if (reducedMotion || !('IntersectionObserver' in window)) {
   reveals.forEach((el) => el.classList.add('is-visible'));
@@ -57,11 +79,48 @@ if (reducedMotion || !('IntersectionObserver' in window)) {
         revObs.unobserve(e.target);
       }
     }
-  }, { rootMargin: '0px 0px 80px 0px', threshold: 0.04 });
+  }, { rootMargin: '0px 0px 90px 0px', threshold: 0.04 });
   reveals.forEach((el) => revObs.observe(el));
+
+  // Safety guarantee: nothing stays invisible if an observer ever misses
+  setTimeout(() => {
+    reveals.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 1.15) el.classList.add('is-visible');
+    });
+  }, 1400);
 }
 
-// --- 4. Floating Mobile Download Pill ---
+// --- 5. Animated Hero Metric Counters ---
+if (!reducedMotion) {
+  document.querySelectorAll('.metric-pill strong[data-count]').forEach((el) => {
+    const target = Number(el.getAttribute('data-count') || 0);
+    const suffix = el.getAttribute('data-suffix') || '';
+    if (target <= 0) return;
+    const start = performance.now();
+    const dur = 760;
+    function step(now) {
+      const p = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = `${Math.round(target * eased)}${suffix}`;
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
+}
+
+// --- 6. Smooth CSS Grid Accordions (What's New, Arch Builds, FAQ) ---
+document.querySelectorAll('.acc-card > .acc-trigger').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const card = btn.closest('.acc-card');
+    if (!card) return;
+    const willOpen = !card.classList.contains('is-open');
+    card.classList.toggle('is-open', willOpen);
+    btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+  });
+});
+
+// --- 7. Floating Mobile Download Pill ---
 const floatCta = $('mobile-float-cta');
 const heroCtas = $('hero-ctas');
 if (floatCta && heroCtas && 'IntersectionObserver' in window) {
@@ -73,20 +132,54 @@ if (floatCta && heroCtas && 'IntersectionObserver' in window) {
   }, { threshold: 0 }).observe(heroCtas);
 }
 
-// --- 5. Desktop-Only Subtle 3D Tilt on Bento Cards ---
+// --- 8. Desktop-Only 3D Perspective Tilt + rAF Pointer Spotlight ---
 if (finePointer && !reducedMotion) {
-  document.querySelectorAll('.b-card.tilt').forEach((card) => {
+  document.querySelectorAll('.spot-card').forEach((card) => {
+    let rafId = 0, mx = 0, my = 0;
+    const isTilt = card.classList.contains('tilt');
     card.addEventListener('pointermove', (e) => {
       const r = card.getBoundingClientRect();
-      const px = (e.clientX - r.left) / r.width - 0.5;
-      const py = (e.clientY - r.top) / r.height - 0.5;
-      card.style.transform = `perspective(800px) rotateX(${(-py * 5).toFixed(2)}deg) rotateY(${(px * 6).toFixed(2)}deg) translateY(-2px)`;
+      mx = e.clientX - r.left;
+      my = e.clientY - r.top;
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = 0;
+        card.style.setProperty('--mx', `${mx.toFixed(1)}px`);
+        card.style.setProperty('--my', `${my.toFixed(1)}px`);
+        if (isTilt) {
+          const px = mx / r.width - 0.5;
+          const py = my / r.height - 0.5;
+          card.style.transform = `perspective(1100px) rotateX(${(-py * 5.2).toFixed(2)}deg) rotateY(${(px * 6.2).toFixed(2)}deg) translate3d(0, -3px, 0)`;
+        }
+      });
+    }, { passive: true });
+    card.addEventListener('pointerleave', () => {
+      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+      if (isTilt) card.style.transform = '';
     });
-    card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+  });
+
+  // Hero phones subtle 3D tilt on desktop hover
+  document.querySelectorAll('[data-tilt="phone"]').forEach((wrap) => {
+    let rafId = 0, px = 0, py = 0;
+    wrap.addEventListener('pointermove', (e) => {
+      const r = wrap.getBoundingClientRect();
+      px = (e.clientX - r.left) / r.width - 0.5;
+      py = (e.clientY - r.top) / r.height - 0.5;
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = 0;
+        wrap.style.transform = `perspective(1100px) rotateX(${(-py * 7).toFixed(2)}deg) rotateY(${(px * 8).toFixed(2)}deg) scale(1.02)`;
+      });
+    }, { passive: true });
+    wrap.addEventListener('pointerleave', () => {
+      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+      wrap.style.transform = '';
+    });
   });
 }
 
-// --- 6. Bulletproof Zero-Stall HTML5 Video Engine ---
+// --- 9. Zero-Stall Hardware-Decoded HTML5 Video Engine ---
 (function initVideoPlayer() {
   const video = $('intro-video');
   const shell = $('video-shell');
@@ -123,10 +216,9 @@ if (finePointer && !reducedMotion) {
   video.src = primarySrc;
   video.load();
   if (badgeEl) {
-    badgeEl.textContent = isMobileOrConstrained ? 'Mobile 720p Main@L3.1' : 'Desktop 1080p High@L4.0';
+    badgeEl.textContent = isMobileOrConstrained ? '720p Main@L3.1' : '1080p High@L4.0';
   }
 
-  // Remember mute preference cleanly
   let mutedPref = false;
   try { mutedPref = localStorage.getItem('vibe-vid-muted') === '1'; } catch {}
   video.muted = mutedPref;
@@ -205,7 +297,6 @@ if (finePointer && !reducedMotion) {
       try {
         await video.play();
       } catch {
-        // Retry muted if browser policy blocked unmuted play
         video.muted = true;
         try { await video.play(); } catch { errEl?.removeAttribute('hidden'); }
       }
@@ -249,7 +340,6 @@ if (finePointer && !reducedMotion) {
     }, { once: true });
   });
 
-  // Scrubber seeking (pointer + keyboard)
   let seeking = false;
   function seekAt(clientX) {
     if (!scrubber || !video.duration) return;
@@ -290,7 +380,6 @@ if (finePointer && !reducedMotion) {
     errEl?.removeAttribute('hidden');
   });
 
-  // Auto-pause offscreen to protect mobile decoder & battery
   if ('IntersectionObserver' in window) {
     new IntersectionObserver((entries) => {
       if (!entries[0].isIntersecting && !video.paused) video.pause();
@@ -302,15 +391,15 @@ if (finePointer && !reducedMotion) {
   syncIcons();
 })();
 
-// --- 7. Scroll-Snap Gallery + Dots + Lightbox ---
+// --- 10. Scroll-Snap Gallery + Morphing Dots + Lightbox ---
 const shots = [
-  { src: './assets/images/v15-home-dark.webp', cap: 'Home · OLED Dark Mode (v1.5)' },
-  { src: './assets/images/v15-home-light.webp', cap: 'Home · Pearl Light Mode (v1.5)' },
+  { src: './assets/images/v15-home-dark.webp', cap: 'Home · OLED Dark (v1.5)' },
+  { src: './assets/images/v15-home-light.webp', cap: 'Home · Pearl Light (v1.5)' },
   { src: './assets/images/v15-nowplaying.webp', cap: 'Now Playing · 36-Bar Spectrum (v1.5)' },
-  { src: './assets/images/v15-lyrics.webp', cap: 'Liquid Glass Synced Lyrics (v1.5)' },
+  { src: './assets/images/v15-lyrics.webp', cap: 'Liquid Glass Lyrics (v1.5)' },
   { src: './assets/images/v15-dsp-eq.webp', cap: 'Spatial Atmos 3D & 5-Band EQ (v1.5)' },
   { src: './assets/images/v15-vibe-ai.webp', cap: 'Vibe AI · Personal DJ (v1.5)' },
-  { src: './assets/images/v15-charts.webp', cap: 'Live Global & Regional Charts (v1.5)' },
+  { src: './assets/images/v15-charts.webp', cap: 'Live Charts (v1.5)' },
   { src: './assets/images/v15-import.webp', cap: 'Universal Playlist Import (v1.5)' },
 ];
 const galTrack = $('gal-track');
@@ -375,28 +464,40 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-// --- 8. Copy SHA-256 ---
-function bindCopy(btnId, labelEl, idleText) {
-  const btn = $(btnId);
-  btn?.addEventListener('click', () => {
-    const hash = $('hub-sha')?.textContent?.trim() || '';
-    if (!hash) return;
-    const ok = () => {
-      if (labelEl) labelEl.textContent = 'Copied SHA-256!';
-      else btn.textContent = 'Copied!';
-      setTimeout(() => {
-        if (labelEl) labelEl.textContent = idleText;
-        else btn.textContent = idleText;
-      }, 1600);
-    };
-    if (navigator.clipboard?.writeText) navigator.clipboard.writeText(hash).then(ok).catch(ok);
-    else ok();
-  });
+// --- 11. Copy SHA-256 & Creator Email Toast ---
+function copyText(value, successMsg, fallbackFn) {
+  if (navigator.clipboard?.writeText) {
+    navigator.clipboard.writeText(value).then(() => showToast(successMsg)).catch(() => {
+      if (fallbackFn) fallbackFn();
+      else showToast(successMsg);
+    });
+  } else if (fallbackFn) {
+    fallbackFn();
+  } else {
+    showToast(successMsg);
+  }
 }
-bindCopy('copy-uni-sha', null, 'Copy SHA-256');
-bindCopy('hero-copy-sha', $('hero-sha-label'), 'SHA-256 Verified · Copy');
 
-// --- 9. Shared Song Deep-Link Card (?song= / ?title= & ?artist= & ?id=) ---
+$('copy-uni-sha')?.addEventListener('click', () => {
+  const hash = $('hub-sha')?.textContent?.trim() || '';
+  if (!hash) return;
+  copyText(hash, 'SHA-256 copied!');
+});
+$('hero-copy-sha')?.addEventListener('click', () => {
+  const hash = $('hub-sha')?.textContent?.trim() || '';
+  if (!hash) return;
+  copyText(hash, 'SHA-256 copied!');
+});
+
+$('creator-email-btn')?.addEventListener('click', (e) => {
+  const email = e.currentTarget.getAttribute('data-email') || 'anandsudeep9430@gmail.com';
+  e.preventDefault();
+  copyText(email, 'Email copied!', () => {
+    window.location.href = `mailto:${email}`;
+  });
+});
+
+// --- 12. Shared Song Deep-Link Card (?song= / ?title= & ?artist= & ?id=) ---
 (function initSharedSong() {
   const card = $('shared-track-card');
   if (!card || typeof URLSearchParams !== 'function') return;
@@ -420,7 +521,7 @@ bindCopy('hero-copy-sha', $('hero-sha-label'), 'SHA-256 Verified · Copy');
   $('shared-dismiss-btn')?.addEventListener('click', () => card.setAttribute('hidden', ''));
 })();
 
-// --- 10. Live Hydration from ./version.json ---
+// --- 13. Live Hydration from ./version.json (Safe Two-Tone Bullets) ---
 const fmtMb = (n) => (Number.isFinite(Number(n)) && Number(n) > 0 ? `${Number(n).toFixed(2)} MB` : '—');
 const setText = (id, v) => { const el = $(id); if (el && v != null) el.textContent = String(v); };
 
@@ -430,22 +531,29 @@ fetch('./version.json', { cache: 'no-cache' })
     if (!d?.latestVersionCode || !d?.apks) return;
     const vName = d.versionName || '1.5';
     const vCode = d.latestVersionCode;
+    const relDate = d.releaseDateLabel || 'January 1, 2027';
+    const shortDate = relDate.replace('January ', 'Jan ');
     const uni = d.apks.universal || { url: d.apkUrl, sha256: d.sha256, sizeMb: d.sizeMb };
     const arm64 = d.apks['arm64-v8a'];
     const v7a = d.apks['armeabi-v7a'];
 
     setText('nav-ver', `v${vName}`);
     setText('wn-ver', `v${vName}`);
-    setText('hero-status', `v${vName} · Released ${d.releaseDateLabel || 'January 1, 2027'} · 100% Free & Ad-Free`);
+    setText('metric-ver', `v${vName}`);
+    setText('metric-date', shortDate);
+    setText('hero-status', `v${vName} · ${relDate}`);
+    setText('hero-dl-label', `Download Vibe v${vName}`);
+    setText('hero-dl-size', fmtMb(uni.sizeMb));
     setText('dl-version', `v${vName}`);
     setText('dl-code', `Build ${vCode}`);
+    setText('dl-date', shortDate);
     setText('dl-size', fmtMb(uni.sizeMb));
     setText('dl-sdk', `${d.minSdk === 26 ? '8.0' : d.minSdk} – ${d.targetSdk === 35 ? '17' : d.targetSdk}`);
     setText('hub-sha', uni.sha256 || '');
-    setText('hero-dl-label', `Download Vibe v${vName} (APK · ${fmtMb(uni.sizeMb)})`);
-    setText('hub-dl-label', `Download Universal APK · ${fmtMb(uni.sizeMb)}`);
+    setText('hub-dl-label', `Download Universal · ${fmtMb(uni.sizeMb)}`);
     setText('float-cta-label', `Download Vibe v${vName}`);
     setText('shared-version-note', `v${vName} Universal APK · ${fmtMb(uni.sizeMb)} · Free & Ad-Free`);
+    setText('footer-copy', `Vibe v${vName} • Released ${relDate.replace(/ /g, '\u00A0')} • ©\u00A02027\u00A0Sudeep\u00A0Anand`);
     if (uni.url) document.querySelectorAll('.primary-dl-link').forEach((a) => a.setAttribute('href', uni.url));
     if (arm64) {
       setText('arm64-size', fmtMb(arm64.sizeMb));
@@ -460,9 +568,18 @@ fetch('./version.json', { cache: 'no-cache' })
     const list = $('notes-list');
     if (list && Array.isArray(d.changelog) && d.changelog.length) {
       list.innerHTML = '';
-      d.changelog.slice(0, 6).forEach((line) => {
+      d.changelog.slice(0, 6).forEach((raw) => {
+        const line = String(raw);
         const li = document.createElement('li');
-        li.textContent = String(line);
+        const idx = line.indexOf(' — ');
+        if (idx > 0) {
+          const strong = document.createElement('strong');
+          strong.textContent = line.slice(0, idx);
+          li.appendChild(strong);
+          li.appendChild(document.createTextNode(` — ${line.slice(idx + 3)}`));
+        } else {
+          li.textContent = line;
+        }
         list.appendChild(li);
       });
     }

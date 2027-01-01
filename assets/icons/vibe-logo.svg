@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Vibe logo">
+  <defs>
+    <linearGradient id="vibeNoteGrad" gradientUnits="userSpaceOnUse" x1="78" y1="14" x2="24" y2="88">
+      <stop offset="0%" stop-color="#00AEFF"/>
+      <stop offset="33%" stop-color="#0084F8"/>
+      <stop offset="66%" stop-color="#284CC8"/>
+      <stop offset="100%" stop-color="#3B36A6"/>
+    </linearGradient>
+    <clipPath id="vibeSquircle">
+      <path d="M50 0C89 0 100 11 100 50C100 89 89 100 50 100C11 100 0 89 0 50C0 11 11 0 50 0Z"/>
+    </clipPath>
+  </defs>
+  <path d="M50 0C89 0 100 11 100 50C100 89 89 100 50 100C11 100 0 89 0 50C0 11 11 0 50 0Z" fill="#FFFFFF"/>
+  <g clip-path="url(#vibeSquircle)">
+    <circle cx="39.0" cy="71.5" r="16.8" fill="url(#vibeNoteGrad)"/>
+    <path d="M47.8 71.5L47.8 17.8C47.8 15.2 49.4 14.6 51.8 15.5L76.8 24.6C79.0 25.5 79.8 27.0 79.8 29.4L79.8 44.8C79.8 47.6 78.0 48.6 75.4 47.6L55.8 39.8L55.8 71.5Z" fill="url(#vibeNoteGrad)"/>
+  </g>
+</svg>
