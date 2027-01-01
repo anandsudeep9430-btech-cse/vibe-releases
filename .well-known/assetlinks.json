@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.sudeep.vibe",
+      "sha256_cert_fingerprints": [
+        "51:87:2F:85:35:1D:90:F0:C3:F9:29:CD:C5:75:6C:83:B2:FD:12:1D:B4:45:28:1F:FB:8A:04:DD:DB:CC:83:30"
+      ]
+    }
+  }
+]

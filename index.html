@@ -1,125 +1,39 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#000000" id="theme-color-meta" />
+  <meta name="theme-color" content="#05060A" id="theme-color-meta" />
   <meta name="color-scheme" content="dark light" />
-  <title>Vibe — Pure Sound. Nothing in the Way.</title>
-  <meta name="description" content="Pure OLED music streaming, Vibe AI personal DJ, Spatial Atmos 3D, offline 320 kbps audio, and synced lyrics — free and ad-free for Android. Crafted by Sudeep Anand." />
-  <meta property="og:title" content="Vibe — Pure Sound. Nothing in the Way." />
-  <meta property="og:description" content="Pure OLED Android music player with auto-playing showcase, Vibe AI DJ, Spatial Atmos 3D, synced lyrics, and zero ads." />
+  <title>Vibe v1.5 — Feel Every Frequency | Free Ad-Free Android Music Player</title>
+  <meta name="description" content="Download Vibe v1.5 for Android (released January 1, 2027). 100% free, ad-free native Kotlin &amp; Jetpack Compose music player with 120Hz motion, Liquid Glass synced lyrics, Spatial Atmos 3D, 512 MB smart cache, and Vibe AI." />
+  <meta property="og:title" content="Vibe v1.5 — Feel Every Frequency." />
+  <meta property="og:description" content="Zero ads. Zero paywalls. Pure native Android music player with 120Hz GPU polish, Liquid Glass synced lyrics, Spatial Atmos 3D, and Vibe AI." />
   <meta property="og:image" content="https://anandsudeep9430-btech-cse.github.io/vibe-releases/assets/images/og-preview.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="627" />
   <meta property="og:url" content="https://anandsudeep9430-btech-cse.github.io/vibe-releases/" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Vibe — Pure Sound. Nothing in the Way." />
-  <meta name="twitter:description" content="Ad-free OLED Android music player with Vibe AI DJ, Spatial Atmos 3D, and synced lyrics." />
+  <meta name="twitter:title" content="Vibe v1.5 — Feel Every Frequency." />
+  <meta name="twitter:description" content="Free, ad-free native Kotlin &amp; Jetpack Compose Android music player — 120Hz, Liquid Glass lyrics, Spatial Atmos 3D &amp; Vibe AI." />
   <meta name="twitter:image" content="https://anandsudeep9430-btech-cse.github.io/vibe-releases/assets/images/og-preview.jpg" />
-  <link rel="canonical" id="canonical-link" href="https://anandsudeep9430-btech-cse.github.io/vibe-releases/" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23090A0F'/%3E%3Cpath d='M35 16v24.2a7.5 7.5 0 1 1-4-6.6V20.5l16-4.2v7.2L35 26.8V16z' fill='%237B61FF'/%3E%3C/svg%3E" />
+  <link rel="canonical" href="https://anandsudeep9430-btech-cse.github.io/vibe-releases/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2305060A'/%3E%3Cpath d='M35 15v25.2a7.5 7.5 0 1 1-4-6.6V19.6l16-4.2v7.3L35 25.9V15z' fill='%237B61FF'/%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="./assets/images/vibe-logo.png" />
-  <link rel="preload" as="image" href="./assets/images/intro-poster.webp" fetchpriority="high" />
-
-  <!-- Zero-FOUC synchronous theme init BEFORE CSS/body paint -->
+  <link rel="preload" as="image" href="./assets/images/v15-home-dark.webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="./assets/video/vibe-intro-poster.webp" />
   <script>
     (function () {
       try {
-        var saved = localStorage.getItem('vibe-theme');
-        var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-        var theme = saved === 'light' || saved === 'dark' ? saved : (prefersLight ? 'light' : 'dark');
-        document.documentElement.dataset.theme = theme;
+        var s = localStorage.getItem('vibe-theme');
+        var t = (s === 'light' || s === 'dark') ? s : 'dark';
+        document.documentElement.dataset.theme = t;
         var m = document.getElementById('theme-color-meta');
-        if (m) m.setAttribute('content', theme === 'light' ? '#F5F6FA' : '#000000');
+        if (m) m.setAttribute('content', t === 'light' ? '#F4F6FC' : '#05060A');
       } catch (e) {}
     })();
   </script>
-
-  <style>
-    /* Critical above-the-fold tokens for zero white flash & strict CLS=0 */
-    :root {
-      --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-      --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
-      --bg: #000000;
-      --surface: #111218;
-      --surface-2: #181A23;
-      --glass: rgba(12, 13, 18, 0.74);
-      --border: rgba(255, 255, 255, 0.10);
-      --specular: rgba(255, 255, 255, 0.22);
-      --text: #F5F6FA;
-      --muted: #9B9CAD;
-      --accent: #7B61FF;
-      --lavender: #A78FFF;
-      --cyan: #5CE1E6;
-      --accent-soft: rgba(123, 97, 255, 0.16);
-      --nav-h: 58px;
-      --bezel-pad: 9px;
-      --bezel-radius: 42px;
-      --shadow-lg: 0 30px 76px rgba(0, 0, 0, 0.58);
-      --shadow-md: 0 18px 42px rgba(0, 0, 0, 0.36);
-    }
-    html[data-theme="light"] {
-      --bg: #F5F6FA;
-      --surface: #FFFFFF;
-      --surface-2: #ECEEF5;
-      --glass: rgba(245, 246, 250, 0.78);
-      --border: rgba(12, 14, 28, 0.09);
-      --specular: rgba(255, 255, 255, 0.96);
-      --text: #0C0D12;
-      --muted: #56586A;
-      --accent: #6348F5;
-      --lavender: #5B42F3;
-      --cyan: #0888A6;
-      --accent-soft: rgba(99, 72, 245, 0.10);
-      --shadow-lg: 0 24px 60px rgba(24, 26, 62, 0.14);
-      --shadow-md: 0 12px 32px rgba(24, 26, 62, 0.08);
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    html {
-      scroll-behavior: smooth;
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--font);
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-    }
-    body {
-      margin: 0;
-      min-height: 100svh;
-      background: var(--bg);
-      color: var(--text);
-      overflow-x: clip;
-      padding-left: env(safe-area-inset-left);
-      padding-right: env(safe-area-inset-right);
-    }
-    .nav {
-      position: fixed;
-      inset: 0 0 auto 0;
-      height: calc(var(--nav-h) + env(safe-area-inset-top));
-      padding-top: env(safe-area-inset-top);
-      z-index: 60;
-      background: var(--glass);
-      -webkit-backdrop-filter: saturate(180%) blur(20px);
-      backdrop-filter: saturate(180%) blur(20px);
-      border-bottom: 1px solid var(--border);
-    }
-    @supports not (backdrop-filter: blur(4px)) { .nav { background: var(--surface); } }
-    .hero {
-      position: relative;
-      overflow-x: clip;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: calc(var(--nav-h) + env(safe-area-inset-top) + 40px) clamp(20px, 4vw, 40px) clamp(56px, 8vw, 96px);
-      text-align: center;
-    }
-    .hero-title {
-      margin: 0;
-      font-size: clamp(2.8rem, 7vw, 5.2rem);
-      line-height: 1.03;
-      letter-spacing: -0.04em;
-      font-weight: 800;
-    }
-  </style>
   <link rel="stylesheet" href="./styles.css" />
   <script type="application/ld+json">
   {
@@ -128,8 +42,9 @@
     "name": "Vibe",
     "operatingSystem": "Android 8.0+",
     "applicationCategory": "MultimediaApplication",
-    "softwareVersion": "1.4",
-    "fileSize": "13.26MB",
+    "softwareVersion": "1.5",
+    "datePublished": "2027-01-01",
+    "fileSize": "13.41MB",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
     "author": {
       "@type": "Person",
@@ -140,36 +55,37 @@
         "https://www.linkedin.com/in/sudeep-anand-87553041a/"
       ]
     },
-    "downloadUrl": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest/download/app-universal-release.apk"
+    "downloadUrl": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5/app-universal-release.apk"
   }
   </script>
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
+  <div class="dot-grid" aria-hidden="true"></div>
+  <div class="aurora" aria-hidden="true"></div>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- Sticky Apple Liquid-Glass Navbar -->
-  <header class="nav">
+  <!-- Floating Glass Header (single backdrop-filter layer on page for locked 120Hz mobile scroll) -->
+  <header class="nav" id="site-nav">
     <div class="nav-inner">
       <a class="brand" href="#top" aria-label="Vibe home">
-        <span class="brand-mark" aria-hidden="true">
-          <img src="./assets/images/vibe-logo.webp" alt="" width="24" height="24" decoding="async" />
-        </span>
-        <span>Vibe</span>
+        <span class="brand-mark"><img src="./assets/images/vibe-logo.webp" alt="" width="28" height="28" decoding="async" /></span>
+        <span class="brand-name">Vibe</span>
+        <span class="brand-ver" id="nav-ver">v1.5</span>
       </a>
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#overview">Overview</a>
+        <a href="#intro">Intro Film</a>
+        <a href="#gallery">Gallery</a>
         <a href="#features">Features</a>
-        <a href="#audio">Audio</a>
-        <a href="#import">Import</a>
         <a href="#download">Download</a>
+        <a href="#faq">FAQ</a>
       </nav>
       <div class="nav-actions">
-        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle Dark or Light mode">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch Dark or Light theme">
           <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
-        <a class="nav-cta primary-dl-link" id="nav-dl-cta" href="https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest/download/app-universal-release.apk">Download</a>
+        <a class="nav-cta primary-dl-link" href="https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5/app-universal-release.apk">Get APK</a>
         <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-sheet">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
         </button>
@@ -177,574 +93,375 @@
     </div>
   </header>
 
-  <!-- Mobile Navigation Drawer -->
   <div class="mobile-sheet" id="mobile-sheet" role="dialog" aria-modal="true" aria-label="Navigation menu" hidden>
     <div class="sheet-card">
       <div class="sheet-top">
-        <span class="sheet-brand">Vibe</span>
+        <span class="sheet-brand">Vibe v1.5</span>
         <button class="icon-btn" id="sheet-close" type="button" aria-label="Close menu">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
         </button>
       </div>
       <nav class="sheet-links" aria-label="Mobile navigation">
-        <a href="#overview">Overview</a>
+        <a href="#intro">Official Intro</a>
+        <a href="#gallery">Screenshot Gallery</a>
         <a href="#features">Features</a>
-        <a href="#audio">Spatial Audio</a>
-        <a href="#vibe-ai">Vibe AI &amp; Lyrics</a>
-        <a href="#import">Import Playlists</a>
-        <a href="#download">Download</a>
-        <a href="#other-downloads">Other Builds</a>
+        <a href="#whats-new">What’s New</a>
+        <a href="#download">Download APK</a>
+        <a href="#faq">FAQ</a>
       </nav>
     </div>
   </div>
 
   <main id="top">
-    <!-- CHAPTER 1: Hero + Precision Phone & Auto-Playing Intro Video Stage -->
+    <!-- HERO -->
     <section class="hero" aria-labelledby="hero-heading">
-      <div class="hero-aura" aria-hidden="true"></div>
-
-      <!-- Shared Track Spotlight Card (revealed strictly via safe textContent when ?song= is in URL) -->
+      <!-- Shared Track Spotlight (rendered strictly via textContent when ?song= / ?title= is present) -->
       <aside class="shared-spotlight" id="shared-track-card" aria-live="polite" hidden>
-        <div class="shared-spotlight-top">
-          <span class="shared-badge">
-            <span class="pill-dot" aria-hidden="true"></span>
-            Shared from Vibe &bull; 320 kbps Ad-Free
-          </span>
-          <button type="button" class="shared-dismiss" id="shared-dismiss-btn" aria-label="Dismiss shared track card">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        <div class="shared-top">
+          <span class="status-pill compact"><span class="dot"></span>Shared from Vibe</span>
+          <button type="button" class="icon-btn sm" id="shared-dismiss-btn" aria-label="Dismiss shared song card">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
           </button>
         </div>
-        <div class="shared-spotlight-body">
+        <div class="shared-body">
           <div class="shared-art" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
           </div>
           <div class="shared-meta">
             <h2 class="shared-title" id="shared-song-title"></h2>
             <p class="shared-artist" id="shared-song-artist"></p>
-            <p class="shared-meta-sub" id="shared-version-note">v1.4 Universal APK &bull; 13.26 MB &bull; Free &amp; Ad-Free</p>
+            <p class="shared-sub" id="shared-version-note">v1.5 Universal APK · 13.41 MB · Free &amp; Ad-Free</p>
           </div>
         </div>
         <div class="shared-actions">
-          <a class="btn-primary primary-dl-link" id="shared-dl-cta" href="https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest/download/app-universal-release.apk">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
-            <span id="shared-dl-label">Download Vibe to Play Free</span>
-          </a>
-          <a class="btn-glass" id="shared-open-app" href="vibe://play">Already have Vibe? Open Track</a>
+          <a class="btn btn-primary" id="shared-open-app" href="vibe://play">Open in Vibe App</a>
+          <a class="btn btn-ghost primary-dl-link" id="shared-dl-cta" href="https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5/app-universal-release.apk">Download Vibe v1.5 Free</a>
         </div>
       </aside>
 
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <div class="hero-pill glass-pill">
-            <span class="pill-dot" aria-hidden="true"></span>
-            <span id="hero-status">v1.4 • Free • Zero Ads • Android 8–17</span>
+      <div class="hero-copy anim-in">
+        <div class="status-pill" id="hero-pill">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="hero-status">v1.5 · Released January 1, 2027 · 100% Free &amp; Ad-Free</span>
+        </div>
+        <h1 id="hero-heading" class="hero-title">Feel Every <span class="grad-text">Frequency.</span></h1>
+        <p class="hero-sub">Pure native Android music player crafted in Kotlin &amp; Jetpack Compose — zero ads, zero paywalls, locked 120Hz smoothness, Liquid Glass synced lyrics, and Studio Atmos 3D.</p>
+        <div class="hero-ctas" id="hero-ctas">
+          <a class="btn btn-primary primary-dl-link" id="hero-dl-cta" href="https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5/app-universal-release.apk">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
+            <span id="hero-dl-label">Download Vibe v1.5 (APK · 13.41 MB)</span>
+          </a>
+          <a class="btn btn-ghost" href="#intro">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.52.85l10.5-6.5a1 1 0 0 0 0-1.7l-10.5-6.5A1 1 0 0 0 8 5.5z"/></svg>
+            <span>Watch Official Intro</span>
+          </a>
+        </div>
+        <div class="hero-trust">
+          <span id="hero-compat">Android 8.0+ · 16 KB Page Aligned</span>
+          <span aria-hidden="true">·</span>
+          <button type="button" class="sha-chip" id="hero-copy-sha" title="Copy SHA-256 checksum">
+            <span class="dot emerald"></span>
+            <span id="hero-sha-label">SHA-256 Verified · Copy</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Fanned 3-Phone v1.5 Keynote Display -->
+      <div class="fan-stage anim-in delay-1" aria-label="Vibe v1.5 live Android app previews">
+        <figure class="fan-phone fan-left">
+          <div class="phone-frame">
+            <img src="./assets/images/v15-nowplaying.webp" alt="Vibe v1.5 Now Playing screen with 36-bar spectrum visualizer" width="540" height="1200" fetchpriority="high" decoding="async" />
           </div>
-          <h1 id="hero-heading" class="hero-title">Vibe.<br /><span class="grad-text">Pure Sound.</span></h1>
-          <p class="hero-sub">Ad-free OLED music streaming, Vibe AI personal DJ, Spatial Atmos 3D, and synced lyrics in one universal Android app.</p>
-          <div class="hero-ctas">
-            <a class="btn-primary primary-dl-link" id="hero-dl-cta" href="https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest/download/app-universal-release.apk">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
-              <span id="hero-dl-label">Download for Android · 13.26 MB</span>
-            </a>
-            <a class="btn-glass" href="#film">Watch Intro</a>
-            <a class="btn-text" href="#other-downloads">Other Builds <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></a>
+        </figure>
+        <figure class="fan-phone fan-center">
+          <div class="phone-frame hero-center-frame">
+            <img src="./assets/images/v15-home-dark.webp" alt="Vibe v1.5 Home screen in pure OLED Dark mode" width="540" height="1200" fetchpriority="high" decoding="async" />
+          </div>
+        </figure>
+        <figure class="fan-phone fan-right">
+          <div class="phone-frame">
+            <img src="./assets/images/v15-charts.webp" alt="Vibe v1.5 live Charts screen in Dark mode" width="540" height="1200" loading="eager" decoding="async" />
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- OFFICIAL INTRO VIDEO SHOWCASE (Single Zero-Stall Hardware-Decoded HTML5 Player) -->
+    <section class="section reveal" id="intro" aria-labelledby="intro-heading">
+      <div class="video-layout">
+        <div class="video-copy">
+          <p class="eyebrow">Official Showcase · 90 Seconds</p>
+          <h2 id="intro-heading" class="sec-title">Zero-lag motion.<br />In your hands.</h2>
+          <p class="sec-sub">Engineered specifically for phones, tablets, and desktop browsers — adaptive 720p H.264 Main@L3.1 for cellular mobile and 1080p High@L4.0 for desktop, with faststart streaming and automatic stall recovery.</p>
+          <div class="spec-pills">
+            <span class="spec-pill" id="vid-source-badge">Adaptive H.264</span>
+            <span class="spec-pill">30 fps CFR · AAC 48 kHz</span>
+            <span class="spec-pill">Inline Mobile Safe</span>
+          </div>
+          <div class="video-ext-row">
+            <a class="btn btn-ghost" href="https://www.youtube.com/shorts/9uQpYxfQid4" target="_blank" rel="noopener noreferrer">Watch on YouTube Shorts</a>
           </div>
         </div>
 
-        <!-- Precision-Fitted Flagship Android Phone Frame -->
-        <div class="hero-device-col">
-          <div class="phone-bezel" id="hero-phone">
-            <div class="phone-screen" id="hero-screen">
-              <video
-                id="hero-video"
-                class="screen-layer is-active"
-                data-screen="film"
-                autoplay
-                muted
-                loop
-                playsinline
-                preload="metadata"
-                poster="./assets/images/intro-poster.webp"
-                aria-label="Vibe auto-playing intro video">
-                <source src="./assets/video/intro-clip.webm" type="video/webm" />
-                <source src="./assets/video/intro-clip.mp4" type="video/mp4" />
-              </video>
-              <img class="screen-layer" data-screen="nowplaying" src="./assets/images/hero.webp" alt="Vibe Now Playing OLED screen" width="720" height="1491" decoding="async" />
-              <img class="screen-layer" data-screen="charts" src="./assets/images/charts.webp" alt="Vibe Live Charts screen" width="600" height="1242" loading="lazy" decoding="async" />
-              <img class="screen-layer" data-screen="ai" src="./assets/images/vibe-ai.webp" alt="Vibe AI Personal DJ screen" width="600" height="1242" loading="lazy" decoding="async" />
-              <img class="screen-layer" data-screen="lyrics" src="./assets/images/lyrics.webp" alt="Vibe Synced Lyrics screen" width="600" height="1242" loading="lazy" decoding="async" />
-              <span class="glass-glare" aria-hidden="true"></span>
+        <div class="video-phone-wrap">
+          <div class="phone-frame video-frame" id="video-shell">
+            <video
+              id="intro-video"
+              class="intro-video"
+              playsinline
+              webkit-playsinline
+              preload="metadata"
+              poster="./assets/video/vibe-intro-poster.webp"
+              aria-label="Vibe v1.5 official 90-second intro video">
+            </video>
+
+            <!-- Big center play trigger (shown when paused before first play or ended) -->
+            <button type="button" class="vid-center-btn" id="vid-center-btn" aria-label="Play Vibe official intro video">
+              <svg class="ic-play-lg" viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.52.85l10.5-6.5a1 1 0 0 0 0-1.7l-10.5-6.5A1 1 0 0 0 8 5.5z"/></svg>
+              <svg class="ic-replay-lg" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            </button>
+
+            <!-- Buffering indicator -->
+            <div class="vid-buffering" id="vid-buffering" aria-live="polite" hidden>
+              <span class="spinner" aria-hidden="true"></span>
+              <span>Buffering…</span>
+            </div>
+
+            <!-- Graceful network error / stall fallback -->
+            <div class="vid-error" id="vid-error" role="alert" hidden>
+              <p class="vid-error-title">Stream paused on this connection</p>
+              <div class="vid-error-actions">
+                <button type="button" class="btn btn-primary sm" id="vid-retry-btn">Tap to Retry</button>
+                <a class="btn btn-ghost sm" href="https://www.youtube.com/shorts/9uQpYxfQid4" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+              </div>
+            </div>
+
+            <!-- Custom 120Hz GPU Controls -->
+            <div class="vid-controls" id="vid-controls">
+              <div class="vid-scrubber" id="vid-scrubber" role="slider" tabindex="0" aria-label="Seek video" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="vid-track">
+                  <div class="vid-buf" id="vid-buf"></div>
+                  <div class="vid-fill" id="vid-fill"></div>
+                </div>
+              </div>
+              <div class="vid-ctrl-row">
+                <button type="button" class="vid-btn" id="vid-play-btn" aria-label="Play video">
+                  <svg class="ic-p" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.52.85l10.5-6.5a1 1 0 0 0 0-1.7l-10.5-6.5A1 1 0 0 0 8 5.5z"/></svg>
+                  <svg class="ic-pa" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" hidden><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+                </button>
+                <span class="vid-time" id="vid-time">0:00 / 1:30</span>
+                <div class="vid-right-btns">
+                  <button type="button" class="vid-btn" id="vid-mute-btn" aria-label="Mute or unmute video">
+                    <svg class="ic-vol" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                    <svg class="ic-mute" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6M17 9l6 6"/></svg>
+                  </button>
+                  <button type="button" class="vid-btn" id="vid-fs-btn" aria-label="Toggle fullscreen">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
-
-          <div class="screen-switcher" role="tablist" aria-label="Switch preview inside phone">
-            <button type="button" class="sw-pill active" data-target-screen="film" role="tab" aria-selected="true">Intro Film</button>
-            <button type="button" class="sw-pill" data-target-screen="nowplaying" role="tab" aria-selected="false">Now Playing</button>
-            <button type="button" class="sw-pill" data-target-screen="charts" role="tab" aria-selected="false">Live Charts</button>
-            <button type="button" class="sw-pill" data-target-screen="ai" role="tab" aria-selected="false">Vibe AI</button>
-            <button type="button" class="sw-pill" data-target-screen="lyrics" role="tab" aria-selected="false">Lyrics</button>
-          </div>
         </div>
       </div>
     </section>
 
-    <!-- Dedicated Full-Width Cinema Intro Film Band -->
-    <section class="chapter reveal" id="film" aria-labelledby="film-heading">
-      <div class="cinema-band">
-        <div class="cinema-copy">
-          <p class="eyebrow">Cinema Preview</p>
-          <h2 id="film-heading" class="chapter-title-left">See Vibe in motion.</h2>
-          <p class="chapter-sub left">Instant launch choreography, OLED depth, real-time waveforms, and seamless playback — playing silently on loop with zero lag.</p>
-          <div class="cinema-actions">
-            <button type="button" class="btn-glass glass-pill" id="cinema-toggle" aria-label="Pause intro film">
-              <svg id="cinema-icon-pause" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
-              <svg id="cinema-icon-play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" hidden><path d="M8 5.5v13a1 1 0 0 0 1.52.85l10.5-6.5a1 1 0 0 0 0-1.7l-10.5-6.5A1 1 0 0 0 8 5.5z"/></svg>
-              <span id="cinema-label">Pause</span>
-            </button>
-            <button type="button" class="btn-glass glass-pill" id="cinema-restart" aria-label="Restart intro film">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
-              <span>Restart</span>
-            </button>
-            <a class="btn-text" href="./assets/video/vibe-intro.mp4" target="_blank" rel="noopener noreferrer">Full 90s Film <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></a>
-          </div>
-        </div>
-        <div class="cinema-stage">
-          <div class="cinema-frame">
-            <video
-              id="cinema-video"
-              autoplay
-              muted
-              loop
-              playsinline
-              preload="none"
-              poster="./assets/images/video-poster.webp"
-              aria-label="Vibe full showcase preview">
-              <source src="./assets/video/intro-clip.webm" type="video/webm" />
-              <source src="./assets/video/intro-clip.mp4" type="video/mp4" />
-            </video>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CHAPTER 2: Apple Highlights Horizontal Editorial Reel -->
-    <section class="chapter reveal" id="overview" aria-labelledby="reel-heading">
-      <div class="chapter-head-row">
+    <!-- NATIVE CSS SCROLL-SNAP SHOWCASE GALLERY -->
+    <section class="section reveal" id="gallery" aria-labelledby="gallery-heading">
+      <div class="sec-head-row">
         <div>
-          <p class="eyebrow">Highlights</p>
-          <h2 id="reel-heading" class="chapter-title">Get the highlights.</h2>
+          <p class="eyebrow">Live v1.5 Captures</p>
+          <h2 id="gallery-heading" class="sec-title">Built for OLED &amp; Pearl Light.</h2>
         </div>
-        <div class="reel-arrows">
-          <button type="button" class="round-btn" id="reel-prev" aria-label="Previous highlight">
+        <div class="gal-arrows">
+          <button type="button" class="icon-btn" id="gal-prev" aria-label="Previous screenshot">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
           </button>
-          <button type="button" class="round-btn" id="reel-next" aria-label="Next highlight">
+          <button type="button" class="icon-btn" id="gal-next" aria-label="Next screenshot">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
           </button>
         </div>
       </div>
-
-      <div class="reel-track" id="reel-track" role="region" aria-label="Feature highlights">
-        <button type="button" class="reel-card" data-lightbox-idx="0">
-          <div class="reel-head">
-            <span class="tag-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
-            <h3>Pure OLED &amp; 240Hz Motion</h3>
-            <p>True black canvas with adaptive high-refresh animations and Thermal Guard.</p>
-          </div>
-          <div class="reel-phone"><img src="./assets/images/home-dark.webp" alt="Vibe OLED Home screen" width="600" height="1242" loading="lazy" decoding="async" /></div>
-        </button>
-        <button type="button" class="reel-card" data-lightbox-idx="4">
-          <div class="reel-head">
-            <span class="tag-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg></span>
-            <h3>Vibe AI Autonomous DJ</h3>
-            <p>Ask by voice, hum a melody, or tap a mood to build seamless queues.</p>
-          </div>
-          <div class="reel-phone"><img src="./assets/images/vibe-ai.webp" alt="Vibe AI Personal DJ screen" width="600" height="1242" loading="lazy" decoding="async" /></div>
-        </button>
-        <button type="button" class="reel-card" data-lightbox-idx="6">
-          <div class="reel-head">
-            <span class="tag-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></span>
-            <h3>Spatial Atmos &amp; Studio EQ</h3>
-            <p>5-band equalizer, Bass Boost, A–B loop, Mono Audio, and smooth sleep fade.</p>
-          </div>
-          <div class="reel-phone"><img class="pos-controls" src="./assets/images/controls.webp" alt="Studio Controls screen" width="600" height="1242" loading="lazy" decoding="async" /></div>
-        </button>
-        <button type="button" class="reel-card" data-lightbox-idx="3">
-          <div class="reel-head">
-            <span class="tag-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
-            <h3>Synced Lyrics &amp; Quote Cards</h3>
-            <p>Real-time line highlights, offline bundled lyrics, and Romanized script.</p>
-          </div>
-          <div class="reel-phone"><img src="./assets/images/lyrics.webp" alt="Synced Lyrics screen" width="600" height="1242" loading="lazy" decoding="async" /></div>
-        </button>
-        <button type="button" class="reel-card" data-lightbox-idx="8">
-          <div class="reel-head">
-            <span class="tag-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
-            <h3>Unlimited Sequential Library</h3>
-            <p>Drag-and-drop reorder, 7 sort modes, folders, pins, and Home Screen widgets.</p>
-          </div>
-          <div class="reel-phone"><img src="./assets/images/library-dark.webp" alt="Vibe Library screen" width="600" height="1242" loading="lazy" decoding="async" /></div>
-        </button>
-        <button type="button" class="reel-card" data-lightbox-idx="10">
-          <div class="reel-head">
-            <span class="tag-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></span>
-            <h3>Vibe Replay Stats</h3>
-            <p>Private on-device listening insights with one-tap shareable highlights.</p>
-          </div>
-          <div class="reel-phone"><img src="./assets/images/replay.webp" alt="Vibe Replay stats screen" width="600" height="1242" loading="lazy" decoding="async" /></div>
-        </button>
+      <div class="gal-track" id="gal-track" role="region" aria-label="Vibe v1.5 screenshot carousel">
+        <button type="button" class="gal-item" data-lb="0"><div class="phone-frame mini"><img src="./assets/images/v15-home-dark.webp" alt="Home OLED Dark" width="540" height="1200" loading="lazy" decoding="async" /></div><span>Home · OLED Dark</span></button>
+        <button type="button" class="gal-item" data-lb="1"><div class="phone-frame mini"><img src="./assets/images/v15-home-light.webp" alt="Home Pearl Light" width="540" height="1200" loading="lazy" decoding="async" /></div><span>Home · Pearl Light</span></button>
+        <button type="button" class="gal-item" data-lb="2"><div class="phone-frame mini"><img src="./assets/images/v15-nowplaying.webp" alt="Now Playing 36-bar spectrum" width="540" height="1200" loading="lazy" decoding="async" /></div><span>Now Playing</span></button>
+        <button type="button" class="gal-item" data-lb="3"><div class="phone-frame mini"><img src="./assets/images/v15-lyrics.webp" alt="Liquid Glass Synced Lyrics" width="540" height="1200" loading="lazy" decoding="async" /></div><span>Liquid Glass Lyrics</span></button>
+        <button type="button" class="gal-item" data-lb="4"><div class="phone-frame mini"><img src="./assets/images/v15-dsp-eq.webp" alt="Spatial Atmos 3D and 5-Band EQ" width="540" height="1200" loading="lazy" decoding="async" /></div><span>Spatial Atmos &amp; EQ</span></button>
+        <button type="button" class="gal-item" data-lb="5"><div class="phone-frame mini"><img src="./assets/images/v15-vibe-ai.webp" alt="Vibe AI Personal DJ" width="540" height="1200" loading="lazy" decoding="async" /></div><span>Vibe AI DJ</span></button>
+        <button type="button" class="gal-item" data-lb="6"><div class="phone-frame mini"><img src="./assets/images/v15-charts.webp" alt="Live Global and Regional Charts" width="540" height="1200" loading="lazy" decoding="async" /></div><span>Live Charts</span></button>
+        <button type="button" class="gal-item" data-lb="7"><div class="phone-frame mini"><img src="./assets/images/v15-import.webp" alt="Universal Playlist Import sheet" width="540" height="1200" loading="lazy" decoding="async" /></div><span>Playlist Import</span></button>
       </div>
-      <div class="reel-dots" id="reel-dots" aria-label="Carousel pagination"></div>
+      <div class="gal-dots" id="gal-dots" aria-label="Gallery pagination"></div>
     </section>
 
-    <!-- CHAPTER 3: Balanced Equal-Height Bento Feature Grid -->
-    <section class="chapter reveal" id="features" aria-labelledby="features-heading">
-      <div class="chapter-head-center">
-        <p class="eyebrow">Every Detail</p>
-        <h2 id="features-heading" class="chapter-title">Everything music should be.</h2>
-        <p class="chapter-sub">Thoughtfully designed from first tap to midnight fade-out.</p>
+    <!-- VERIFIED v1.5 FEATURE BENTO GRID -->
+    <section class="section reveal" id="features" aria-labelledby="features-heading">
+      <div class="sec-head-center">
+        <p class="eyebrow">Real Verified Engineering</p>
+        <h2 id="features-heading" class="sec-title">Everything inside Vibe v1.5.</h2>
+        <p class="sec-sub">Zero bloat, zero trackers, zero paywalls — every single feature below ships free in Build 6.</p>
       </div>
-
-      <div class="bento-grid">
-        <article class="bento-card span-7">
-          <div class="bento-copy">
-            <span class="eyebrow">Discovery</span>
-            <h3>Live Global &amp; Regional Charts</h3>
-            <p>Real-time Bollywood, Punjabi, English, and K-Pop charts with a Popular Singers Hub.</p>
-          </div>
-          <button type="button" class="bento-phone" data-lightbox-idx="5" aria-label="Expand Charts screenshot">
-            <img src="./assets/images/charts.webp" alt="Global and Regional Charts" width="600" height="1242" loading="lazy" decoding="async" />
-          </button>
+      <div class="bento">
+        <article class="b-card tilt span-2">
+          <div class="b-ico accent"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+          <h3>120Hz Native Compose Engine</h3>
+          <p>Pure OLED Dark &amp; Pearl Light themes built 100% in Kotlin &amp; Jetpack Compose with Strong Skipping, keep-alive tab transitions, clipped full-bleed ambient artwork, and locked max refresh-rate rendering (120–265Hz+ hardware-ready).</p>
+          <div class="chip-row"><span>0.00% Warm Tab Jank</span><span>Frame-0 Bar Polarity</span><span>Thermal Guard</span></div>
         </article>
-
-        <article class="bento-card span-5">
-          <div class="bento-copy">
-            <span class="eyebrow">Offline Fidelity</span>
-            <h3>320 kbps M4A + Lyrics</h3>
-            <p>Save songs with synced lyrics bundled for seamless airplane-mode listening.</p>
-            <div class="pill-row">
-              <span class="chip-static active">320k HQ</span>
-              <span class="chip-static">160k</span>
-              <span class="chip-static">96k</span>
-            </div>
-          </div>
-          <button type="button" class="bento-phone sm" data-lightbox-idx="7" aria-label="Expand Audio Info screenshot">
-            <img class="pos-bottom" src="./assets/images/audio-info.webp" alt="320 kbps Audio Info badge" width="600" height="1242" loading="lazy" decoding="async" />
-          </button>
+        <article class="b-card tilt">
+          <div class="b-ico cyan"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+          <h3>Dual-Deck Instant Playback</h3>
+          <p>Standby preloading paired with a 512 MB LRU disk cache, offline M4A downloads, and accurate 3-second Previous step-back behavior.</p>
         </article>
-
-        <article class="bento-card span-5">
-          <div class="bento-copy">
-            <div class="mini-head">
-              <span class="eyebrow">Themes</span>
-              <div class="mini-switch" role="tablist" aria-label="Preview app theme">
-                <button type="button" class="mini-btn active" data-mini-theme="dark" role="tab" aria-selected="true">Dark</button>
-                <button type="button" class="mini-btn" data-mini-theme="light" role="tab" aria-selected="false">Light</button>
-              </div>
-            </div>
-            <h3>OLED Dark &amp; Porcelain Light</h3>
-            <p>Switch cleanly with a curtain transition tuned for zero eye strain.</p>
-          </div>
-          <div class="mini-dual" id="mini-dual" data-mini="dark">
-            <button type="button" class="mini-phone" data-lightbox-idx="0" aria-label="Expand Home theme preview">
-              <img class="m-dark" src="./assets/images/home-dark.webp" alt="Vibe Home Dark" width="600" height="1242" loading="lazy" decoding="async" />
-              <img class="m-light" src="./assets/images/home-light.webp" alt="Vibe Home Light" width="600" height="1242" loading="lazy" decoding="async" />
-            </button>
-            <button type="button" class="mini-phone" data-lightbox-idx="8" aria-label="Expand Library theme preview">
-              <img class="m-dark" src="./assets/images/library-dark.webp" alt="Vibe Library Dark" width="600" height="1242" loading="lazy" decoding="async" />
-              <img class="m-light" src="./assets/images/library-light.webp" alt="Vibe Library Light" width="600" height="1242" loading="lazy" decoding="async" />
-            </button>
-          </div>
+        <article class="b-card tilt">
+          <div class="b-ico pink"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <h3>Liquid Glass Synced Lyrics</h3>
+          <p>Real-time AGSL frosted artwork optics, balanced multi-line highlight bars, romanization toggle, and shareable lyric quote cards.</p>
         </article>
-
-        <article class="bento-card span-7">
-          <div class="bento-copy">
-            <span class="eyebrow">Privacy First</span>
-            <h3>Zero Ads. Zero Trackers.</h3>
-            <p>No paywalls, no login walls, and local JSON library backup you fully own.</p>
-            <div class="pill-row">
-              <span class="chip-static">No Ads</span>
-              <span class="chip-static">No Account</span>
-              <span class="chip-static">On-Device Library</span>
-              <span class="chip-static">SHA-256 Verified</span>
-            </div>
-          </div>
-          <button type="button" class="bento-phone" data-lightbox-idx="2" aria-label="Expand Now Playing screenshot">
-            <img src="./assets/images/nowplaying.webp" alt="Clean Now Playing interface" width="600" height="1242" loading="lazy" decoding="async" />
-          </button>
+        <article class="b-card tilt">
+          <div class="b-ico emerald"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></div>
+          <h3>Studio Audio DSP</h3>
+          <p>Spatial Atmos 3D, 5-Band EQ, Bass Boost, Sound Check normalization, equal-power Crossfade, and A–B Loop — completely free.</p>
+        </article>
+        <article class="b-card tilt">
+          <div class="b-ico violet"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg></div>
+          <h3>Vibe AI Autonomous DJ</h3>
+          <p>On-device Hum-to-Identify, Mood Blending, Circadian Autopilot, and verified Occasion Sync queues with nested-title deduplication.</p>
+        </article>
+        <article class="b-card tilt">
+          <div class="b-ico cyan"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg></div>
+          <h3>Universal Playlist Import</h3>
+          <p>1-tap import from Spotify, YouTube, JioSaavn, Apple Music links, or raw M3U / Song–Artist text lists with bounded safe parsing.</p>
+        </article>
+        <article class="b-card tilt">
+          <div class="b-ico emerald"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>SHA-256 Verified Auto-Updates</h3>
+          <p>Every update is verified against HTTPS + SHA-256 before install, with seamless post-update auto-restart and intact user library data.</p>
         </article>
       </div>
     </section>
 
-    <!-- CHAPTER 4: Spatial Atmos & Studio Acoustic Stage -->
-    <section class="chapter reveal" id="audio" aria-labelledby="audio-heading">
-      <div class="dark-stage">
-        <div class="stage-head">
-          <span class="tag-icon dark" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span>
-          <h2 id="audio-heading" class="chapter-title light-ink">Spatial Atmos. Studio Sound.</h2>
-          <p class="chapter-sub light-muted">Tap any DSP profile to preview real-time acoustic shaping.</p>
-        </div>
-
-        <div class="dsp-tabs" role="tablist" aria-label="DSP modes">
-          <button type="button" class="dsp-btn active" data-dsp="atmos" role="tab" aria-selected="true">Spatial Atmos</button>
-          <button type="button" class="dsp-btn" data-dsp="eq" role="tab" aria-selected="false">5-Band EQ</button>
-          <button type="button" class="dsp-btn" data-dsp="bass" role="tab" aria-selected="false">Bass Boost</button>
-          <button type="button" class="dsp-btn" data-dsp="check" role="tab" aria-selected="false">Sound Check</button>
-          <button type="button" class="dsp-btn" data-dsp="automix" role="tab" aria-selected="false">AutoMix</button>
-        </div>
-
-        <div class="dsp-box">
-          <canvas id="dsp-canvas" width="960" height="260" aria-label="Interactive DSP spectrum preview"></canvas>
-          <div class="dsp-caption">
-            <strong id="dsp-title">Spatial Atmos 3D</strong>
-            <span id="dsp-desc">Wider soundstage with virtualized depth and anchored vocals.</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CHAPTER 5: Vibe AI & Bilingual Synced Lyrics Split -->
-    <section class="chapter reveal" id="vibe-ai" aria-labelledby="ai-heading">
-      <div class="chapter-head-center">
-        <p class="eyebrow">Intelligence &amp; Words</p>
-        <h2 id="ai-heading" class="chapter-title">Just ask. Or just hum.</h2>
-      </div>
+    <!-- WHAT'S NEW + 3-STEP INSTALL GUIDE -->
+    <section class="section reveal" id="whats-new" aria-labelledby="wn-heading">
       <div class="split-2">
-        <article class="panel-card">
-          <div class="ai-orb-wrap" id="ai-orb-wrap"><div class="ai-orb" aria-hidden="true"><span></span></div></div>
-          <h3>Vibe AI Personal DJ</h3>
-          <p class="panel-sub">Tap a prompt to preview Vibe’s native on-device action engine.</p>
-          <div class="prompt-row">
-            <button type="button" class="chip active" data-ai="lofi">Late night lo-fi</button>
-            <button type="button" class="chip" data-ai="workout">Workout mode</button>
-            <button type="button" class="chip" data-ai="hum">Hum to ID</button>
-            <button type="button" class="chip" data-ai="queue">Clean queue</button>
-          </div>
-          <div class="ai-console" aria-live="polite">
-            <div class="ai-step" id="ai-action">Vibe AI · Mood Mix Ready</div>
-            <div class="ai-reply" id="ai-reply">Queued 24 midnight lo-fi tracks • Bass +22% • Sleep timer standby.</div>
-          </div>
-        </article>
-
-        <article class="panel-card" id="lyrics">
-          <div class="lyrics-head">
-            <div>
-              <h3>Synced Lyrics</h3>
-              <p class="panel-sub">Real-time line highlights with instant script conversion.</p>
-            </div>
-            <button type="button" class="roman-btn" id="romanize-toggle" aria-pressed="false">अ → A</button>
-          </div>
-          <div class="lyrics-box" id="lyrics-stage" aria-live="polite">
-            <p class="lyr-line"></p>
-            <p class="lyr-line"></p>
-            <p class="lyr-line"></p>
-            <p class="lyr-line"></p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- CHAPTER 6: Bring Your Entire Library (ALL 8 Crisp Inline Platform SVGs) -->
-    <section class="chapter reveal" id="import" aria-labelledby="import-heading">
-      <div class="chapter-head-center">
-        <p class="eyebrow">Effortless Switching</p>
-        <h2 id="import-heading" class="chapter-title">Bring your entire library.</h2>
-        <p class="chapter-sub">Paste any public playlist link or import local M3U and JSON backups in seconds.</p>
-      </div>
-      <div class="platform-grid" role="list" aria-label="Supported music platforms">
-        <div class="plat-card" role="listitem" data-platform="spotify">
-          <span class="plat-ico" style="--brand:#1DB954" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="10" stroke="none" fill="currentColor" opacity="0.16"/><path d="M6.8 9.2c3.6-1 7.6-.7 10.6 1"/><path d="M7.6 12.6c3-.8 6.3-.6 8.8.8"/><path d="M8.5 15.8c2.3-.6 4.8-.4 6.8.6"/></svg>
-          </span>
-          <span class="plat-name">Spotify</span>
+        <div class="glass-panel">
+          <p class="eyebrow">January 1, 2027</p>
+          <h2 id="wn-heading" class="panel-title">What’s New in <span id="wn-ver">v1.5</span></h2>
+          <details class="acc-item" open>
+            <summary>Build 6 Release Highlights</summary>
+            <ul class="notes-list" id="notes-list">
+              <li>Instant Playback &amp; Accurate Previous/Next — Dual-deck preloading, 512 MB LRU cache, and 3-second Previous step-back behavior.</li>
+              <li>Verified Occasion Sync — Balanced nested-title deduplication and strict SEO-spam filtering across curated celebration queues.</li>
+              <li>120Hz+ Motion &amp; Edge-to-Edge Polish — Clipped Now Playing ambient art, Frame-0 system bar polarity switching, and animated chart shimmers.</li>
+              <li>Safer Sheets &amp; Off-Main Backup Restore — Hoisted Singer Hub headers, empty-state Retry button, async JSON restore, and bounded text inputs.</li>
+              <li>99 Passing Unit Tests &amp; 0 Lint Errors — 16 KB page-aligned binaries signed by CN=Sudeep Anand.</li>
+            </ul>
+          </details>
         </div>
 
-        <div class="plat-card" role="listitem" data-platform="youtube-music">
-          <span class="plat-ico" style="--brand:#FF0033" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none"><circle cx="12" cy="12" r="10" fill="currentColor"/><circle cx="12" cy="12" r="6" stroke="#fff" stroke-width="1.3"/><path d="M10.2 9.4l4.6 2.6-4.6 2.6V9.4z" fill="#fff"/></svg>
-          </span>
-          <span class="plat-name">YouTube Music</span>
-        </div>
-
-        <div class="plat-card" role="listitem" data-platform="apple-music">
-          <span class="plat-ico" style="--brand:#FA243C" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><rect x="2" y="2" width="20" height="20" rx="5" opacity="0.16"/><path d="M16.5 6.2L10 7.6v7.1a2.3 2.3 0 1 1-1.6-2.2V6.9c0-.5.3-.9.8-1l7.1-1.5c.7-.1 1.2.4 1.2 1v7.6a2.3 2.3 0 1 1-1.6-2.2V6.2z"/></svg>
-          </span>
-          <span class="plat-name">Apple Music</span>
-        </div>
-
-        <div class="plat-card" role="listitem" data-platform="jiosaavn">
-          <span class="plat-ico" style="--brand:#2BC5B4" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke="none" fill="currentColor" opacity="0.16"/><path d="M7.5 14.5c0-2.5 2-4.5 4.5-4.5s4.5 2 4.5 4.5"/><path d="M10 14.5a2 2 0 1 1 4 0"/><path d="M12 7v3"/></svg>
-          </span>
-          <span class="plat-name">JioSaavn</span>
-        </div>
-
-        <div class="plat-card" role="listitem" data-platform="amazon-music">
-          <span class="plat-ico" style="--brand:#00A8E1" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" stroke="none" fill="currentColor" opacity="0.16"/><path d="M6.5 14.5c3.5 2.4 7.6 2.4 11 0"/><path d="M15.4 13.4l2.4.9-.8 2.4"/><path d="M9 10.5v-2M12 10.5V7M15 10.5v-2"/></svg>
-          </span>
-          <span class="plat-name">Amazon Music</span>
-        </div>
-
-        <div class="plat-card" role="listitem" data-platform="soundcloud">
-          <span class="plat-ico" style="--brand:#FF5500" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M11 16.5h6.5a3 3 0 0 0 .3-6 4.5 4.5 0 0 0-8.6-.9V16.5z"/><rect x="7" y="10.2" width="1.4" height="6.3" rx="0.7"/><rect x="4.6" y="11.6" width="1.4" height="4.9" rx="0.7"/><rect x="2.3" y="12.8" width="1.3" height="3.7" rx="0.6"/></svg>
-          </span>
-          <span class="plat-name">SoundCloud</span>
-        </div>
-
-        <div class="plat-card" role="listitem" data-platform="deezer">
-          <span class="plat-ico" style="--brand:#A238FF" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><rect x="3" y="13" width="3" height="6" rx="1"/><rect x="7.5" y="10" width="3" height="9" rx="1"/><rect x="12" y="6" width="3" height="13" rx="1"/><rect x="16.5" y="9" width="3" height="10" rx="1"/></svg>
-          </span>
-          <span class="plat-name">Deezer</span>
-        </div>
-
-        <div class="plat-card" role="listitem" data-platform="m3u">
-          <span class="plat-ico" style="--brand:#7B61FF" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>
-          </span>
-          <span class="plat-name">M3U &amp; Local Files</span>
+        <div class="glass-panel">
+          <p class="eyebrow">Takes Under 30 Seconds</p>
+          <h2 class="panel-title">3-Step Install Guide</h2>
+          <ol class="steps-list">
+            <li><strong>Download the APK</strong><span>Tap <em>Download Vibe v1.5</em> below to grab the verified Universal APK (works on every ARM Android phone).</span></li>
+            <li><strong>Allow Install from Browser</strong><span>When Android asks, toggle <em>Allow from this source</em> for Chrome or your file manager.</span></li>
+            <li><strong>Verify &amp; Enjoy</strong><span>Install in place (your playlists &amp; favorites stay intact) and compare the SHA-256 hash below anytime.</span></li>
+          </ol>
         </div>
       </div>
     </section>
 
-    <!-- CHAPTER 7: 2027 Engineering Metrics Strip -->
-    <section class="chapter reveal" aria-label="Specifications">
-      <div class="metrics-grid">
-        <div class="metric-card"><strong>0</strong><span>Ads or Paywalls</span></div>
-        <div class="metric-card"><strong>240Hz</strong><span>Smooth GPU UI</span></div>
-        <div class="metric-card"><strong>320 kbps</strong><span>Hi-Res Offline Audio</span></div>
-        <div class="metric-card"><strong>16 KB</strong><span>Android 16+ Ready</span></div>
-      </div>
-    </section>
-
-    <!-- CHAPTER 8: Primary UNIVERSAL APK Download Hub -->
-    <section class="chapter reveal" id="download" aria-labelledby="dl-heading">
-      <div class="chapter-head-center">
+    <!-- DOWNLOAD HUB -->
+    <section class="section reveal" id="download" aria-labelledby="dl-heading">
+      <div class="sec-head-center">
         <p class="eyebrow">Official Signed Release</p>
-        <h2 id="dl-heading" class="chapter-title">Download Vibe for Android.</h2>
-        <p class="chapter-sub">One verified Universal APK — installs cleanly on every modern and legacy ARM Android device.</p>
+        <h2 id="dl-heading" class="sec-title">Download Vibe v1.5 Free.</h2>
+        <p class="sec-sub">Signed directly by Sudeep Anand — zero third-party repackaging, zero ads, 16 KB page-aligned.</p>
       </div>
 
-      <div class="dl-primary-card">
-        <div class="dl-main-col">
-          <div class="verified-pill">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-            <span id="dl-badge">Verified Universal Build · CN=Sudeep Anand</span>
-          </div>
-          <h3 class="dl-card-title">Vibe <span id="dl-version">v1.4</span> <span class="build-tag" id="dl-code">Build 5</span></h3>
-          <div class="dl-spec-row">
-            <div><span>Package</span><strong id="dl-pkg">Universal APK</strong></div>
-            <div><span>Size</span><strong id="dl-size">13.26 MB</strong></div>
-            <div><span>Android</span><strong id="dl-sdk">8.0 – 15+</strong></div>
+      <div class="dl-card">
+        <div class="dl-left">
+          <div class="status-pill"><span class="dot emerald"></span><span id="dl-badge">CN=Sudeep Anand · Verified Release</span></div>
+          <h3 class="dl-title">Vibe <span id="dl-version">v1.5</span> <span class="build-tag" id="dl-code">Build 6</span></h3>
+          <div class="dl-specs">
+            <div><span>Released</span><strong id="dl-date">Jan 1, 2027</strong></div>
+            <div><span>Size</span><strong id="dl-size">13.41 MB</strong></div>
+            <div><span>Android</span><strong id="dl-sdk">8.0 – 17</strong></div>
             <div><span>Alignment</span><strong>16 KB Page</strong></div>
           </div>
-          <div class="dl-btn-row">
-            <a class="btn-primary primary-dl-link" id="hub-dl-cta" href="https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest/download/app-universal-release.apk">
+          <div class="dl-actions">
+            <a class="btn btn-primary primary-dl-link" href="https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5/app-universal-release.apk">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
-              <span id="hub-dl-label">Download for Android · Universal</span>
+              <span id="hub-dl-label">Download Universal APK · 13.41 MB</span>
             </a>
-            <a class="btn-glass uptodown-btn" href="#other-downloads" title="Uptodown listing pending review — see direct releases">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" fill="#00AAD5" opacity="0.2" stroke="#00AAD5" stroke-width="1.8"/><path d="M12 8v6m0 0l-3-3m3 3l3-3" stroke="#00AAD5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <span>Uptodown</span>
-            </a>
+            <a class="btn btn-ghost" href="https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/tag/v1.5" target="_blank" rel="noopener noreferrer">Release Notes</a>
           </div>
           <div class="sha-bar">
-            <code id="hub-sha">64b06d3975aeadca6dbf16de79f4bd467d3897bd7ae8336e429b723711a672d2</code>
-            <button type="button" class="copy-btn" id="copy-uni-sha" aria-label="Copy SHA-256 for Universal APK">
-              <svg class="ic-copy" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              <svg class="ic-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M20 6L9 17l-5-5"/></svg>
-              <span>Copy SHA-256</span>
-            </button>
+            <code id="hub-sha">b4b546abaa849584d129eec6fc03a97c752232496042efff5ea5cdb9c263d166</code>
+            <button type="button" class="copy-btn" id="copy-uni-sha" aria-label="Copy SHA-256 checksum">Copy SHA-256</button>
           </div>
         </div>
-
-        <div class="dl-notes-col">
-          <div class="notes-inner">
-            <span class="eyebrow">What’s New</span>
-            <ul class="notes-list" id="notes-list">
-              <li>Optical Liquid Glass Synced Lyrics — Real-time frosted glass blur, vibrant album-art glow, micro-frost grain, and crisp specular edges with smooth manual scroll protection.</li>
-              <li>Apple iOS 27 Player Polish — Balanced multi-line lyric accent bars, instant tap-to-seek lyric recentering, refined dark and light sheets, and adaptive tablet navigation.</li>
-              <li>Instant Website Song Sharing — One-tap clickable song links opening a rich track spotlight on the official Vibe website that launches straight into playback.</li>
-              <li>Zero-Lag Motion &amp; Max Refresh Rate — Fluid 120–265Hz+ spring animations, seamless drag-release continuity across the dock, mini-player, artwork, and sheets, and isolated view updates.</li>
-              <li>Rock-Solid Timeline &amp; Scrubber Accuracy — Unified 50ms playback clock, zero snap-back seeking on slow networks, and clean end-of-track transitions.</li>
-            </ul>
+        <div class="dl-qr">
+          <div class="qr-box">
+            <img src="./assets/images/download-qr.svg" alt="QR code to open Vibe v1.5 download page on Android" width="116" height="116" loading="lazy" decoding="async" />
           </div>
-          <div class="qr-row">
-            <div class="qr-white">
-              <img src="./assets/images/download-qr.svg" alt="QR code for Vibe download" width="76" height="76" loading="lazy" decoding="async" />
-            </div>
-            <div>
-              <strong>Scan on Android</strong>
-              <span>Point your camera to install the latest verified build directly.</span>
-            </div>
-          </div>
+          <strong>Scan on Android</strong>
+          <span>Opens this verified release page directly.</span>
         </div>
       </div>
 
-      <!-- Secondary Panel: Separate Architecture-Specific Builds & Archive -->
-      <details class="other-builds" id="other-downloads" open>
-        <summary class="other-summary">
-          <span>Other Builds &amp; Architectures</span>
+      <details class="other-builds" id="other-downloads">
+        <summary>
+          <span>Architecture-Specific Builds (Smaller Downloads)</span>
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
         </summary>
-        <div class="other-grid">
+        <div class="arch-grid">
           <div class="arch-card">
-            <div class="arch-top">
-              <strong>arm64-v8a</strong>
-              <span class="arch-size" id="arm64-size">5.75 MB</span>
-            </div>
-            <p>Smaller build for modern 64-bit Android phones.</p>
-            <code class="arch-sha" id="arm64-sha">d8d927a55577e1e70a9968ab5e6d003a045687b39f75778880d873800f9e3386</code>
-            <a class="btn-glass arch-btn" id="arm64-dl" href="https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest/download/app-arm64-v8a-release.apk">Download arm64-v8a</a>
+            <div class="arch-top"><strong>arm64-v8a</strong><span id="arm64-size">5.89 MB</span></div>
+            <p>Recommended smaller APK for modern 64-bit phones.</p>
+            <code id="arm64-sha">6a49f29be59f91fc39a3192ef0094329cbddc52084ee536868272d5c70dfa3cd</code>
+            <a class="btn btn-ghost sm" id="arm64-dl" href="https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5/app-arm64-v8a-release.apk">Download arm64-v8a</a>
           </div>
           <div class="arch-card">
-            <div class="arch-top">
-              <strong>armeabi-v7a</strong>
-              <span class="arch-size" id="v7a-size">4.79 MB</span>
-            </div>
-            <p>Compact build for older 32-bit Android phones.</p>
-            <code class="arch-sha" id="v7a-sha">e54262f1202c98830baf8b35f87543be4e3ff0fb34a6617cefcd383cda5db71b</code>
-            <a class="btn-glass arch-btn" id="v7a-dl" href="https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/latest/download/app-armeabi-v7a-release.apk">Download armeabi-v7a</a>
+            <div class="arch-top"><strong>armeabi-v7a</strong><span id="v7a-size">4.93 MB</span></div>
+            <p>Compact build for older 32-bit Android devices.</p>
+            <code id="v7a-sha">878edea8fcabfda97b0c4b5eabe6f9908fe2fe9c2c543bc93a20e72e084363bd</code>
+            <a class="btn btn-ghost sm" id="v7a-dl" href="https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5/app-armeabi-v7a-release.apk">Download armeabi-v7a</a>
           </div>
           <div class="arch-card">
-            <div class="arch-top">
-              <strong>Release Archive</strong>
-              <span class="arch-size">SHA-256</span>
-            </div>
-            <p>Inspect release notes, checksums, and past versions on GitHub.</p>
-            <code class="arch-sha">anandsudeep9430-btech-cse/vibe-releases</code>
-            <a class="btn-glass arch-btn" href="https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases" target="_blank" rel="noopener noreferrer">View GitHub Releases</a>
+            <div class="arch-top"><strong>All Releases</strong><span>GitHub</span></div>
+            <p>Browse SHA256SUMS.txt, tags, and older releases.</p>
+            <code>anandsudeep9430-btech-cse/vibe-releases</code>
+            <a class="btn btn-ghost sm" href="https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases" target="_blank" rel="noopener noreferrer">View Archive</a>
           </div>
         </div>
       </details>
     </section>
 
-    <!-- CHAPTER 9: Creator Spotlight & Footer (ALL Required Social SVG Icons) -->
-    <section class="chapter reveal" id="creator" aria-labelledby="creator-heading">
-      <div class="creator-card">
-        <div class="creator-emblem">
-          <img src="./assets/images/vibe-logo.webp" alt="Vibe emblem" width="44" height="44" loading="lazy" decoding="async" />
-        </div>
-        <p class="eyebrow">Creator &amp; Lead Architect</p>
-        <h2 id="creator-heading" class="creator-name">Sudeep Anand</h2>
-        <p class="chapter-sub">Built with an obsession for pure sound, OLED contrast, zero-lag motion, and honest software.</p>
-        <div class="social-row">
-          <a class="social-btn" href="https://www.linkedin.com/in/sudeep-anand-87553041a/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.3-.02-3-1.83-3-1.83 0-2.1 1.43-2.1 2.9V21h-4V9z"/></svg>
-            <span>LinkedIn</span>
-          </a>
-          <a class="social-btn" href="https://github.com/anandsudeep9430-btech-cse" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.36 6.84 9.71.5.1.68-.22.68-.49 0-.24-.01-1.05-.01-1.9-2.78.62-3.37-1.2-3.37-1.2-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.63-1.38-2.22-.26-4.55-1.14-4.55-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.72 0 0 .84-.27 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.42.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.2 10.2 0 0 0 22 12.23C22 6.58 17.52 2 12 2z"/></svg>
-            <span>GitHub</span>
-          </a>
-          <a class="social-btn" href="mailto:anandsudeep9430@gmail.com" aria-label="Email Sudeep Anand">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M22 6l-10 7L2 6"/></svg>
-            <span>Email</span>
-          </a>
-        </div>
+    <!-- FAQ -->
+    <section class="section reveal" id="faq" aria-labelledby="faq-heading">
+      <div class="sec-head-center">
+        <p class="eyebrow">Answers</p>
+        <h2 id="faq-heading" class="sec-title">Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-list">
+        <details class="acc-item" open>
+          <summary>Is Vibe really 100% free and ad-free?</summary>
+          <p>Yes — zero banner ads, zero audio ads, zero login walls, and zero paid tiers. Features like Spatial Atmos 3D, 5-Band EQ, synced lyrics, and Vibe AI are unlocked for everyone.</p>
+        </details>
+        <details class="acc-item">
+          <summary>Why isn’t it on Google Play, and is the APK safe?</summary>
+          <p>Vibe is distributed directly from GitHub Releases so every build stays transparent and unmodified. Every APK is signed by <code>CN=Sudeep Anand</code> with SHA-256 checksums published in <code>SHA256SUMS.txt</code> and <code>version.json</code>.</p>
+        </details>
+        <details class="acc-item">
+          <summary>How do updates work after installing?</summary>
+          <p>Vibe checks <code>version.json</code> on launch, verifies new APK downloads via HTTPS + SHA-256, preserves your playlists/favorites/history, and updates cleanly in place.</p>
+        </details>
+        <details class="acc-item">
+          <summary>How do I import my Spotify or YouTube playlists?</summary>
+          <p>Open <strong>Library → Import</strong>, paste any public Spotify, YouTube, JioSaavn, or Apple Music playlist URL (or raw <em>Song - Artist</em> lines / M3U text), and Vibe matches and builds your playlist automatically.</p>
+        </details>
       </div>
     </section>
   </main>
@@ -752,43 +469,40 @@
   <footer class="footer">
     <div class="footer-inner">
       <div class="footer-brand">
-        <strong>Vibe</strong> · Direct Verified Releases · © 2027 Sudeep Anand
+        <strong>Vibe v1.5</strong> · Crafted by <strong>Sudeep Anand</strong> · © 2027
       </div>
       <div class="footer-links">
-        <a href="https://www.linkedin.com/in/sudeep-anand-87553041a/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.3-.02-3-1.83-3-1.83 0-2.1 1.43-2.1 2.9V21h-4V9z"/></svg>
-          <span>LinkedIn</span>
-        </a>
-        <a href="https://github.com/anandsudeep9430-btech-cse" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.36 6.84 9.71.5.1.68-.22.68-.49 0-.24-.01-1.05-.01-1.9-2.78.62-3.37-1.2-3.37-1.2-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.63-1.38-2.22-.26-4.55-1.14-4.55-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.72 0 0 .84-.27 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.42.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.2 10.2 0 0 0 22 12.23C22 6.58 17.52 2 12 2z"/></svg>
-          <span>GitHub</span>
-        </a>
-        <a href="mailto:anandsudeep9430@gmail.com" aria-label="Email">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M22 6l-10 7L2 6"/></svg>
-          <span>Email</span>
-        </a>
-        <a href="#top" class="back-top">Top ↑</a>
+        <a href="https://github.com/anandsudeep9430-btech-cse" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/sudeep-anand-87553041a/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://www.youtube.com/shorts/9uQpYxfQid4" target="_blank" rel="noopener noreferrer">YouTube Intro</a>
+        <a href="mailto:anandsudeep9430@gmail.com">anandsudeep9430@gmail.com</a>
       </div>
     </div>
   </footer>
 
-  <!-- Fullscreen Lightbox for all 11 real app screenshots -->
+  <!-- Mobile Floating Download Pill (appears smoothly once hero CTA scrolls out of view) -->
+  <a class="mobile-float-cta primary-dl-link" id="mobile-float-cta" href="https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5/app-universal-release.apk" aria-hidden="true" tabindex="-1">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
+    <span id="float-cta-label">Download Vibe v1.5</span>
+  </a>
+
+  <!-- Fullscreen Lightbox -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview" hidden>
     <button type="button" class="lb-close" id="lb-close" aria-label="Close preview">
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
     </button>
     <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Previous screenshot">
-      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
     </button>
-    <figure class="lb-figure">
-      <img id="lb-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="" width="600" height="1242" />
+    <figure class="lb-fig">
+      <img id="lb-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="" width="540" height="1200" />
       <figcaption id="lb-cap"></figcaption>
     </figure>
     <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Next screenshot">
-      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
     </button>
   </div>
 
-  <script src="./app.js" defer></script>
+  <script src="./app.js" type="module"></script>
 </body>
 </html>

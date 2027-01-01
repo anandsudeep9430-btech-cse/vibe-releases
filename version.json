@@ -33,11 +33,13 @@
     }
   },
   "changelog": [
-    "**Instant Playback & Refined Previous/Next Controls** \u2014 Dual-deck preloading with a 512 MB LRU disk cache, crisp instant cached skips, and accurate 3-second Previous step-back behavior.",
-    "**Verified Occasion Sync & Clean Anthem Queues** \u2014 Smart celebration and festival queues with balanced nested-title deduplication and strict SEO-spam filtering.",
-    "**120Hz+ Liquid Glass & Motion Polish** \u2014 Zero-jank keep-alive tab navigation, clipped full-bleed ambient artwork on Now Playing, animated chart shimmer cards, and instant Frame-0 system bar contrast switching.",
-    "**Safer & Smoother Input / Sheet Interactions** \u2014 Hoisted Singer Hub headers eliminating exit flashes, retry actions on empty states, swipe-guarded Mini Player taps, async backup restore off the main thread, and bounded text inputs across all sheets.",
-    "**99 Automated Unit Tests & 0 Lint Errors** \u2014 Verified 16 KB page-aligned native binaries signed with `CN=Sudeep Anand`."
+    "Instant Playback & Refined Previous/Next Controls \u2014 Dual-deck preloading with a 512 MB LRU disk cache, crisp instant cached skips, and accurate 3-second Previous step-back behavior.",
+    "Verified Occasion Sync & Clean Anthem Queues \u2014 Smart celebration and festival queues with balanced nested-title deduplication and strict SEO-spam filtering.",
+    "120Hz+ Liquid Glass & Motion Polish \u2014 Zero-jank keep-alive tab navigation, clipped full-bleed ambient artwork on Now Playing, animated chart shimmer cards, and instant Frame-0 system bar contrast switching.",
+    "Safer & Smoother Input / Sheet Interactions \u2014 Hoisted Singer Hub headers eliminating exit flashes, retry actions on empty states, swipe-guarded Mini Player taps, async backup restore off the main thread, and bounded text inputs across all sheets.",
+    "99 Automated Unit Tests & 0 Lint Errors \u2014 Verified 16 KB page-aligned native binaries signed with CN=Sudeep Anand."
   ],
-  "updatedAt": "2026-12-31T23:59:20Z"
+  "updatedAt": "2026-12-31T23:59:20Z",
+  "releaseDate": "2027-01-01",
+  "releaseDateLabel": "January 1, 2027"
 }
