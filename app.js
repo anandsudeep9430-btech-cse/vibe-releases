@@ -217,14 +217,14 @@
       if (playBtn) {
         const icP = playBtn.querySelector('.ic-play');
         const icPa = playBtn.querySelector('.ic-pause');
-        if (icP) icP.hidden = playing;
-        if (icPa) icPa.hidden = !playing;
+        icP?.toggleAttribute('hidden', playing);
+        icPa?.toggleAttribute('hidden', !playing);
       }
       if (muteBtn) {
         const icV = muteBtn.querySelector('.ic-vol');
         const icM = muteBtn.querySelector('.ic-muted');
-        if (icV) icV.hidden = video.muted;
-        if (icM) icM.hidden = !video.muted;
+        icV?.toggleAttribute('hidden', video.muted);
+        icM?.toggleAttribute('hidden', !video.muted);
       }
     }
 
