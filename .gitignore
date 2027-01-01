@@ -6,5 +6,8 @@ google-services.json
 .DS_Store
 *.bak
 *.tmp
+*.log
 *.orig
 *~
+scratch/
+node_modules/

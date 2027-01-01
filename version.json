@@ -2,6 +2,8 @@
   "latestVersionCode": 6,
   "minRequiredVersionCode": 1,
   "versionName": "1.5",
+  "releaseDate": "2027-01-01",
+  "releaseDateLabel": "January 1, 2027",
   "mandatory": false,
   "apkUrl": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5/app-universal-release.apk",
   "sha256": "b4b546abaa849584d129eec6fc03a97c752232496042efff5ea5cdb9c263d166",
@@ -11,21 +13,21 @@
   "targetSdk": 35,
   "apks": {
     "universal": {
-      "label": "Universal \u2014 Recommended for All Android Phones",
+      "label": "Universal — Recommended for All Android Phones",
       "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5/app-universal-release.apk",
       "sha256": "b4b546abaa849584d129eec6fc03a97c752232496042efff5ea5cdb9c263d166",
       "sizeBytes": 14057141,
       "sizeMb": 13.41
     },
     "arm64-v8a": {
-      "label": "arm64-v8a \u2014 Modern 64-bit Phones",
+      "label": "arm64-v8a — Modern 64-bit Phones",
       "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5/app-arm64-v8a-release.apk",
       "sha256": "6a49f29be59f91fc39a3192ef0094329cbddc52084ee536868272d5c70dfa3cd",
       "sizeBytes": 6176575,
       "sizeMb": 5.89
     },
     "armeabi-v7a": {
-      "label": "armeabi-v7a \u2014 Older 32-bit Phones",
+      "label": "armeabi-v7a — Older 32-bit Phones",
       "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5/app-armeabi-v7a-release.apk",
       "sha256": "878edea8fcabfda97b0c4b5eabe6f9908fe2fe9c2c543bc93a20e72e084363bd",
       "sizeBytes": 5174461,
@@ -33,11 +35,11 @@
     }
   },
   "changelog": [
-    "Vibe AI Occasion Sync \u2014 Authentic curated playlists for festivals & special days with smart spam filtering.",
-    "Zero-Buffer Instant Playback \u2014 Dual-deck preloading, 512 MB smart cache & single-flight API stability.",
-    "120Hz Liquid Glass UI \u2014 Silky Now Playing transitions, zero bottom-bar glitch & live 36-bar spectrum.",
-    "Studio Audio DSP \u2014 Free Spatial Atmos 3D, 5-Band EQ, Bass Boost, Sound Check, Crossfade & A\u2013B Loop.",
-    "Seamless Auto-Restart Updates \u2014 SHA-256 verified installs that relaunch Vibe automatically."
+    "Vibe AI Occasion Sync — Authentic curated playlists for festivals & special days with smart spam filtering.",
+    "Zero-Buffer Instant Playback — Dual-deck preloading, 512 MB smart cache & single-flight API stability.",
+    "120Hz Liquid Glass UI — Silky Now Playing transitions, zero bottom-bar glitch & live 36-bar spectrum.",
+    "Studio Audio DSP — Free Spatial Atmos 3D, 5-Band EQ, Bass Boost, Sound Check, Crossfade & A–B Loop.",
+    "Seamless Auto-Restart Updates — SHA-256 verified installs that relaunch Vibe automatically."
   ],
   "updatedAt": "2027-01-01T00:16:26Z"
 }
