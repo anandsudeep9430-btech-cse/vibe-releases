@@ -1,48 +1,48 @@
 {
-  "latestVersionCode": 9,
+  "latestVersionCode": 10,
   "minRequiredVersionCode": 1,
-  "versionName": "1.5.3",
+  "versionName": "1.5.4",
   "releaseDate": "2027-01-02",
   "releaseDateLabel": "January 2, 2027",
   "mandatory": false,
-  "apkUrl": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5.3/app-universal-release.apk",
-  "sha256": "1ab6c540171b515816cab5e705c6d8ccaf1af8241ddf8f7f6d8fef9d3ec0ee64",
-  "sizeBytes": 14188229,
+  "apkUrl": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5.4/app-universal-release.apk",
+  "sha256": "e5e40bcc838f24306e1d8a0c93280963cf1fa84ac0c00a5f6fbb07027f8147a9",
+  "sizeBytes": 14188265,
   "sizeMb": 13.53,
   "minSdk": 26,
   "targetSdk": 35,
   "apks": {
     "arm64-v8a": {
       "label": "arm64-v8a — Recommended for Modern 64-bit Phones",
-      "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5.3/app-arm64-v8a-release.apk",
-      "sha256": "0b57ec7f686624c68798b85bfef26b504dedb267698db7bd2ceb993d908ed60c",
-      "sizeBytes": 6307663,
+      "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5.4/app-arm64-v8a-release.apk",
+      "sha256": "139c20da823221bb371523f76e37f9181062398c02e9f9faa6c1237a637950e2",
+      "sizeBytes": 6307699,
       "sizeMb": 6.02
     },
     "universal": {
       "label": "Universal — Works on All Android Phones",
-      "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5.3/app-universal-release.apk",
-      "sha256": "1ab6c540171b515816cab5e705c6d8ccaf1af8241ddf8f7f6d8fef9d3ec0ee64",
-      "sizeBytes": 14188229,
+      "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5.4/app-universal-release.apk",
+      "sha256": "e5e40bcc838f24306e1d8a0c93280963cf1fa84ac0c00a5f6fbb07027f8147a9",
+      "sizeBytes": 14188265,
       "sizeMb": 13.53
     },
     "armeabi-v7a": {
       "label": "armeabi-v7a — Older 32-bit Phones",
-      "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5.3/app-armeabi-v7a-release.apk",
-      "sha256": "ee152649eaf06a32b2f072b8eac97bded0f2bc29e6c7a46964928b354fdd5c1b",
-      "sizeBytes": 5305549,
+      "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5.4/app-armeabi-v7a-release.apk",
+      "sha256": "eb4e701caac035c4e4a313e36f572ac5eaf4a735d4e2d605eb897df62745ec36",
+      "sizeBytes": 5305585,
       "sizeMb": 5.06
     }
   },
   "changelog": [
-    "True 265Hz Native Motion — Pre-cached ambient visuals, pure 2D GPU tab glides, and frame-locked responsiveness up to 265Hz.",
-    "1:1 Finger-Glued Player & Popups — Silky MiniPlayer-to-Now Playing swipe transitions and instant, fluid Controls, Timer, and Queue sheets.",
-    "Crisp Zero-Flash Tactile Controls — Refined spring press feedback across Play/Pause, Skip, MiniPlayer, and every circular icon button.",
-    "Instant-Start Proactive Streaming — Background read-ahead prefetching, warm connection pooling, and parallel HD routing for seamless playback and seeking.",
-    "Adaptive Wi-Fi & 5G Audio — Intelligently matches streaming bitrate to live bandwidth with rapid startup resume and smooth network handoffs.",
-    "Studio Output Switcher & Mono Mode — Direct native Audio Output picker plus synchronized Mono Audio and balance controls across Player and Settings.",
-    "Upgraded Library & Live Charts — Dedicated Play & Shuffle for Favorites and Offline music, device rescanning, and direct Home-to-Charts links.",
-    "Smarter Verified Updates — Instant connectivity awareness, streamlined mirror routing, and full SHA-256 verification built right in."
+    "Seamless One-Tap In-App Updates — Download, SHA-256 verify, install natively inside Vibe, and relaunch automatically without leaving the app.",
+    "Smart Download Controls — Optional downloads support clean pause/cancel, instant connectivity detection, mobile-data resume, and automatic mirror fallback.",
+    "True 265Hz Native Refresh Engine — Frame-locked motion up to 265Hz with RAM-cached ambient artwork, pure 2D GPU tab glides, and single-pass lyrics blur.",
+    "1:1 Finger-Glued Gestures & Sheets — Effortless MiniPlayer-to-Now Playing swipe transitions and silky Controls, Sleep Timer, Queue, and Download sheets.",
+    "Crisp Tactile Controls — Precision spring press feedback across Play/Pause, Skip, MiniPlayer, and every circular icon button.",
+    "Instant-Start Proactive Streaming — Background read-ahead prefetching, warm HTTP/2 connection pooling, and parallel HD routing for seamless playback and seeking.",
+    "Adaptive Wi-Fi & 5G Audio — Intelligently tunes bitrate to live bandwidth with rapid startup resume and smooth continuity across network switches.",
+    "Studio Output Switcher & Mono Mode — Direct native Audio Output picker plus synchronized Mono Audio and smart balance controls in Player and Settings."
   ],
-  "updatedAt": "2027-01-02T09:24:00Z"
+  "updatedAt": "2027-01-02T10:20:31Z"
 }
