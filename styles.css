@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Vibe v1.5.2 — 2027 Native-Speed Mobile & Desktop Apple Liquid Glass System
+   Vibe v1.5.3 — 2027 Native-Speed Mobile & Desktop Apple Liquid Glass System
    Zero mobile GPU blur lag • Zero click-boxes • Portrait & Landscape Safe
    ========================================================================== */
 
@@ -107,7 +107,7 @@ img, video { display: block; max-width: 100%; }
 ::view-transition-old(root) { z-index: 1; }
 ::view-transition-new(root) { z-index: 9999; }
 
-/* Native 120Hz Scroll Progress Bar */
+/* Native 265Hz Scroll Progress Bar */
 .scroll-progress {
   position: fixed;
   top: 0;
@@ -200,7 +200,7 @@ main, header { position: relative; z-index: 2; }
   margin-inline: auto;
 }
 
-/* Compact Capped-Radius Liquid Glass (12px cap keeps 120Hz smooth on all phones) */
+/* Compact Capped-Radius Liquid Glass (12px cap keeps 265Hz smooth on all phones) */
 .nav-glass {
   background: var(--nav-bg);
   border: 1px solid var(--border);
@@ -1418,7 +1418,7 @@ html[data-theme="light"] .creator-name {
 }
 .vibe-toast.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
 
-/* Interactive "What's New in v1.5.2" Modal */
+/* Interactive "What's New in v1.5.3" Modal */
 body.modal-open { overflow: hidden; }
 .modal-backdrop {
   position: fixed;

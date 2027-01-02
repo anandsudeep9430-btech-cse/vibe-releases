@@ -4,8 +4,8 @@
   "latestVersionCode": 9,
   "minRequiredVersionCode": 1,
   "versionName": "1.5.3",
-  "releaseDate": "2027-01-01",
-  "releaseDateLabel": "January 1, 2027",
+  "releaseDate": "2027-01-02",
+  "releaseDateLabel": "January 2, 2027",
   "mandatory": false,
   "buildLabel": "2027 Signature Edition",
   "minSdk": 26,
@@ -19,7 +19,7 @@
   "apks": {
     "arm64-v8a": {
       "file": "app-arm64-v8a-release.apk",
-      "label": "arm64-v8a \u2014 Recommended for Modern 64-bit Phones",
+      "label": "arm64-v8a — Recommended for Modern 64-bit Phones",
       "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5.3/app-arm64-v8a-release.apk",
       "sha256": "0b57ec7f686624c68798b85bfef26b504dedb267698db7bd2ceb993d908ed60c",
       "sizeBytes": 6307663,
@@ -27,7 +27,7 @@
     },
     "universal": {
       "file": "app-universal-release.apk",
-      "label": "Universal \u2014 Works on All Android Phones",
+      "label": "Universal — Works on All Android Phones",
       "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5.3/app-universal-release.apk",
       "sha256": "1ab6c540171b515816cab5e705c6d8ccaf1af8241ddf8f7f6d8fef9d3ec0ee64",
       "sizeBytes": 14188229,
@@ -35,7 +35,7 @@
     },
     "armeabi-v7a": {
       "file": "app-armeabi-v7a-release.apk",
-      "label": "armeabi-v7a \u2014 Older 32-bit Phones",
+      "label": "armeabi-v7a — Older 32-bit Phones",
       "url": "https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5.3/app-armeabi-v7a-release.apk",
       "sha256": "ee152649eaf06a32b2f072b8eac97bded0f2bc29e6c7a46964928b354fdd5c1b",
       "sizeBytes": 5305549,
@@ -43,14 +43,14 @@
     }
   },
   "changelog": [
-    "True 265Hz Native Motion \u2014 Pre-cached ambient visuals, pure 2D GPU tab glides, and frame-locked responsiveness up to 265Hz.",
-    "1:1 Finger-Glued Player & Popups \u2014 Silky MiniPlayer-to-Now Playing swipe transitions and instant, fluid Controls, Timer, and Queue sheets.",
-    "Crisp Zero-Flash Tactile Controls \u2014 Refined spring press feedback across Play/Pause, Skip, MiniPlayer, and every circular icon button.",
-    "Instant-Start Proactive Streaming \u2014 Background read-ahead prefetching, warm connection pooling, and parallel HD routing for seamless playback and seeking.",
-    "Adaptive Wi-Fi & 5G Audio \u2014 Intelligently matches streaming bitrate to live bandwidth with rapid startup resume and smooth network handoffs.",
-    "Studio Output Switcher & Mono Mode \u2014 Direct native Audio Output picker plus synchronized Mono Audio and balance controls across Player and Settings.",
-    "Upgraded Library & Live Charts \u2014 Dedicated Play & Shuffle for Favorites and Offline music, device rescanning, and direct Home-to-Charts links.",
-    "Smarter Verified Updates \u2014 Instant connectivity awareness, streamlined mirror routing, and full SHA-256 verification built right in."
+    "True 265Hz Native Motion — Pre-cached ambient visuals, pure 2D GPU tab glides, and frame-locked responsiveness up to 265Hz.",
+    "1:1 Finger-Glued Player & Popups — Silky MiniPlayer-to-Now Playing swipe transitions and instant, fluid Controls, Timer, and Queue sheets.",
+    "Crisp Zero-Flash Tactile Controls — Refined spring press feedback across Play/Pause, Skip, MiniPlayer, and every circular icon button.",
+    "Instant-Start Proactive Streaming — Background read-ahead prefetching, warm connection pooling, and parallel HD routing for seamless playback and seeking.",
+    "Adaptive Wi-Fi & 5G Audio — Intelligently matches streaming bitrate to live bandwidth with rapid startup resume and smooth network handoffs.",
+    "Studio Output Switcher & Mono Mode — Direct native Audio Output picker plus synchronized Mono Audio and balance controls across Player and Settings.",
+    "Upgraded Library & Live Charts — Dedicated Play & Shuffle for Favorites and Offline music, device rescanning, and direct Home-to-Charts links.",
+    "Smarter Verified Updates — Instant connectivity awareness, streamlined mirror routing, and full SHA-256 verification built right in."
   ],
-  "updatedAt": "2027-01-02T09:26:57Z"
+  "updatedAt": "2027-01-02T09:24:00Z"
 }

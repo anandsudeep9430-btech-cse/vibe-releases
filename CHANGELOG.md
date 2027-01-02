@@ -2,6 +2,27 @@
 
 All notable releases of **Vibe (`com.sudeep.vibe`)** are documented here following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.5.3] — 2027-01-02 (2027 Signature Edition, Build 9)
+
+### Display, Touch & 265Hz Fluidity
+- **True 265Hz Native Motion** — Pre-cached ambient visuals, pure 2D GPU tab glides, and frame-locked responsiveness up to 265Hz.
+- **1:1 Finger-Glued Player & Popups** — Silky MiniPlayer-to-Now Playing swipe transitions and instant, fluid Controls, Timer, and Queue sheets.
+- **Crisp Zero-Flash Tactile Controls** — Refined spring press feedback across Play/Pause, Skip, MiniPlayer, and every circular icon button.
+
+### Streaming, Audio & Network Intelligence
+- **Instant-Start Proactive Streaming** — Background read-ahead prefetching, warm connection pooling, and parallel HD routing for seamless playback and seeking.
+- **Adaptive Wi-Fi & 5G Audio** — Intelligently matches streaming bitrate to live bandwidth with rapid startup resume and smooth network handoffs.
+- **Studio Output Switcher & Mono Mode** — Direct native Audio Output picker plus synchronized Mono Audio and balance controls across Player and Settings.
+
+### Library, Charts & Verified Updates
+- **Upgraded Library & Live Charts** — Dedicated Play & Shuffle for Favorites and Offline music, device rescanning, and direct Home-to-Charts links.
+- **Smarter Verified Updates** — Instant connectivity awareness, streamlined mirror routing, and full SHA-256 verification built right in.
+
+### Verified
+- `136` passing unit tests, `0` Kotlin warnings, `0` lint errors, `16 KB` page-aligned native binaries signed with `CN=Sudeep Anand` (`V2 + V3`).
+
+---
+
 ## [1.5.2] — 2027-01-01 (2027 Signature Edition, Build 8)
 
 ### Highlights
