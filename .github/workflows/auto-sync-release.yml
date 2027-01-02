@@ -10,9 +10,9 @@ on:
         required: false
         type: string
       mandatory:
-        description: "Mark this update as mandatory (defaults to true; use [optional] in release notes to override)"
+        description: "Mark this update as mandatory (leave false for optional updates)"
         required: false
-        default: true
+        default: false
         type: boolean
       min_required_version_code:
         description: "Optional minRequiredVersionCode override"
@@ -68,7 +68,7 @@ jobs:
           fi
           export RELEASE_BODY
 
-          python3 - "$TMP_DIR" "$REPO" "$TAG" "$AAPT2" "${INPUT_MANDATORY:-true}" "${INPUT_MIN_REQ:-}" <<'PY'
+          python3 - "$TMP_DIR" "$REPO" "$TAG" "$AAPT2" "${INPUT_MANDATORY:-}" "${INPUT_MIN_REQ:-}" <<'PY'
           import datetime, hashlib, json, os, re, subprocess, sys
 
           tmp_dir, repo, tag, aapt2, mandatory_raw, min_req_raw = sys.argv[1:7]
@@ -95,19 +95,22 @@ jobs:
               }
 
           found = {}
+          all_apks = {}
           for fname in sorted(os.listdir(tmp_dir)):
               if not fname.endswith(".apk"):
                   continue
               low = fname.lower()
               full = os.path.join(tmp_dir, fname)
+              meta = inspect_apk(full)
+              all_apks[fname] = meta
               if "arm64-v8a" in low:
-                  found["arm64-v8a"] = (fname, inspect_apk(full))
+                  found["arm64-v8a"] = (fname, meta)
               elif "armeabi-v7a" in low:
-                  found["armeabi-v7a"] = (fname, inspect_apk(full))
+                  found["armeabi-v7a"] = (fname, meta)
               elif "universal" in low:
-                  found["universal"] = (fname, inspect_apk(full))
+                  found["universal"] = (fname, meta)
               elif "vibe-latest" in low and "universal" not in found:
-                  found["universal"] = (fname, inspect_apk(full))
+                  found["universal"] = (fname, meta)
 
           if not found:
               raise RuntimeError("No matching APKs found in release assets.")
@@ -118,29 +121,50 @@ jobs:
 
           v_code = primary["versionCode"]
           v_name = primary["versionName"]
-          # Default every new release to mandatory force-update unless [optional] is specified in release notes
-          if "[optional]" in body.lower():
-              mandatory = False
-          elif mandatory_raw.strip().lower() == "false":
-              mandatory = False
-          else:
-              mandatory = True
-          min_req = int(min_req_raw) if min_req_raw.strip().isdigit() else (v_code if mandatory else 1)
 
-          bullets = []
+          # Load existing manifests first so curated release metadata is preserved on matching builds
+          existing_ver = {}
+          if os.path.isfile("version.json"):
+              with open("version.json", "r", encoding="utf-8") as f:
+                  existing_ver = json.load(f)
+          same_build = existing_ver.get("latestVersionCode") == v_code
+
+          low_body = body.lower()
+          if "[optional]" in low_body:
+              mandatory = False
+          elif "[mandatory]" in low_body:
+              mandatory = True
+          elif mandatory_raw.strip().lower() in ("true", "false"):
+              mandatory = mandatory_raw.strip().lower() == "true"
+          elif same_build and isinstance(existing_ver.get("mandatory"), bool):
+              mandatory = existing_ver["mandatory"]
+          else:
+              mandatory = False
+
+          if min_req_raw.strip().isdigit():
+              min_req = int(min_req_raw.strip())
+          elif same_build and isinstance(existing_ver.get("minRequiredVersionCode"), int):
+              min_req = existing_ver["minRequiredVersionCode"]
+          else:
+              min_req = v_code if mandatory else 1
+
+          parsed_bullets = []
           for line in body.splitlines():
               s = line.strip()
               if s.startswith(("- ", "* ", "• ")):
-                  txt = s[2:].strip()
-                  txt = txt.replace("**", "")
+                  txt = s[2:].strip().replace("**", "")
                   if txt and not txt.lower().startswith(("sha-256", "sha256", "verify")):
-                      bullets.append(txt)
-          if not bullets:
+                      parsed_bullets.append(txt)
+          if same_build and isinstance(existing_ver.get("changelog"), list) and existing_ver["changelog"]:
+              # Always preserve curated in-app changelog when version.json already targets this build
+              bullets = [str(x).strip() for x in existing_ver["changelog"] if str(x).strip()][:8]
+          elif parsed_bullets:
+              bullets = parsed_bullets[:8]
+          else:
               bullets = [
                   f"Official signed Vibe v{v_name} release (Build {v_code}) with SHA-256 verification.",
-                  "Improved playback stability, animations, queue transitions, and update reliability."
+                  "Improved playback smoothness, animations, queue transitions, and in-app update experience."
               ]
-          bullets = bullets[:8]
 
           base_dl = f"https://github.com/{repo}/releases/download/{tag}"
           labels = {
@@ -160,21 +184,21 @@ jobs:
                       "sizeMb": m["sizeMb"],
                   }
 
-          # Preserve releaseDate / releaseDateLabel & custom changelog if version.json already matches this build
-          existing_ver = {}
-          if os.path.isfile("version.json"):
-              with open("version.json", "r", encoding="utf-8") as f:
-                  existing_ver = json.load(f)
-          if existing_ver.get("latestVersionCode") == v_code and len(existing_ver.get("changelog", [])) >= len(bullets):
-              bullets = existing_ver["changelog"][:8]
-
           now_iso = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+          if same_build and existing_ver.get("releaseDate"):
+              rel_date = existing_ver["releaseDate"]
+              rel_label = existing_ver.get("releaseDateLabel", rel_date)
+          else:
+              today_dt = datetime.datetime.now(datetime.timezone.utc)
+              rel_date = today_dt.strftime("%Y-%m-%d")
+              rel_label = today_dt.strftime("%B %-d, %Y")
+
           version_data = {
               "latestVersionCode": v_code,
               "minRequiredVersionCode": min_req,
               "versionName": v_name,
-              "releaseDate": existing_ver.get("releaseDate", now_iso[:10]),
-              "releaseDateLabel": existing_ver.get("releaseDateLabel", now_iso[:10]),
+              "releaseDate": rel_date,
+              "releaseDateLabel": rel_label,
               "mandatory": mandatory,
               "apkUrl": f"{base_dl}/{primary_file}",
               "sha256": primary["sha256"],
@@ -184,10 +208,10 @@ jobs:
               "targetSdk": primary["targetSdk"],
               "apks": apks_obj,
               "changelog": bullets,
-              "updatedAt": now_iso,
+              "updatedAt": existing_ver.get("updatedAt", now_iso) if same_build else now_iso,
           }
           with open("version.json", "w", encoding="utf-8") as f:
-              json.dump(version_data, f, indent=2)
+              json.dump(version_data, f, indent=2, ensure_ascii=False)
               f.write("\n")
 
           if os.path.isfile("latest.json"):
@@ -215,10 +239,10 @@ jobs:
                   "sizeMb": primary["sizeMb"],
                   "apks": latest_apks,
                   "changelog": bullets,
-                  "updatedAt": now_iso,
+                  "updatedAt": version_data["updatedAt"],
               })
               with open("latest.json", "w", encoding="utf-8") as f:
-                  json.dump(latest_data, f, indent=2)
+                  json.dump(latest_data, f, indent=2, ensure_ascii=False)
                   f.write("\n")
 
           # Preserve all existing fields in config.json while keeping officialWebsiteUrl intact
@@ -227,15 +251,24 @@ jobs:
                   cfg = json.load(f)
               cfg.setdefault("officialWebsiteUrl", f"https://{repo.split('/')[0]}.github.io/{repo.split('/')[1]}/")
               with open("config.json", "w", encoding="utf-8") as f:
-                  json.dump(cfg, f, indent=2)
+                  json.dump(cfg, f, indent=2, ensure_ascii=False)
                   f.write("\n")
 
-          # Write SHA256SUMS.txt
-          lines = [f"{m['sha256']}  {fn}\n" for _, (fn, m) in found.items()]
+          # Write SHA256SUMS.txt covering EVERY APK asset including Vibe-latest.apk in deterministic order
+          preferred_order = [
+              "app-arm64-v8a-release.apk",
+              "app-armeabi-v7a-release.apk",
+              "app-universal-release.apk",
+              "Vibe-latest.apk",
+          ]
+          ordered_names = [n for n in preferred_order if n in all_apks] + sorted(
+              n for n in all_apks if n not in preferred_order
+          )
+          lines = [f"{all_apks[fn]['sha256']}  {fn}\n" for fn in ordered_names]
           with open("SHA256SUMS.txt", "w", encoding="utf-8") as f:
               f.writelines(lines)
 
-          print(f"Synced version.json for {tag} (versionCode={v_code}, versionName={v_name}, mandatory={mandatory}, abis={list(apks_obj.keys())})")
+          print(f"Synced version.json for {tag} (versionCode={v_code}, versionName={v_name}, mandatory={mandatory}, abis={list(apks_obj.keys())}, sums={ordered_names})")
           PY
 
       - name: Commit & push updated manifests if changed
