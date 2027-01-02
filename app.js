@@ -4,20 +4,20 @@
   const FALLBACK_APKS = {
     'arm64-v8a': {
       label: 'ARM64',
-      url: 'https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5.3/app-arm64-v8a-release.apk',
-      sha256: '0b57ec7f686624c68798b85bfef26b504dedb267698db7bd2ceb993d908ed60c',
+      url: 'https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5.4/app-arm64-v8a-release.apk',
+      sha256: '139c20da823221bb371523f76e37f9181062398c02e9f9faa6c1237a637950e2',
       sizeMb: 6.02,
     },
     universal: {
       label: 'Universal',
-      url: 'https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5.3/app-universal-release.apk',
-      sha256: '1ab6c540171b515816cab5e705c6d8ccaf1af8241ddf8f7f6d8fef9d3ec0ee64',
+      url: 'https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5.4/app-universal-release.apk',
+      sha256: 'e5e40bcc838f24306e1d8a0c93280963cf1fa84ac0c00a5f6fbb07027f8147a9',
       sizeMb: 13.53,
     },
     'armeabi-v7a': {
       label: 'ARM32',
-      url: 'https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5.3/app-armeabi-v7a-release.apk',
-      sha256: 'ee152649eaf06a32b2f072b8eac97bded0f2bc29e6c7a46964928b354fdd5c1b',
+      url: 'https://github.com/anandsudeep9430-btech-cse/vibe-releases/releases/download/v1.5.4/app-armeabi-v7a-release.apk',
+      sha256: 'eb4e701caac035c4e4a313e36f572ac5eaf4a735d4e2d605eb897df62745ec36',
       sizeMb: 5.06,
     },
   };
@@ -28,7 +28,7 @@
   const supportsFineHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   const apkState = {
-    version: '1.5.3',
+    version: '1.5.4',
     'arm64-v8a': { ...FALLBACK_APKS['arm64-v8a'] },
     universal: { ...FALLBACK_APKS.universal },
     'armeabi-v7a': { ...FALLBACK_APKS['armeabi-v7a'] },
@@ -213,6 +213,7 @@
           });
           const show = visibleSet.size === 0;
           stickyBar.classList.toggle('visible', show);
+          document.body.classList.toggle('has-mobile-sticky', show);
           stickyBar.setAttribute('aria-hidden', show ? 'false' : 'true');
           stickyBar.inert = !show;
         }, { threshold: 0.08 });
@@ -323,7 +324,7 @@
           attachSourceIfNeeded();
           preloadIo.disconnect();
         }
-      }, { rootMargin: '300px 0px' });
+      }, { rootMargin: '120px 0px' });
       preloadIo.observe(introSection);
     }
     watchIntroBtn?.addEventListener('click', attachSourceIfNeeded);
@@ -607,6 +608,7 @@
       if (scrollbarGap > 0) document.body.style.paddingRight = `${scrollbarGap}px`;
       document.body.classList.add('modal-open');
       modal.hidden = false;
+      modal.setAttribute('aria-hidden', 'false');
       const grid = document.getElementById('whatsNewGrid');
       if (grid) grid.scrollTop = 0;
       sheet.scrollTop = 0;
@@ -618,6 +620,7 @@
       if (!isOpen) return;
       isOpen = false;
       modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
       document.body.classList.remove('modal-open');
       document.body.style.paddingRight = '';
       clearTimeout(closeTimer);
@@ -654,8 +657,8 @@
   /* ---------------- Live Release Feed (ARM64 Primary + Universal + ARM32, Cache-Safe) ---------------- */
   function applyReleaseMetadata(data) {
     if (!data || typeof data !== 'object') return;
-    const rawVer = String(data.versionName || data.version || '1.5.3').replace(/^v/i, '').trim();
-    const version = /^[0-9][0-9a-zA-Z.\-_]{0,20}$/.test(rawVer) ? rawVer : '1.5.3';
+    const rawVer = String(data.versionName || data.version || '1.5.4').replace(/^v/i, '').trim();
+    const version = /^[0-9][0-9a-zA-Z.\-_]{0,20}$/.test(rawVer) ? rawVer : '1.5.4';
     apkState.version = version;
 
     const splits = data.apks || data.splits || data.abiApks || {};
@@ -697,6 +700,10 @@
       if (shaCodeEl && apkState[abi].sha256) {
         shaCodeEl.textContent = `${apkState[abi].sha256.slice(0, 12)}…`;
       }
+      document.querySelectorAll(`.build-sha-pill[data-abi="${abi}"]`).forEach((pill) => {
+        const sha = apkState[abi].sha256;
+        if (sha) pill.textContent = `${sha.slice(0, 8)}…${sha.slice(-4)} • Copy`;
+      });
     });
 
     const primary = apkState[PRIMARY_ABI];
@@ -730,7 +737,7 @@
     document.querySelectorAll('.js-size-arm32').forEach((el) => { el.textContent = `${apkState['armeabi-v7a'].sizeMb.toFixed(2)} MB`; });
 
     if (Array.isArray(data.changelog) && data.changelog.length) {
-      const wnTags = ['265Hz Motion', 'Player & Sheets', 'Tactile Controls', 'Read-Ahead HD', 'Adaptive 5G', 'Studio Audio', 'Library & Charts', 'Verified Updates'];
+      const wnTags = ['In-App Updates', '265Hz Engine', 'Player & Sheets', 'Tactile Controls', 'Read-Ahead HD', 'Adaptive 5G', 'Studio Audio', 'Library & Charts'];
       const items = data.changelog.slice(0, 8);
       const list = document.getElementById('changelogList');
       if (list) {
@@ -815,7 +822,15 @@
     if (titleEl) titleEl.textContent = title || 'Shared Track';
     if (artistEl) artistEl.textContent = artist ? `${artist} • Play instantly in Vibe` : 'Play instantly inside Vibe';
     if (openBtn) openBtn.setAttribute('href', `vibe://play?${cleanParams.toString()}`);
-    copyLinkBtn?.addEventListener('click', () => copyText(shareUrl, 'Song link copied'));
+    let shareCopyTimer = null;
+    copyLinkBtn?.addEventListener('click', async () => {
+      const ok = await copyText(shareUrl, 'Song link copied');
+      if (ok && copyLinkBtn) {
+        copyLinkBtn.textContent = 'Copied';
+        clearTimeout(shareCopyTimer);
+        shareCopyTimer = setTimeout(() => { copyLinkBtn.textContent = 'Copy Link'; }, 1800);
+      }
+    });
     card.hidden = false;
     dismissBtn?.addEventListener('click', () => { card.hidden = true; });
   }

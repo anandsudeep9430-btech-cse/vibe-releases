@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Vibe v1.5.3 — 2027 Native-Speed Mobile & Desktop Apple Liquid Glass System
+   Vibe v1.5.4 — 2027 Native-Speed Mobile & Desktop Apple Liquid Glass System
    Zero mobile GPU blur lag • Zero click-boxes • Portrait & Landscape Safe
    ========================================================================== */
 
@@ -1418,7 +1418,118 @@ html[data-theme="light"] .creator-name {
 }
 .vibe-toast.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
 
-/* Interactive "What's New in v1.5.3" Modal */
+/* Mobile toast docks cleanly near the bottom so it never overlaps #sharedSongCard */
+@media (max-width: 640px) {
+  .vibe-toast {
+    top: auto;
+    bottom: max(20px, calc(env(safe-area-inset-bottom) + 18px));
+    transform: translate(-50%, 16px) scale(0.96);
+  }
+  body.has-mobile-sticky .vibe-toast {
+    bottom: max(82px, calc(env(safe-area-inset-bottom) + 80px));
+  }
+  .vibe-toast.show { transform: translate(-50%, 0) scale(1); }
+}
+
+/* Grouped Release Pillars & "Choose Your Build" Comparison Table */
+.release-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0 18px;
+}
+.pillar-card {
+  padding: 14px 16px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.032);
+  border: 1px solid var(--border);
+  box-shadow: inset 0 1px 0 var(--specular-top);
+}
+html[data-theme="light"] .pillar-card { background: rgba(15, 23, 42, 0.025); }
+.pillar-label {
+  display: inline-block;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-glow);
+  margin-bottom: 6px;
+}
+.pillar-card h3 {
+  margin: 0 0 6px;
+  font-size: 0.96rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+.pillar-card p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.build-table-wrap {
+  margin-top: 16px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.022);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+html[data-theme="light"] .build-table-wrap { background: rgba(15, 23, 42, 0.02); }
+.build-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  min-width: 540px;
+}
+.build-table caption {
+  text-align: left;
+  padding: 12px 14px 6px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.build-table th,
+.build-table td {
+  padding: 9px 14px;
+  text-align: left;
+  border-top: 1px solid var(--border);
+  white-space: nowrap;
+}
+.build-table thead th {
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: 0.75rem;
+}
+.build-table td code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.76rem;
+  color: var(--text);
+}
+.build-sha-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: rgba(123, 97, 255, 0.1);
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 180ms var(--ease-apple), background 180ms var(--ease-apple);
+}
+.build-sha-pill:hover {
+  border-color: rgba(167, 143, 255, 0.55);
+  background: rgba(123, 97, 255, 0.18);
+}
+
+/* Interactive "What's New in v1.5.4" Modal */
 body.modal-open { overflow: hidden; }
 .modal-backdrop {
   position: fixed;
@@ -1542,6 +1653,7 @@ html.js-ready .reveal.in {
 @media (max-width: 900px) {
   .nav-links { display: none; }
   .bento-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .release-pillars { grid-template-columns: 1fr; }
   .apk-grid { grid-template-columns: 1fr; }
 }
 

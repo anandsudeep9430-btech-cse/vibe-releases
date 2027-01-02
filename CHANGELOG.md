@@ -2,6 +2,28 @@
 
 All notable releases of **Vibe (`com.sudeep.vibe`)** are documented here following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.5.4] — 2027-01-02 (2027 Signature Edition, Build 10)
+
+### Automatic In-App Updates & Instant Relaunch
+- **Seamless One-Tap In-App Updates** — Download, SHA-256 verify, install natively inside Vibe, and relaunch automatically without leaving the app.
+- **Smart Download Controls** — Optional downloads support clean pause/cancel, instant connectivity detection, mobile-data resume, and automatic mirror fallback.
+
+### Display, Touch & 265Hz Native Fluidity
+- **True 265Hz Native Refresh Engine** — Frame-locked motion up to 265Hz with RAM-cached ambient artwork, pure 2D GPU tab glides, and single-pass lyrics blur.
+- **1:1 Finger-Glued Gestures & Sheets** — Effortless MiniPlayer-to-Now Playing swipe transitions and silky Controls, Sleep Timer, Queue, and Download sheets.
+- **Crisp Tactile Controls** — Precision spring press feedback across Play/Pause, Skip, MiniPlayer, and every circular icon button.
+
+### Proactive Streaming, Audio & Library Upgrades
+- **Instant-Start Proactive Streaming** — Background read-ahead prefetching, warm HTTP/2 connection pooling, and parallel HD routing for seamless playback and seeking.
+- **Adaptive Wi-Fi & 5G Audio** — Intelligently tunes bitrate to live bandwidth with rapid startup resume and smooth continuity across network switches.
+- **Studio Output Switcher & Mono Mode** — Direct native Audio Output picker plus synchronized Mono Audio and smart balance controls in Player and Settings.
+- **Upgraded Library & Live Charts** — Dedicated Play and Shuffle for Favorites and Offline music, device rescanning, and direct Home-to-Charts links.
+
+### Verified
+- `139` passing unit tests, `0` Kotlin warnings, `0` lint errors, `16 KB` page-aligned native binaries signed with `CN=Sudeep Anand` (`V2 + V3`).
+
+---
+
 ## [1.5.3] — 2027-01-02 (2027 Signature Edition, Build 9)
 
 ### Display, Touch & 265Hz Fluidity
